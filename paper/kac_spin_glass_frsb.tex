@@ -1,0 +1,840 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Parisi's Replica Symmetry Breaking Proved for Kac Spin Glasses in Every Dimension},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+
+\title[Replica Symmetry Breaking for Kac Spin Glasses]{Parisi's Replica Symmetry Breaking Proved for Kac Spin Glasses in Every Dimension}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B44; Secondary 60K35, 82D30, 60G15}
+\keywords{spin glasses, Kac limit, replica symmetry breaking, ultrametricity, Ruelle probability cascades, temperature chaos}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Franz and Toninelli (2004) proved that the free energy of finite-dimensional Gaussian spin glasses with Kac interactions of range $R$ converges, as $R \to \infty$ after the thermodynamic limit, to the Parisi free energy of the Sherrington--Kirkpatrick (SK) model. Their results on the overlaps, however, required adding a family of random perturbations to the Hamiltonian, and the original unperturbed model remained open. We resolve it at zero external field, on periodic tori in every dimension $d \ge 1$, at every inverse temperature $\beta > 1$, and for every smooth, even, compactly supported, nonnegative, normalized interaction profile with nonnegative Fourier transform (zeros of the Fourier transform are allowed). Let $R \to \infty$ with torus side $L \gg R^{1+c}$, for a fixed small $c > 0$. On any finite family of deterministic growing cubic windows of joint diameter $O(R^{1+c})$, the joint multi-replica local overlap array converges to a single copy of the symmetrized SK Ruelle probability cascade. Consequently the absolute overlaps exhibit full replica symmetry breaking (their limiting support is the whole interval $[0, q_\beta]$), ultrametricity, Poisson--Dirichlet cluster weights, and a non-self-averaging quenched distribution with an exact variance formula. We also identify the limiting quenched law of the spins at any fixed number of sites in a region of diameter $O(R^{1+c})$, show that the random Kac Gibbs measure converges in distribution to the infinite-volume SK cavity Gibbs law, and prove zero-field local temperature chaos for every pair of distinct inverse temperatures above $1$. As $R \to \infty$, all of these results also hold for every subsequential limit of the periodic-torus Gibbs measures obtained by letting $L \to \infty$ first at fixed $R$, including states drawn from Aizenman--Wehr metastates. The key new input is the bound $0 \le P_\beta - p_{L,R}(\beta) \le C R^{-a(d)}$ for all $L \ge R$, with $a(d) = 7d/(7d+10)$, between the SK free energy $P_\beta$ and the Kac free energy $p_{L,R}(\beta)$; a heat-semigroup variation of the coupling kernel turns it into a polynomial bound on the spatial gradient energy of the smoothed local overlap field. Selected results of this paper are formalized in Lean.\footnotemark
+\end{abstract}
+\footnotetext{The two-sided free-energy rate of Theorem~1.1(a) is verified in Lean 4 given only the Aronow--Lopatto finite-size bound, and the convergence of the Kac free energy to $P_\beta$ is proved in Lean 4 without assuming any cited result. The gradient bound and the overlap, spin-law and temperature-chaos results remain outside the formalization. Checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32.\newline Lean source: \url{https://github.com/david44hello/paper_kac-spin-glass-frsb/tree/v1/lean}}
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+Understanding whether the replica-symmetry-breaking (RSB) phase of the mean-field Sherrington--Kirkpatrick (SK) spin glass persists in finite-dimensional short-range models is one of the central problems of mathematical statistical mechanics. A natural bridge between the mean-field regime and finite-dimensional systems is the \emph{Kac limit}, studied rigorously for Gaussian spin glasses by Franz and Toninelli~\cite{FT04} following Guerra and Toninelli~\cite{GT03}: spins interact over a finite spatial range $R$ on a $d$-dimensional lattice, the thermodynamic limit $L \to \infty$ is taken first at fixed range $R$, and the interaction range $R$ is then sent to infinity.
+
+In~\cite{FT04}, Franz and Toninelli proved that the infinite-volume Kac free energy converges to the SK Parisi free energy $P_\beta$ as $R \to \infty$, and that after adding a family of Kac-type perturbations, the averaged two-replica local overlap distribution converges for almost every perturbation vector. Franz and Toninelli note that their overlap result holds only for almost every perturbation vector, so that nothing can be said a priori about the original unperturbed model~\cite[\S II]{FT04}; for several replicas they indicate a route that would again require Kac-type perturbations, which they do not pursue.
+
+Two recent breakthroughs in the mean-field theory have transformed the landscape: Lopatto~\cite{Lop26} proved that for every $\beta > 1$, the zero-field SK Parisi measure $\mu_\beta$ exhibits full replica symmetry breaking with support equal to the entire interval $[0, q_\beta]$, while Aronow and Lopatto~\cite{AL26,AL7/10} identified the full unperturbed SK overlap array, quenched overlap laws, and zero-field temperature chaos~\cite{AL26}, and established an $O(N^{-7/10})$ bound on the finite-size bias of the zero-field SK free energy for fixed $\beta > 1$~\cite{AL7/10}. (A distinct high-dimensional Edwards--Anderson limit $d \to \infty$ is treated in~\cite{ALea}.)
+
+In this paper we lift the entire unperturbed zero-field SK structural theory to finite-dimensional Kac spin glasses in \emph{every} dimension $d \ge 1$, without any perturbing Hamiltonian and without any strict spectral positivity assumption on the interaction kernel. The core new mechanism is a quantitative pressure-to-gradient principle: the polynomial convergence rate for the Kac free energy feeds into a heat-semigroup variation of the coupling profile, yielding an explicit polynomial decay of the spatial overlap gradient energy that forces coherence across deterministic regions of \emph{super-range} diameter $O(R^{1+c})$ ($c > 0$). Once super-range coherence holds, a decoupled block-SK comparison turns exponential SK finite-replica deviation bounds into vanishing Kac probabilities, opening the door to cavity identification of the full overlap array, quenched local spin distributions, and---via a two-array cavity analysis coupled with an orthogonal-subspace sign symmetry---local temperature chaos at zero field.
+
+\subsection{Model and Conventions}\label{subsec:model}
+
+Fix a spatial dimension $d \ge 1$. An \emph{admissible interaction profile} is a function $K \in C_c^\infty(\R^d)$ that is nonnegative ($K \ge 0$), even ($K(-x) = K(x)$), compactly supported in $\{x \in \R^d : |x|_\infty \le r_K\}$, normalized to $\int_{\R^d} K(x)\,dx = 1$, and satisfies
+\begin{equation}\label{eq:K-assumption}
+ \widehat{K}(\xi) := \int_{\R^d} K(x) e^{-i\xi\cdot x}\,dx \ge 0
+ \qquad \text{for every } \xi \in \R^d.
+\end{equation}
+In particular, every autocorrelation $K = \phi * \tilde{\phi}$ with $0 \le \phi \in C_c^\infty(\R^d)$, $\tilde{\phi}(x) = \phi(-x)$, and $\int \phi = 1$ is admissible, and arbitrary real zeros of $\widehat{K}$ are permitted.
+
+For $R \ge 1$ sufficiently large that $Z_R := \sum_{y \in \Z^d} K(y/R) > 0$, define the lattice profile $J_R(y) := K(y/R)/Z_R$ on $\Z^d$. On the $d$-dimensional periodic torus $\Lambda_L := (\Z/L\Z)^d$ of volume $N = L^d$, define the periodized coupling profile
+\begin{equation}\label{eq:J-def}
+ J(x) = J_{R,L}(x) := \sum_{z \in \Z^d} J_R(x + Lz), \qquad x \in \Lambda_L.
+\end{equation}
+Then $J(x) \ge 0$, $J(-x) = J(x)$, and $\sum_{x \in \Lambda_L} J(x) = 1$ identically for every $L \ge 1$. For $L > 2 r_K R$, identifying $\Lambda_L$ with $[-L/2, L/2)^d \cap \Z^d$ gives simply $J(x) = K(x/R)/Z_R$. We also write $J$ for the convolution operator $(Jv)_x = \sum_{y \in \Lambda_L} J(x-y) v_y$ on $\R^{\Lambda_L}$, and $(v, w) := N^{-1}\sum_{x \in \Lambda_L} v_x w_x$ for the normalized inner product.
+
+At inverse temperature $\beta > 0$ and zero external field ($h = 0$), let $(g_{x,y})_{x,y \in \Lambda_L}$ be i.i.d.\ standard Gaussian random variables indexed by ordered pairs of sites, and define the zero-field Gaussian Kac Hamiltonian on $\{-1,1\}^{\Lambda_L}$ by
+\begin{equation}\label{eq:ham-def}
+ H_{L,R}(\sigma) = H_{L,R,\beta}(\sigma)
+ := \beta \sum_{x, y \in \Lambda_L} \sqrt{\frac{J(x-y)}{2}}\, g_{x,y}\,\sigma_x\sigma_y.
+\end{equation}
+With $q_x = q_x(\sigma^1,\sigma^2) := \sigma_x^1 \sigma_x^2$, its covariance is
+\begin{equation}\label{eq:ham-cov}
+ \E\big[H_{L,R}(\sigma^1) H_{L,R}(\sigma^2)\big]
+ = \frac{\beta^2}{2}\sum_{x,y \in \Lambda_L} J(x-y) q_x q_y
+ = \frac{\beta^2}{2} N (q, Jq).
+\end{equation}
+The Gibbs measure and expected pressure per site are
+\begin{align*}
+ G_{L,R}(\sigma) &= G_{L,R,\beta}(\sigma) := \frac{e^{H_{L,R}(\sigma)}}{\sum_{\tau \in \{-1,1\}^{\Lambda_L}} e^{H_{L,R}(\tau)}}, \\
+ p_{L,R}(\beta) &= p_L(\beta; J) := \frac{1}{N}\,\E \log \sum_{\sigma \in \{-1,1\}^{\Lambda_L}} e^{H_{L,R}(\sigma)}.
+\end{align*}
+We write $\la \cdot \ra = \la \cdot \ra_{L,R}$ for expectation with respect to i.i.d.\ replicas $\sigma^1, \sigma^2, \ldots \sim G_{L,R}$ at fixed disorder $g$, and $\E$ for expectation over $g$.
+
+\begin{remark*}[Equivalence of conventions]
+Removing the diagonal terms $x = y$ in~\eqref{eq:ham-def} removes the configuration-independent centered Gaussian random variable $\beta\sqrt{J(0)/2}\sum_{x\in\Lambda_L} g_{x,x}$ (since $\sigma_x^2 = 1$), leaving both the Gibbs measure $G_{L,R}$ and the expected pressure $p_{L,R}(\beta)$ unchanged; the remaining sum has the same distribution as the unordered-pair Hamiltonian $\beta \sum_{\{x,y\}, x \neq y} \sqrt{J(x-y)}\,\tilde{g}_{xy}\sigma_x\sigma_y$. For the complete graph $J \equiv N^{-1}$, the ordered-pair Hamiltonian has covariance $\frac{\beta^2}{2} N R(\sigma^1,\sigma^2)^2$ ($\xi(q) = \beta^2 q^2/2$, $\kappa(q) = \xi'(q) = \beta^2 q$), whereas the unordered-pair SK Hamiltonian of~\cite{AL7/10} has covariance $\frac{\beta^2}{2}(N R(\sigma^1,\sigma^2)^2 - 1)$ (smaller by $\beta^2/2$ from the omitted diagonal terms); both have the exact same Gibbs measure, finite-volume expected pressure $p_{N,\beta}$, and limiting SK Parisi free energy $P_\beta := \lim_{N \to \infty} p_{N,\beta}$~\cite{AL26,AL7/10,Lop26}. Likewise, replacing the exact lattice normalization $Z_R$ by $R^d$ rescales $\beta$ to $\beta\sqrt{Z_R/R^d}$, where $|Z_R/R^d - 1| = O_k(R^{-k})$ for every $k \ge 1$ by Poisson summation (Lemma~\ref{lem:psd}), shifting the pressure by $O_k(R^{-k})$.
+\end{remark*}
+
+For any nonempty subset $D \subset \Lambda_L$, define the local overlap and infinite-replica local overlap array
+\[
+ R_D(\sigma^a, \sigma^b) = R_D^{ab} := \frac{1}{|D|}\sum_{x \in D} \sigma_x^a \sigma_x^b,
+ \qquad
+ R_D := (R_D^{ab})_{1 \le a < b < \infty} \in \Omega := [-1,1]^I,
+\]
+where $I = \{(a,b) \in \N^2 : a < b\}$ and $\Omega$ carries the compact product topology. Let $\mu_\beta$ be the unique minimizer of the zero-field SK Parisi functional at inverse temperature $\beta > 1$, with $Q = q_\beta := \max\operatorname{supp}\mu_\beta \in (0,1)$. By Lopatto~\cite[Theorem~1.1]{Lop26}, $\mu_\beta$ has the form $\mu_\beta(ds) = \rho_\beta(s)\mathbf{1}_{[0,q_\beta)}(s)\,ds + c_\beta \delta_{q_\beta}(ds)$ with $q_\beta, c_\beta \in (0,1)$, $\rho_\beta \ge 0$ smooth, and full support $\operatorname{supp}\mu_\beta = [0, q_\beta]$. As in~\cite[Section~1.2]{AL26}, let $R^{\mu_\beta, 0} = (\varepsilon_a \varepsilon_b U_{ab})_{a < b}$ be the symmetrized Ruelle probability cascade (RPC) overlap array associated with $\mu_\beta$ (with i.i.d.\ fair signs $\varepsilon_a \in \{-1,1\}$ independent of the nonnegative RPC array $(U_{ab})_{a<b}$), and let $Q_{\mathrm{SK}(\beta),0}^{\mathrm{RPC}} \in \cP(\Omega)$ denote the random quenched RPC overlap-array law given the cascade environment $G_{\mu_\beta}^{\mathrm{RPC}}$.
+
+\subsection{Main Theorems}\label{subsec:results}
+
+Set
+\[
+ a(d) := \frac{7d}{7d + 10} \ge \frac{7}{17}.
+\]
+Let $\Delta$ denote the lattice Laplacian $(\Delta f)(x) = \sum_{j=1}^d (f(x+e_j) + f(x-e_j) - 2f(x))$, $A := R^2 \Delta$, and $F := J^{1/2} q$ where $J^{1/2}$ is the positive semidefinite operator square root of $J$.
+
+\begin{theorem}[Quantitative Kac free energy and spatial overlap gradient bound]\label{thm:main-rate-grad}
+Fix $d \ge 1$, $\beta > 1$, and an admissible interaction profile $K \in C_c^\infty(\R^d)$ as in Section~\ref{subsec:model}. There exist constants $C = C(\beta, d, K) < \infty$ and $R_1 = R_1(d, K) \ge 1$ such that for all $R \ge R_1$ and all $L \ge R$:
+\begin{enumerate}
+\item[(a)] The finite-volume Kac pressure obeys the two-sided polynomial bound
+\begin{equation}\label{eq:main-rate}
+ 0 \le P_\beta - p_{L,R}(\beta) \le C R^{-a(d)}, \qquad a(d) = \frac{7d}{7d+10}.
+\end{equation}
+\item[(b)] The spatial gradient energy of the smoothed two-replica overlap field $F = J^{1/2} q$ satisfies
+\begin{equation}\label{eq:main-grad}
+ \mathcal{E}_R := \E\la (F, -AF) \ra_{L,R}
+ = R^2 \sum_{j=1}^d \E\la |F(e_j) - F(0)|^2 \ra_{L,R}
+ \le C R^{-a(d)/6}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Super-range synchronization, full Parisi RSB, ultrametricity, and quenched overlap laws]\label{thm:main-array}
+Fix $d \ge 1$, $\beta > 1$, an admissible interaction profile $K \in C_c^\infty(\R^d)$, and any exponent $0 < c < a(d)/12$ (in particular $c = 1/100$ works in every dimension $d \ge 1$). Along every sequence $(L_n, R_n)$ with $R_n \to \infty$ and $L_n / R_n^{1+c} \to \infty$, let $C_n^{(1)},\ldots,C_n^{(p)} \subset \Lambda_{L_n}$ be any fixed finite collection of deterministic growing cubic windows ($\operatorname{side}(C_n^{(j)}) \to \infty$) of joint diameter $O(R_n^{1+c})$. Then:
+\begin{enumerate}
+\item[(a)] \emph{(Annealed joint array synchronization, ultrametricity, and full RSB)} The joint multi-window overlap array $\big(R_{C_n^{(1)}},\ldots,R_{C_n^{(p)}}\big)$ converges weakly on $\Omega^p$ to the diagonal copy $\big(R^{\mu_\beta, 0},\ldots,R^{\mu_\beta, 0}\big)$ of the zero-field SK Parisi cascade array. In particular, the limiting overlap array satisfies the full Ghirlanda--Guerra identities~\cite[Theorem~1.1]{AL26} for the next absolute overlap $|R_{1,n+1}|$ given the signed array $(R_{ij})_{1 \le i < j \le n}$, ultrametricity of absolute overlaps $|R_{12}| \ge \min(|R_{13}|, |R_{23}|)$ almost surely, Poisson--Dirichlet $\mathrm{PD}(\mu_\beta([0,q]), 0)$ cluster frequencies for clusters of $|R_{ij}| > q$ at every $0 < q < Q$~\cite[Corollary~1.5]{AL26} (with a single cluster at $q = 0$), and full replica symmetry breaking support $\operatorname{supp}\mu_\beta = [0, q_\beta]$~\cite{Lop26}.
+\item[(b)] \emph{(Quenched overlap-array law and non-self-averaging)} The random quenched joint overlap-array distribution
+\[
+ Q_{n; C^{(1)},\ldots,C^{(p)}}^g := G_{L_n, R_n}^{\otimes \infty} \circ \big(R_{C_n^{(1)}},\ldots,R_{C_n^{(p)}}\big)^{-1} \in \cP(\Omega^p)
+\]
+converges in distribution to $\mathrm{diag}_\# Q_{\mathrm{SK}(\beta),0}^{\mathrm{RPC}}$ in $\cP(\Omega^p)$. Moreover, for any single window $C_n = C_n^{(1)}$ and any bounded Borel function $\psi : [0,1] \to \R$ whose discontinuity set has $\mu_\beta$-measure zero,
+\begin{equation}\label{eq:main-var}
+ \lim_{n \to \infty} \operatorname{Var}_g\big(\la \psi(|R_{C_n}^{12}|) \ra_{L_n, R_n}\big)
+ = \frac{1}{3}\operatorname{Var}_{\mu_\beta}(\psi).
+\end{equation}
+Since $\mu_\beta$ is non-degenerate for $\beta > 1$, the quenched local overlap distribution $G_{L_n, R_n}^{\otimes 2} \circ |R_{C_n}^{12}|^{-1}$ does not converge weakly in probability to any deterministic measure.
+\end{enumerate}
+\end{theorem}
+
+To state the limiting quenched local spin law, let $G$ denote the symmetrized random directing probability measure on the sphere $S_Q = \{v \in \ell^2 : \|v\|^2 = Q\}$ associated with $G_{\mu_\beta}^{\mathrm{RPC}}$ (so that i.i.d.\ draws from $G$ have signed overlap array $R^{\mu_\beta, 0}$). Conditional on $G$, let $(Y^{(x)})_{x \in \Z^d}$ be mutually independent copies of the centered Gaussian process on $S_Q$ with covariance $\E[Y^{(x)}(v) Y^{(x)}(w) \mid G] = \beta^2 (v \cdot w)$. For any finite set $A = \{x_1,\ldots,x_m\}$ of $m$ distinct sites, define the random probability measure $\mu_{\mathrm{SK}(\beta); A}^{\mathrm{quench}} \in \cP(\{-1,1\}^A)$ and cavity-reweighted directing measure $\widehat{G}_A$ by
+\begin{equation}\label{eq:main-spin-law}
+\begin{aligned}
+ \mu_{\mathrm{SK}(\beta); A}^{\mathrm{quench}}(e)
+ &:= \frac{\int_{S_Q} \prod_{r=1}^m \frac{1}{2} e^{e_r Y^{(x_r)}(v)}\, G(dv)}
+         {\int_{S_Q} \prod_{r=1}^m \cosh(Y^{(x_r)}(v))\, G(dv)},
+ \\[1ex]
+ \widehat{G}_A(dv)
+ &:= \frac{\prod_{r=1}^m \cosh(Y^{(x_r)}(v))\, G(dv)}
+         {\int_{S_Q} \prod_{r=1}^m \cosh(Y^{(x_r)}(w))\, G(dw)},
+\end{aligned}
+\end{equation}
+and put $\widehat{Q}_A^{\mathrm{RPC}} := \widehat{G}_A^{\otimes \infty} \circ (v^a \cdot v^b)_{a < b}^{-1} \in \cP(\Omega)$. By cavity invariance of the SK directing measure~\cite[Corollary~1.6]{AL26} (equality in law of isometry classes), marginalizing~\eqref{eq:main-spin-law} over any site $x_m \in A$ yields the exact same formula with $G$ replaced by $\mathcal{C}_{\beta,0}(G) \stackrel{d}{=} G$, while the remaining fields $(Y^{(x_r)})_{r<m}$ retain their fixed conditional Gaussian law on the ambient Hilbert space independently of the first tilt. Hence the laws of the random probability measures $\mu_{\mathrm{SK}(\beta); A}^{\mathrm{quench}}$ form a projective family over finite $A \subset \Z^d$ and define the unique law of a random infinite-volume probability measure $\Gamma_{\mathrm{SK}(\beta)} \in \cP(\{-1,1\}^{\Z^d})$ whose marginal on every finite $A \subset \Z^d$ has the law of~\eqref{eq:main-spin-law}.
+
+\begin{theorem}[Limiting quenched local spin distributions and infinite-volume Gibbs law]\label{thm:main-spins}
+Under the hypotheses of Theorem~\ref{thm:main-array}, let $A_n = \{x_{n,1},\ldots,x_{n,m}\} \subset \Lambda_{L_n}$ be any deterministic sequence of ordered lists of $m$ distinct sites ($m \ge 1$ fixed) and $C_n \subset \Lambda_{L_n}$ any deterministic growing cubic window such that $A_n \cup C_n$ has diameter $O(R_n^{1+c})$. Then:
+\begin{enumerate}
+\item[(a)] The pair $\big(G_{L_n, R_n}|_{A_n},\, Q_{n; C_n}^g\big)$ converges in distribution on the space $\cP(\{-1,1\}^m) \times \cP(\Omega)$ to $\big(\mu_{\mathrm{SK}(\beta); [m]}^{\mathrm{quench}},\, \widehat{Q}_{[m]}^{\mathrm{RPC}}\big)$, uniformly over all $m$-element subsets $A_n$ in a cube of side $O(R_n^{1+c})$.
+\item[(b)] Viewing $G_{L_n, R_n}$ as a random probability measure on $\{-1,1\}^{\Z^d}$ (via periodic extension from $[-L_n/2, L_n/2)^d$), $G_{L_n, R_n}$ converges in distribution to $\Gamma_{\mathrm{SK}(\beta)}$ in the weak topology on $\cP(\{-1,1\}^{\Z^d})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Zero-field local temperature chaos]\label{thm:main-chaos}
+Fix $d \ge 1$, distinct inverse temperatures $\beta_1 \neq \beta_2$ with $\beta_1, \beta_2 > 1$, an admissible interaction profile $K \in C_c^\infty(\R^d)$, and $0 < c < a(d)/12$. Couple $G_{L,R,\beta_1}$ and $G_{L,R,\beta_2}$ through the same Gaussian disorder $g$, and let $(\sigma, \tau) \sim G_{L,R,\beta_1} \otimes G_{L,R,\beta_2}$ conditionally on $g$. Along every sequence $(L_n, R_n)$ with $R_n \to \infty$ and $L_n / R_n^{1+c} \to \infty$, and for every sequence of deterministic growing cubic windows $C_n \subset \Lambda_{L_n}$ of arbitrary growing side $s_n \to \infty$ ($s_n \le L_n$),
+\begin{equation}\label{eq:main-chaos}
+ \lim_{n \to \infty} \E\big\la R_{C_n}(\sigma, \tau)^2 \big\ra_{L_n, R_n} = 0.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Infinite-volume-first limit]\label{cor:inf-vol-first}
+Fix $d \ge 1$, an admissible interaction profile $K \in C_c^\infty(\R^d)$, and $0 < c < a(d)/12$. For each $R \ge 1$ and $\beta > 1$ (resp.\ distinct $\beta_1, \beta_2 > 1$), let $\Gamma_R \in \cP(\{-1,1\}^{\Z^d})$ (resp.\ $(\Gamma_R^{(\beta_1)}, \Gamma_R^{(\beta_2)})$) be any subsequential weak limit of the periodic-torus Gibbs measures $G_{L,R,\beta}$ (resp.\ $(G_{L,R,\beta_1}, G_{L,R,\beta_2})$ with common disorder $g$) as $L \to \infty$ at fixed $R$ (in particular, a random infinite-volume Gibbs state sampled from any subsequential Aizenman--Wehr metastate obtained by extracting a joint weak limit of disorder and state and disintegrating~\cite{AW90}). Then as $R \to \infty$, Theorems~\ref{thm:main-array}, \ref{thm:main-spins}, and~\ref{thm:main-chaos} hold verbatim with $G_{L_n, R_n}$ replaced by $\Gamma_R$ (resp.\ $(\Gamma_R^{(\beta_1)}, \Gamma_R^{(\beta_2)})$), where the variance in~\eqref{eq:main-var} is taken over the law of the random state $\Gamma_R$ (including any extra metastate randomness) and in Theorem~\ref{thm:main-chaos} the growing cubic windows $C_R \subset \Z^d$ may have arbitrary growing side $s_R \to \infty$.
+\end{corollary}
+
+\medskip
+\noindent\textbf{Organization.}
+Section~\ref{sec:quant-ft} proves the quantitative two-sided free energy bound (Theorem~\ref{thm:main-rate-grad}(a)) and its uniformity under heat-semigroup smoothing. Section~\ref{sec:diffusion} derives the spatial gradient energy bound (Theorem~\ref{thm:main-rate-grad}(b)) via Hellinger convexity and establishes super-range synchronization of overlaps and arbitrary single-temperature local replica monomials without any spectral lower bound. Section~\ref{sec:array-cavity} proves macroblock deviation suppression, the energy identity, and Theorem~\ref{thm:main-array}. Section~\ref{sec:quenched-spins} proves Theorem~\ref{thm:main-spins} and Corollary~\ref{cor:inf-vol-first}. Finally, Section~\ref{sec:temperature} establishes Theorem~\ref{thm:main-chaos}.
+
+\section{Quantitative Two-Sided Free Energy Bounds}\label{sec:quant-ft}
+
+In this section we prove Theorem~\ref{thm:main-rate-grad}(a) in a general kernel form that applies directly to the heat-smoothed kernels of Section~\ref{sec:diffusion}. Throughout, a \emph{coupling profile} on $\Lambda = \Lambda_L = (\Z/L\Z)^d$ ($N = L^d$) is a function $J : \Lambda \to [0,\infty)$ satisfying
+\begin{equation}\label{eq:J-stoch}
+ J(-x) = J(x), \qquad \sum_{x \in \Lambda} J(x) = 1.
+\end{equation}
+We use the ordered-pair Hamiltonian $H_J(\sigma) = \beta \sum_{x,y \in \Lambda} \sqrt{J(x-y)/2}\, g_{x,y}\sigma_x\sigma_y$ of~\eqref{eq:ham-def} with covariance $C_J(\sigma^1,\sigma^2) = \frac{\beta^2}{2} N (q, Jq)$ and pressure $p_L(\beta; J) = N^{-1}\E\log\sum_\sigma e^{H_J(\sigma)}$. We recall the two mean-field inputs for the zero-field SK pressure $p_{N,\beta}$ (the case $J \equiv N^{-1}$):
+\begin{itemize}
+\item \emph{Guerra's upper bound}~\cite{Guerra03} (restated in~\cite[\S1.2]{AL7/10}): $p_{N,\beta} \le P_\beta$ for all $N \ge 1$ and $\beta > 0$.
+\item \emph{Aronow--Lopatto finite-size bound}~\cite[Theorem~1.1]{AL7/10}: for every $\beta > 1$, there exists $C_\beta < \infty$ such that $P_\beta - p_{N,\beta} \le C_\beta N^{-7/10}$ for all $N \ge 2$.
+\end{itemize}
+
+\begin{lemma}[Torus positivity via Poisson summation]\label{lem:psd}
+For any admissible interaction profile $K \in C_c^\infty(\R^d)$, the periodized lattice profile $J = J_{R,L}$ of~\eqref{eq:J-def} satisfies $Z_R = R^d(1 + O_k(R^{-k}))$ for every $k \ge 1$, and its circulant matrix $[J(x-y)]_{x,y \in \Lambda_L}$ is positive semidefinite with eigenvalues $0 \le \widehat{J}(\theta) \le 1$ for every $L \ge 1$ and every $R \ge R_0(K)$.
+\end{lemma}
+
+\begin{proof}
+For every torus frequency $\theta \in (2\pi/L)\Z^d \cap [-\pi,\pi)^d$,
+\[
+ Z_R \widehat{J}(\theta)
+ = Z_R \sum_{x \in \Lambda_L} J_{R,L}(x) e^{-i\theta\cdot x}
+ = \sum_{y \in \Z^d} K(y/R) e^{-i\theta\cdot y}
+ = R^d \sum_{m \in \Z^d} \widehat{K}\big(R(\theta + 2\pi m)\big),
+\]
+where the last equality holds pointwise by the Poisson summation formula since $K \in C_c^\infty(\R^d)$ implies $\widehat{K} \in \mathcal{S}(\R^d)$. Setting $\theta = 0$ gives $Z_R = R^d(1 + O_k(R^{-k}))$ by rapid decay of $\widehat{K}$ and $\widehat{K}(0) = 1$. Since $\widehat{K} \ge 0$ everywhere, $\widehat{J}(\theta) \ge 0$, while $\widehat{J}(\theta) \le \sum_{x \in \Lambda_L} J(x) = 1$.
+\end{proof}
+
+We repeatedly use the standard Gaussian interpolation identity~\cite{Tal11,Pan13}: if $X, Y$ are independent centered Gaussian processes on a finite set $\Sigma$ with covariances $C_X, C_Y$, and $\varphi(t) = N^{-1}\E\log\sum_{\sigma\in\Sigma} \exp(\sqrt{t}\,X_\sigma + \sqrt{1-t}\,Y_\sigma)$, then
+\begin{equation}\label{eq:gauss-interp}
+ \varphi'(t) = \frac{1}{2N}\,\E\big\la \Delta(\sigma,\sigma) - \Delta(\sigma^1,\sigma^2)\big\ra_t,
+ \qquad \Delta := C_X - C_Y.
+\end{equation}
+Indeed, differentiating under the expectation gives $\varphi'(t) = \frac{1}{2N}\E\la t^{-1/2} X_\sigma - (1-t)^{-1/2} Y_\sigma \ra_t$, and Gaussian integration by parts in $X$ and $Y$ yields~\eqref{eq:gauss-interp}.
+
+\begin{proposition}[Exact SK upper comparison]\label{prop:upper}
+Let $J$ satisfy~\eqref{eq:J-stoch} and be positive semidefinite on $\Lambda_L$. Then $p_L(\beta; J) \le p_{N,\beta} \le P_\beta$ for all $\beta > 0$ and all $L \ge 1$.
+\end{proposition}
+
+\begin{proof}
+Let $P_0$ be the orthogonal projection onto constant functions on $\Lambda_L$, with matrix entries $N^{-1}$. Because $J$ is symmetric, positive semidefinite, and stochastic, it acts as the identity on constants and has all other eigenvalues in $[0,1]$; hence $J - P_0$ is positive semidefinite. Let $H_{\mathrm{SK}}$ be an independent ordered-pair SK Hamiltonian on $\Lambda_L$, with covariance $C_{\mathrm{SK}}(\sigma^1,\sigma^2) = \frac{\beta^2}{2} N (q, P_0 q)$. Applying~\eqref{eq:gauss-interp} to $X = H_J$ and $Y = H_{\mathrm{SK}}$, we have $\Delta(\sigma,\sigma) = \frac{\beta^2}{2} N (1 - 1) = 0$ and $\Delta(\sigma^1,\sigma^2) = \frac{\beta^2}{2} N (q, (J - P_0)q)$, so
+\[
+ \varphi'(t) = -\frac{\beta^2}{4}\,\E\big\la (q, (J - P_0)q) \big\ra_t \le 0.
+\]
+Hence $p_L(\beta; J) = \varphi(1) \le \varphi(0) = p_{N,\beta} \le P_\beta$ by Guerra's bound~\cite{Guerra03}.
+\end{proof}
+
+\begin{definition}[Box-oscillation sum]\label{def:osc}
+For $\rho \ge 0$ and $J : \Lambda_L \to \R$, set
+\[
+ \mathrm{Osc}_\rho J(y) := \sup_{|z|_\infty \le \rho} |J(y+z) - J(y)|,
+ \qquad
+ \omega_\rho(J) := \sum_{y \in \Lambda_L} \mathrm{Osc}_\rho J(y).
+\]
+\end{definition}
+
+\begin{proposition}[Quantitative Franz--Toninelli lower bound]\label{prop:lower}
+Let $J$ satisfy~\eqref{eq:J-stoch} (positive semidefiniteness is not needed), let $\beta > 1$, and let $\ell \ge 2$ be an integer with $\ell \le L$. Then
+\begin{equation}\label{eq:prop-lower}
+ P_\beta - p_L(\beta; J) \le C_\beta\,\ell^{-7d/10} + \frac{\beta^2}{4}\,\omega_{4\ell}(J),
+\end{equation}
+where $C_\beta$ is the constant of~\cite[Theorem~1.1]{AL7/10}.
+\end{proposition}
+
+\begin{proof}
+Write $L = m\ell + r$ with $m \ge 1$ and $0 \le r < \ell$, and partition $\Z/L\Z$ into $m$ consecutive intervals of length $\ell$ with the remainder $r$ merged into the last interval (so its length is $\ell + r < 2\ell$). Taking $d$-fold products partitions $\Lambda_L$ into boxes $B_1,\ldots,B_M$ with $N_b := |B_b| \in [\ell^d, 2^d\ell^d)$ and every side strictly less than $2\ell$. Write $b(x)$ for the box containing $x$.
+
+Let $H_B$ be the independent ordered-pair block-SK Hamiltonian on the boxes $B_1,\ldots,B_M$, with covariance $C_B(\sigma^1,\sigma^2) = \frac{\beta^2}{2}\sum_{b=1}^M N_b Q_b^2$, where $Q_b := N_b^{-1}\sum_{x \in B_b} q_x$. Since $N_b \ge \ell^d \ge 2$,~\cite[Theorem~1.1]{AL7/10} gives
+\[
+ p_L(\beta; B) = \sum_{b=1}^M \frac{N_b}{N}\, p_{N_b,\beta} \ge P_\beta - C_\beta \ell^{-7d/10}.
+\]
+Applying~\eqref{eq:gauss-interp} to $X = H_J$ and $Y = H_B$, we have $\Delta(\sigma,\sigma) = 0$ and $\Delta(\sigma,\sigma) - \Delta(\sigma^1,\sigma^2) = \frac{\beta^2}{2}\Gamma(q)$ with
+\[
+ \Gamma(q) := \sum_{b=1}^M N_b Q_b^2 - \sum_{x,y \in \Lambda_L} J(x-y) q_x q_y.
+\]
+Define the box-averaged kernel $\bar{J}_{bb'} := (N_b N_{b'})^{-1}\sum_{x \in B_b,\, y \in B_{b'}} J(x-y)$ and the symmetric nonnegative matrix $W_{bb'} := \sqrt{N_b N_{b'}}\,\bar{J}_{bb'}$. With $u_b := \sqrt{N_b} Q_b$, we have $\sum_{x,y} \bar{J}_{b(x)b(y)} q_x q_y = u^\top W u$. By Schur's test with positive weights $h_b = \sqrt{N_b}$,
+\[
+ \frac{1}{h_b}\sum_{b'=1}^M W_{bb'} h_{b'}
+ = \frac{1}{N_b}\sum_{x \in B_b}\sum_{y \in \Lambda_L} J(x-y) = 1,
+\]
+so $\|W\|_{2\to 2} \le 1$ and $u^\top W u \le \|u\|_2^2 = \sum_b N_b Q_b^2$. For the remainder $E_{xy} := J(x-y) - \bar{J}_{b(x)b(y)}$, any $x, x' \in B_b$ and $y, y' \in B_{b'}$ satisfy $|(x'-y') - (x-y)|_\infty \le 4\ell$, so $|E_{xy}| \le \mathrm{Osc}_{4\ell} J(x-y)$ and $\sum_{x,y}|E_{xy}| \le N\omega_{4\ell}(J)$. Thus $\Gamma(q) \ge -N\omega_{4\ell}(J)$ for all $q \in [-1,1]^{\Lambda_L}$, giving $\varphi'(t) = \frac{\beta^2}{4N}\E\la \Gamma \ra_t \ge -\frac{\beta^2}{4}\omega_{4\ell}(J)$. Integrating over $t \in [0,1]$ yields $p_L(\beta; J) \ge p_L(\beta; B) - \frac{\beta^2}{4}\omega_{4\ell}(J)$, proving~\eqref{eq:prop-lower}.
+\end{proof}
+
+\begin{lemma}[Oscillation of the Kac profile]\label{lem:osc}
+Define $\omega_\rho(J_R) := \sum_{y \in \Z^d} \sup_{|z|_\infty \le \rho} |J_R(y+z) - J_R(y)|$. For $K \in C_c^\infty(\R^d)$ supported in $\{|x|_\infty \le r_K\}$ with Lipschitz constant $\mathrm{Lip}(K)$ (for $|\cdot|_\infty$), and all $R \ge R_0(K)$ such that $Z_R \ge \frac{1}{2} R^d$, every $1 \le \rho \le R$ and every $L \ge 1$ satisfy
+\[
+ \omega_\rho(J_{R,L}) \le \omega_\rho(J_R) \le 2(2r_K + 3)^d\,\mathrm{Lip}(K)\,\frac{\rho}{R}.
+\]
+\end{lemma}
+
+\begin{proof}
+Periodization gives $\mathrm{Osc}_\rho J_{R,L}(x) \le \sum_{z \in \Z^d} \mathrm{Osc}_\rho J_R(x + Lz)$, so summing over $x \in \Lambda_L$ yields $\omega_\rho(J_{R,L}) \le \sum_{y \in \Z^d} \mathrm{Osc}_\rho J_R(y)$. Each term is at most $\mathrm{Lip}(K)\rho/(R Z_R)$ and vanishes unless $|y|_\infty \le r_K R + \rho \le (r_K + 1)R$, a set of at most $(2(r_K+1)R + 1)^d \le (2r_K+3)^d R^d$ sites.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-rate-grad}(a)]
+The lower inequality $P_\beta - p_{L,R}(\beta) \ge 0$ is Proposition~\ref{prop:upper} combined with Lemma~\ref{lem:psd}. For the upper inequality, set $\ell := \lceil R^{10/(10+7d)} \rceil$. For $R \ge R_1(d, K)$ we have $2 \le \ell \le R/4 \le L$. Applying Proposition~\ref{prop:lower} and Lemma~\ref{lem:osc} with $\rho = 4\ell$ yields
+\[
+ P_\beta - p_{L,R}(\beta)
+ \le C_\beta \ell^{-7d/10} + 2\beta^2 (2r_K+3)^d\,\mathrm{Lip}(K)\,\frac{\ell}{R}
+ \le C(\beta, d, K)\, R^{-7d/(7d+10)}. \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Heat-smoothed kernels and all $\beta > 0$]\label{rem:heat-unif}
+If $J$ satisfies~\eqref{eq:J-stoch} and is positive semidefinite, then so is $J_s = e^{s R^2 \Delta} J$ for every $s \ge 0$ (the lattice heat semigroup preserves nonnegativity and unit row sums, and multiplies Fourier coefficients by $e^{-s R^2 \sum_j 4\sin^2(\theta_j/2)} \in (0,1]$). Thus Proposition~\ref{prop:upper} gives $p_L(\beta; J_s) \le P_\beta$ for all $s \ge 0$, and pointwise positivity of the heat kernel gives $\omega_\rho(J_s) \le \omega_\rho(J)$. In particular, for the Kac kernel $J = J_{R,L}$ and its heat orbit $J_s = e^{s R^2 \Delta} J_{R,L}$, Theorem~\ref{thm:main-rate-grad}(a) holds uniformly in $s \ge 0$. Note also that for $0 < \beta \le 1$, replacing~\cite[Theorem~1.1]{AL7/10} by the $O(\beta N^{-1/2})$ bound of~\cite[Theorem~1.1, (1.5)]{AL1/2} gives $0 \le P_\beta - p_{L,R}(\beta) \le C R^{-d/(d+2)}$.
+\end{remark}
+
+\section{Heat-Semigroup Diffusion and Spatial Synchronization}\label{sec:diffusion}
+
+Throughout this section we fix $d \ge 1$, $\beta > 1$, an admissible interaction profile $K \in C_c^\infty(\R^d)$, and $a = a(d) = 7d/(7d+10)$. Let $B$ denote the orthogonal projection that averages on each block of a partition of $\Lambda_L$ into rectangular blocks. For blocks of minimum side $m \gg R$ and every vector $q$ with $|q_x| \le 1$,
+\begin{equation}\label{eq:kac-large}
+ (q, Jq) \ge (q, Bq) - C R/m.
+\end{equation}
+Indeed, positive semidefiniteness of $J$ gives $(q - Bq, J(q - Bq)) \ge 0$, i.e.\ $(q, Jq) \ge 2(JBq, q) - (Bq, JBq)$. The function $JBq$ agrees with $Bq$ outside a boundary strip of relative volume $O(R/m)$, and $(Bq, JBq) \le (Bq, Bq) = (q, Bq)$ since $0 \le \widehat{J} \le 1$.
+
+\subsection{A variation at a kernel with zeros}\label{subsec:hellinger}
+
+Let $\Delta_{\Z^d}$ denote the lattice Laplacian on $\Z^d$, $A_{\Z^d} := R^2 \Delta_{\Z^d}$, and $J_{R, s} := e^{s A_{\Z^d}} J_R$ for $s > 0$; similarly set $A := R^2 \Delta$ and $J_s := e^{s A} J$ on $\Lambda_L$. Smoothness and compact support of $K$ give $\|A_{\Z^d} J_R\|_{\ell^1(\Z^d)} + \|A_{\Z^d}^2 J_R\|_{\ell^1(\Z^d)} \le C$ and $\|A_{\Z^d} J_R\|_{\ell^\infty(\Z^d)} \le C R^{-d}$ for all $R \ge R_0(K)$. Since $e^{t A_{\Z^d}}$ is a contraction in both $\ell^1(\Z^d)$ and $\ell^\infty(\Z^d)$, integrating the first and second derivatives in $s$ yields
+\begin{equation}\label{eq:heat-rem-Zd}
+ \|J_{R,s} - J_R - s A_{\Z^d} J_R\|_{\ell^1(\Z^d)} \le C s^2, \qquad \|J_{R,s} - J_R\|_{\ell^\infty(\Z^d)} \le C s R^{-d}.
+\end{equation}
+Write $\Pi_L f(x) := \sum_{z \in \Z^d} f(x + Lz)$ ($x \in \Lambda_L$) for periodization from $\ell^1(\Z^d)$ to $\ell^1(\Lambda_L)$. Because $\Pi_L$ is a bounded linear contraction in $\ell^1$ satisfying $\Pi_L \Delta_{\Z^d} = \Delta \Pi_L$, the exponential series gives $\Pi_L J_{R,s} = J_s$ and $\Pi_L(A_{\Z^d} J_R) = A J$ for every $L \ge 1$. Consequently~\eqref{eq:heat-rem-Zd} contracts immediately to the torus:
+\begin{equation}\label{eq:heat-rem}
+ \|J_s - J - sAJ\|_{\ell^1(\Lambda_L)} \le C s^2
+ \qquad \text{for every } L \ge 1.
+\end{equation}
+
+\begin{lemma}[Hellinger estimate across zeros]\label{lem:kac-hellinger}
+For $0 < s, u < 1$, all sufficiently large $R \ge R_1(d, K)$, and every $L \ge 1$,
+\begin{equation}\label{eq:kac-hellinger}
+ \sum_{z \in \Lambda_L} \big(\sqrt{J_s(z)} - \sqrt{J(z)}\big)^2
+ \le \sum_{y \in \Z^d} \big(\sqrt{J_{R,s}(y)} - \sqrt{J_R(y)}\big)^2
+ \le C\Big(\frac{s^2}{u} + s\big(u^{1/4} + R^{-1} u^{-1/4}\big) + s^2\Big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first verify the periodization contraction (first inequality in~\eqref{eq:kac-hellinger}). For each residue class $x \in \Lambda_L$, define the nonnegative $\ell^2(\Z^d)$ vectors $a^{(x)}_z := \sqrt{J_{R,s}(x+Lz)}$ and $b^{(x)}_z := \sqrt{J_R(x+Lz)}$. Since $J_s(x) = \|a^{(x)}\|_2^2$ and $J(x) = \|b^{(x)}\|_2^2$, the reverse triangle inequality in $\ell^2(\Z^d)$ gives
+\[
+ \big(\sqrt{J_s(x)} - \sqrt{J(x)}\big)^2
+ = \big|\|a^{(x)}\|_2 - \|b^{(x)}\|_2\big|^2
+ \le \|a^{(x)} - b^{(x)}\|_2^2
+ = \sum_{z \in \Z^d} \big(\sqrt{J_{R,s}(x+Lz)} - \sqrt{J_R(x+Lz)}\big)^2.
+\]
+Summing over $x \in \Lambda_L$ proves the first inequality in~\eqref{eq:kac-hellinger} for every $L \ge 1$.
+
+We now prove the second inequality on $\Z^d$. On $\{y \in \Z^d : K(y/R) > u\}$, use $(\sqrt{b} - \sqrt{a})^2 \le (b - a)^2 / a$ together with~\eqref{eq:heat-rem-Zd} and $J_R(y) \ge c_0 u R^{-d}$ on the $O(R^d)$ sites in $\operatorname{supp}(K(\cdot/R))$ to obtain a contribution at most $C s^2 / u$. On the complement $\{y \in \Z^d : K(y/R) \le u\}$, use $(\sqrt{b} - \sqrt{a})^2 \le |b - a|$ and~\eqref{eq:heat-rem-Zd} to bound the sum by $s\sum_{K(y/R) \le u} |A_{\Z^d} J_R(y)| + C s^2$.
+
+It remains to bound $\sum_{K(y/R) \le u} |A_{\Z^d} J_R(y)|$. Work on a fixed Euclidean cube containing $\operatorname{supp}(K)$ with an extra unit margin; off this cube $A_{\Z^d} J_R$ vanishes identically for large $R$. By Taylor expansion of the centered second differences and $Z_R = R^d(1 + o(1))$, up to an error $O(R^{-1})$ this sum is bounded by a constant multiple of the grid sum of $\sum_{j=1}^d |\partial_j^2 K(y/R)|$ over $\{K(y/R) \le u\}$ weighted by $R^{-d}$.
+
+Fix any coordinate line in the cube and write $f \in C_c^\infty(\R)$ for the restriction of $K$ to the full line. For $M = 1 + \|f''\|_\infty$, nonnegativity of $f$ on $\R$ and Taylor's inequality at $x - f'(x)/M$ give $|f'(x)|^2 \le 2 M f(x)$ (Glaeser's inequality). Partition the segment of the line inside the cube into $O(1/\delta)$ intervals of length at most $\delta = u^{1/4}$. On any interval where $f''$ changes sign or vanishes, the third-derivative bound gives $|f''| \le C\delta$ throughout the interval. On any interval where $f''$ has constant strict sign, $f'$ is monotone, so between the first and last grid sites with $f \le u$ the integral of $|f''|$ is at most $2\sqrt{2Mu} = O(\sqrt{u})$. By boundedness and Lipschitz continuity of $f''$, the grid sum on those low sites weighted by $1/R$ is at most this integral plus $C/R$ (including the one-site case). Summing over all $O(1/\delta)$ intervals gives $C(\delta + \sqrt{u}/\delta + 1/(R\delta))$ on each line, and averaging over the transverse grid weights proves~\eqref{eq:kac-hellinger}.
+\end{proof}
+
+\subsection{Gradient energy and spatial synchronization}\label{subsec:sync}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-rate-grad}(b)]
+With a common Gaussian disorder $(g_{x,y})$, the expected pressure is convex in the vector of ordered-pair coefficients $c_{x,y} = \sqrt{J(x-y)}$. Its supporting-plane inequality at $\sqrt{J}$ evaluated at $\sqrt{J_s}$ uses pointwise square roots and remains valid at zero coefficients. By Gaussian integration by parts, the partial derivative in $c_{x,y}$ at $\sqrt{J}$ is $\frac{\beta^2}{2N}\sqrt{J(x-y)}(1 - \E\la q_x q_y \ra)$. Using translation invariance after taking $\E$ and the identity $2a(b-a) = b^2 - a^2 - (b-a)^2$, we obtain
+\[
+ p_L(\beta; J_s) - p_L(\beta; J)
+ \ge \frac{\beta^2}{4}\sum_{z \in \Lambda_L}
+     \Big[J_s(z) - J(z) - \big(\sqrt{J_s(z)} - \sqrt{J(z)}\big)^2\Big]
+     \big(1 - \E\la q_0 q_z \ra\big).
+\]
+Write $F = J^{1/2} q$. Since $A$ commutes with $J^{1/2}$ and $\sum_z (AJ)(z) = 0$, the contribution of $s AJ$ from the first difference $J_s - J$ on the right-hand side is $\frac{\beta^2 s}{4}\mathcal{E}_R$, where $\mathcal{E}_R = \E\la (F, -AF) \ra = R^2\sum_{j=1}^d \E\la |F(e_j) - F(0)|^2 \ra$. By Proposition~\ref{prop:upper} and Remark~\ref{rem:heat-unif}, $p_L(\beta; J_s) \le P_\beta$, while $P_\beta - p_L(\beta; J) \le C R^{-a}$ for all $L \ge R$ by Theorem~\ref{thm:main-rate-grad}(a). Combining this with~\eqref{eq:heat-rem} and Lemma~\ref{lem:kac-hellinger} (both valid for every $L \ge 1$), and setting $s = R^{-5a/6}$ and $u = R^{-2a/3}$, gives
+\begin{equation}\label{eq:kac-gradient}
+ \mathcal{E}_R \le C\Big(\frac{R^{-a}}{s} + \frac{s}{u} + u^{1/4} + R^{-1} u^{-1/4} + s\Big)
+ \le C' R^{-a/6},
+\end{equation}
+uniformly for all $R \ge R_1(d, K)$ and all $L \ge R$.
+\end{proof}
+
+From this point onward we fix any $0 < c < a(d)/12$ (in particular $c = 1/100$ works in every dimension $d \ge 1$) and work along sequences with $R \to \infty$ and $L/R^{1+c} \to \infty$.
+
+\begin{proposition}[Super-range overlap synchronization without spectral lower bounds]\label{prop:kac-sync}
+Fix $0 < c < a(d)/12$. Along any sequence with $R \to \infty$ and $L/R^{1+c} \to \infty$, averages of $q$ on rectangular blocks of sides comparable to $R^{1+c}$, and values of $Jq$ at points in the same region of diameter $O(R^{1+c})$, agree up to errors tending to zero in mean square, uniformly in their locations. For a partition into such blocks, $(q, Jq) - (q, Bq)$ tends to zero in mean absolute value.
+\end{proposition}
+
+\begin{proof}
+Because $J^{1/2}$ is a contraction on $\ell^2(\Lambda_L)$ commuting with translations,~\eqref{eq:kac-gradient} holds with $F$ replaced by $Jq = J^{1/2} F$. By translation invariance and telescoping along a shortest lattice path of length $l$,
+\[
+ \E\la |(Jq)_x - (Jq)_y|^2 \ra \le C (l/R)^2 R^{-a/6}.
+\]
+For $l = O(R^{1+c})$, this is $O(R^{2c - a/6}) = o(1)$ uniformly in $x, y$ and $L$. On every rectangular block $D$ of sides comparable to $R^{1+c}$, the averages of $q$ and $Jq$ differ deterministically by $O(R^{-c})$, because $J$ has support radius $r_K R$ and only exchanges mass across a boundary strip of relative volume $O(R^{-c})$. Jensen's inequality gives the first assertion. For the second, writing $(q, Jq) - (q, Bq) = N^{-1}\sum_{x\in\Lambda_L} q_x((Jq)_x - (Bq)_x)$ and applying the first assertion inside each block yields $\E\la |(q, Jq) - (q, Bq)| \ra \to 0$.
+\end{proof}
+
+\begin{lemma}[Local two-site permutation estimate]\label{lem:kac-swap}
+Inside a cube of side $\lfloor \epsilon R \rfloor$ ($0 < \epsilon < 1$), the average of any bounded single-site function of finitely many replicas (possibly at different fixed temperatures) on any growing subcube differs from its average on the whole cube by $O(\epsilon) + o(1)$ in expected squared difference.
+\end{lemma}
+
+\begin{proof}
+Let $\pi$ exchange two sites $x, y \in \Lambda_L$ and let $v_b = J(i-j)/2$ be the unscaled variance on ordered bond $b = (i,j)$. Exchanging rows then columns gives
+\[
+ \sum_b |v_{\pi b} - v_b| \le 2\sum_{z \in \Lambda_L} |J(z) - J(z + x - y)| \le C |x - y| / R.
+\]
+For a bounded configuration test $H$ of $n$ replicas with inverse temperatures at most $\bar{\beta}$, interpolating the independent Gaussian variances shows that each derivative in a bond variance equals half the expectation of the second derivative in that bond---a mixed third cumulant of $H$ with two copies of the temperature-weighted spin-product sum on that bond, bounded in absolute value by $8 n^2 \bar{\beta}^2 \|H\|_\infty$ after centering all three variables. Hence the disorder-averaged expectation of $H$ changes by at most $4 n^2 \bar{\beta}^2 \|H\|_\infty \sum_b |v_{\pi b} - v_b| \le C_{\bar{\beta}, n} \|H\|_\infty |x-y|/R$ (extending to zero variances by continuity).
+
+Inside a cube of side $\lfloor \epsilon R \rfloor$, any two ordered pairs of distinct sites are matched by at most two such exchanges at distance $O(\epsilon R)$. Thus the second moments and mixed second moment of the averages on the cube and any growing subcube agree up to $C\epsilon + o(1)$, with diagonal repetitions costing at most a constant times the inverse smaller volume. Expanding the square completes the proof.
+\end{proof}
+
+\subsection{Single-temperature spin averages on smaller windows}\label{subsec:mono}
+
+For a fixed number $n$ of replicas at one temperature $\beta > 1$, let $Z_x = f(\sigma_x^1,\ldots,\sigma_x^n)$ with $|f| \le 1$, and write $Z_D := |D|^{-1}\sum_{x \in D} Z_x$.
+
+\begin{proposition}[Synchronization of arbitrary single-temperature local monomials]\label{prop:kac-mono}
+Fix $0 < c < a(d)/12$. Along any sequence with $R \to \infty$ and $L/R^{1+c} \to \infty$, for any two deterministic growing cubic windows $C, C' \subset \Lambda_L$ of joint diameter $O(R^{1+c})$, $\E\la |Z_C - Z_{C'}|^2 \ra \to 0$.
+\end{proposition}
+
+\begin{proof}
+Fix $\epsilon > 0$, set $m = \lfloor \epsilon R \rfloor$, and fix any constant $A_0 > 0$ with $W = \lfloor A_0 R^{1+c} \rfloor$. We first prove that for a $W$-cube $D$,
+\begin{equation}\label{eq:kac-tiles}
+ \frac{1}{\#\{C \subset D\}}\sum_{C \subset D} \E\la |Z_C - Z_D|^2 \ra \longrightarrow 0,
+\end{equation}
+where $C$ runs over all translates of the $m$-cube contained in $D$.
+
+Partition each axis of $\Lambda_L$ into consecutive intervals of length $W$, merging the remainder into the last interval, so every resulting block in $\cB$ has sides in $[W, 2W)$, and irregular blocks (with any enlarged side) have total volume $O(NW/L) = o(N)$. In each regular block $D \in \cB_{\mathrm{reg}}$, tile by disjoint $m$-cubes with a fixed common offset modulo $m$, keeping only whole tiles. Fix $\delta, \gamma > 0$. We claim that under the disorder-averaged independent block-SK model $H_B$, the event that tiles with $|Z_C - Z_D| > \delta$ cover at least $\gamma N$ sites has probability at most $\exp(-c_{\delta,\gamma} N)$ for large $R$, uniformly in the offset. Indeed, the disorder-averaged law of $n$ replicas under $H_B$ is invariant under independent uniform site permutations $(\pi_D)$ in each block. Condition on the tuple before permuting. For any choice of subset of tiles and signs $s_C \in \{-1, 1\}$ (at most $3^{N/m^d}$ choices), the sum of signed centered tile totals $S(\pi) = \sum_{D, C} s_C \sum_{x \in C} (Z_{\pi_D(x)} - Z_D)$ has mean zero and changes by at most $4$ under any transposition within a block. Revealing the permutations sequentially yields a martingale of at most $N$ steps with increments bounded by $4$ (coupling two completions by a transposition). By Azuma's inequality, $\Prob_\pi(S(\pi) \ge \delta\gamma N) \le \exp(-\delta^2\gamma^2 N / 32)$. Since $3^{N/m^d} = \exp(N\log 3 / m^d)$ and $m \to \infty$, a union bound gives $\exp(-c_{\delta,\gamma} N)$ for all large $R$.
+
+To transfer this exponential bound from $B$ to $J$, let $\cA$ be the event just considered intersected with $\bigcap_{1 \le i < j \le n} \{|(q^{ij}, (J-B)q^{ij})| \le \eta\}$ for a small $\eta > 0$. The discarded part has vanishing Kac probability by Proposition~\ref{prop:kac-sync}. For a symmetric positive semidefinite stochastic kernel $H$ on $\Lambda_L$, write $\Phi_H := N^{-1}\log\sum_\sigma e^{H(\sigma)}$ for the random one-replica normalized log partition function, $G_H$ for its Gibbs measure, and $\Phi_H(\cA) := N^{-1}\log \sum_{(\sigma^1,\ldots,\sigma^n)\in\cA} \exp(\sum_{i=1}^n H(\sigma^i))$ when $\cA \neq \emptyset$. Jensen's inequality gives $\E \Phi_B(\cA) \le n p_L(\beta; B) - c_{\delta,\gamma}$. Interpolating $H_t = \sqrt{t}\,H_J + \sqrt{1-t}\,H_B$ on the fixed constraint $\cA$, the within-tuple covariance change per site is at most $\beta^2 n^2 \eta / 2$ (diagonal terms $q^{ii} \equiv 1$ cancel), while the cross-tuple covariance change per site is at least $-C_{n,\beta} R/W$ by~\eqref{eq:kac-large} (since every block in $\cB$ has minimum side $\ge W$). Gaussian integration by parts yields
+\[
+ \E \Phi_J(\cA) \le n p_L(\beta; B) - c_{\delta,\gamma} + C'_{n,\beta}(\eta + R/W).
+\]
+Here $p_L(\beta; B)$ is the volume-weighted mean SK pressure over blocks of size $\ge W^d$, so $0 \le P_\beta - p_L(\beta; B) \le C_\beta W^{-7d/10}$ by~\cite[Theorem~1.1]{AL7/10}, while $p_L(\beta; J) \to P_\beta$ by Theorem~\ref{thm:main-rate-grad}(a). Choosing $\eta$ small enough makes $\E[\Phi_J(\cA) - n \Phi_J] \le -c_{\delta,\gamma}/2$ for all large $R$ and $L/W$. By Gaussian Poincar\'e, $\operatorname{Var}(\Phi_J(\cA) - n \Phi_J) = O_{n,\beta}(1/N)$ (since the gradient in ordered bond $(x,y)$ has magnitude at most $2n\beta\sqrt{J(x-y)/2}/N$), so $\E[G_J^{\otimes n}(\cA)] \to 0$ uniformly in the offset.
+
+Since $\gamma > 0$ was arbitrary, the expected fraction of bad sites in the retained tiles tends to zero. By translation invariance every regular block has the same expectation; averaging over offsets counts every contained $m$-cube once up to a boundary fraction $O(m/W)$, and letting $\delta \downarrow 0$ yields~\eqref{eq:kac-tiles}.
+
+Finally, for any displacement $v$ with $|v|_\infty \le W/3$, a fixed positive fraction of tile positions allow both $C$ and $C + v$ to lie inside $D$; applying~\eqref{eq:kac-tiles} to both and using translation invariance shows $\E\la |Z_C - Z_{C+v}|^2 \ra \to 0$ uniformly for $|v|_\infty \le W/3$. Choosing $A_0$ large enough for the prescribed windows $C, C'$: any cube of side $\gg m$ is approximated by the mean of its contained $m$-tiles up to a boundary fraction $O(m/\operatorname{side})$; for sides bounded below by a fixed multiple of $R$, send $R \to \infty$ then $\epsilon \downarrow 0$; for sides $o(R)$, compare to a containing $m$-cube via Lemma~\ref{lem:kac-swap}. Passing to subsequences of the side-to-range ratios covers all cases.
+\end{proof}
+
+\begin{corollary}\label{cor:kac-all}
+For any finite collection of deterministic growing cubic windows of joint diameter $O(R^{1+c})$, the averages of $q$ on these windows and the values of $Jq$ at points in this region differ by quantities tending to zero in mean square, uniformly in their locations within the region.
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{prop:kac-mono} to $f(\sigma^1,\sigma^2) = \sigma^1\sigma^2$ to compare every window to a common cube of side $\lfloor A_0 R^{1+c}\rfloor$, then apply Proposition~\ref{prop:kac-sync}.
+\end{proof}
+
+\section{Macroblock Deviation Bounds and One-Temperature Array Identification}\label{sec:array-cavity}
+
+Throughout this section fix $d \ge 1$, $\beta > 1$, $h = 0$, $0 < c < a(d)/12$, and a constant $A_0 > 0$, and work along sequences $(L, R)$ with $R \to \infty$ and $L/R^{1+c} \to \infty$. Set $W = \lfloor A_0 R^{1+c}\rfloor$ (so eventually $L \ge 2W$), partition $\Lambda_L$ into blocks $\cB$ (with regular $W$-cubes $\cB_{\mathrm{reg}}$ and projection $B$) as in the proof of Proposition~\ref{prop:kac-mono}, and let $D_0 = \{0,\ldots,W-1\}^d \in \cB_{\mathrm{reg}}$ be the canonical regular macroblock.
+
+\subsection{Macroblock deviation suppression and energy identity}\label{subsec:macro-dev}
+
+Recall the one-group and two-group constructions of~\cite[Section~3.1]{AL26} for $\xi(q) = \beta^2 q^2/2$, $h = 0$: in the one-group case take $\ell = k \ge 1$ replicas and overlap matrix $M$ with $M_{aa} = 1$, $M_{ab} = S \in [0,1]$ ($a \neq b$); in the two-group case take $\ell = 2k$ replicas indexed by $(g, j) \in \{1,2\} \times \{1,\ldots,k\}$ and $M$ with $M_{aa} = 1$, within-group overlap $S \in [0,1]$, and between-group overlap $r \in [-S, S]$. For any monomial $P_0(\epsilon^1,\ldots,\epsilon^\ell) \in \{-1,1\}$ of the construction, let $c_* = c(P_0; S)$ (resp.\ $c(P_0; r, S)$) be the scalar Parisi coefficient of~\cite[Lemma~3.2]{AL26}. For any block $D \in \cB$ and $\eta, \delta > 0$, define (with the convention $\max_\emptyset := 0$ when $\ell = 1$, so the overlap constraint is vacuous)
+\[
+ A_D(\sigma^1,\ldots,\sigma^\ell) := \frac{1}{|D|}\sum_{x \in D} P_0(\sigma_x^1,\ldots,\sigma_x^\ell),
+\]
+\[
+ \cE_D(\eta, \delta) := \Big\{ (\sigma^1,\ldots,\sigma^\ell) : \max_{1 \le a < b \le \ell} |R_D^{ab} - M_{ab}| < \eta \text{ and } |A_D - c_*| > \delta \Big\}.
+\]
+
+\begin{lemma}[Macroblock deviation suppression]\label{lem:macro-dev}
+Fix $\beta > 1$, a one-group or two-group construction with $\ell \in \{k, 2k\}$ replicas, $\delta > 0$, and $A_0 > 0$. There exists $\eta_0 = \eta_0(\beta,\ell,\delta) > 0$ such that along every sequence $(L_n, R_n)$ with $R_n \to \infty$ and $L_n / R_n^{1+c} \to \infty$,
+\begin{equation}\label{eq:macro-dev}
+ \lim_{n \to \infty} \sup_{r, S, P_0, \, \eta \in (0,\eta_0]}
+ \E\big\la \mathbf{1}_{\cE_{D_0}(\eta,\delta)} \big\ra_{L_n, R_n} = 0,
+\end{equation}
+where the supremum runs over all admissible parameters ($S \in [0,1]$ or $|r| \le S \le 1$), all monomials $P_0$ of the construction, and all $0 < \eta \le \eta_0$.
+\end{lemma}
+
+\begin{proof}
+By~\cite[Lemma~3.4]{AL26} applied to the zero-field SK model with $\xi(q) = \beta^2 q^2/2$, there exist $\eta_0 = \eta_0(\beta,\ell,\delta) > 0$, $C_1, c_0 > 0$, and $M_0 \ge 1$, independent of $r, S, P_0$, and $\eta \in (0,\eta_0]$, such that for every $M \ge M_0$ and $0 < \eta \le \eta_0$,
+\begin{equation}\label{eq:al-lem34}
+ \E\big[G_{\mathrm{SK}, M}^{\otimes \ell}(\cE_{\{1,\ldots,M\}}(\eta,\delta))\big] \le C_1 e^{-c_0 M}.
+\end{equation}
+Fix $\gamma \in (0, 1/2)$, and let $\cG_\gamma := \{\sum_{D \in \cB_{\mathrm{reg}}} \mathbf{1}_{\cE_D(\eta,\delta)} \ge \gamma |\cB_{\mathrm{reg}}|\}$. By translation invariance of $\Lambda_L$,
+\begin{equation}\label{eq:markov-bad}
+ \E\la \mathbf{1}_{\cE_{D_0}(\eta,\delta)} \ra_{L,R} \le \gamma + \E\la \mathbf{1}_{\cG_\gamma} \ra_{L,R}.
+\end{equation}
+Under the decoupled block-SK model $H_B$, blocks $D \in \cB_{\mathrm{reg}}$ are independent SK systems of size $W^d$. For any subset $\mathcal{S} \subset \cB_{\mathrm{reg}}$ of cardinality $s = \lceil \gamma |\cB_{\mathrm{reg}}| \rceil$, independence and~\eqref{eq:al-lem34} (for $W^d \ge M_0$) give $\E[G_B^{\otimes \ell}(\bigcap_{D \in \mathcal{S}} \cE_D(\eta,\delta))] \le (C_1 e^{-c_0 W^d})^s$. A union bound over all $\binom{|\cB_{\mathrm{reg}}|}{s} \le 2^{|\cB_{\mathrm{reg}}|}$ subsets yields
+\[
+ \E\big[G_B^{\otimes \ell}(\cG_\gamma)\big]
+ \le \exp\Big(|\cB_{\mathrm{reg}}|(\log 2 + \gamma\log_+ C_1 - \gamma c_0 W^d)\Big)
+ \le \exp\Big(-\frac{\gamma c_0}{4} N\Big)
+\]
+for all sufficiently large $R$ and $L/W$ (uniformly in $r, S, P_0, \eta \in (0,\eta_0]$).
+
+Set $\zeta := \frac{\gamma c_0}{4\beta^2 \ell^2}$ and $\cA := \cG_\gamma \cap \bigcap_{1 \le a < b \le \ell}\{|(q^{ab}, (J-B)q^{ab})| \le \zeta\}$. If $\cA \neq \emptyset$, interpolating $H_t = \sqrt{t}\, H_J + \sqrt{1-t}\, H_B$ on $\cA$ exactly as in the proof of Proposition~\ref{prop:kac-mono} (using~\eqref{eq:kac-large} for cross pairs, $p_L(\beta; B) \le P_\beta$, and $P_\beta - p_L(\beta; J) \le C R^{-a}$) yields
+\[
+ \E[\Phi_J(\cA) - \ell \Phi_J]
+ \le -\frac{\gamma c_0}{4} + \frac{\beta^2 \ell^2}{4}\Big(\zeta + C_K \frac{R}{W}\Big) + \ell C R^{-a}
+ \le -\frac{\gamma c_0}{8}
+\]
+for all sufficiently large $R$ and $L/W$. Since $\operatorname{Var}(\Phi_J(\cA) - \ell \Phi_J) \le 2\ell^2\beta^2/N$ by Gaussian Poincar\'e, Chebyshev's inequality gives
+\[
+ \E[G_J^{\otimes \ell}(\cA)] \le \exp\Big(-\frac{\gamma c_0}{16} N\Big) + \frac{512 \ell^2 \beta^2}{\gamma^2 c_0^2 N},
+\]
+independently of $r, S, P_0, \eta$. Writing $\Prob_{L,R}(\cdot) := \E\la \mathbf{1}_{\{\cdot\}} \ra_{L,R}$ for the disorder-averaged Gibbs probability, combining this with~\eqref{eq:markov-bad} and a union bound over pairs $a < b$, and applying Proposition~\ref{prop:kac-sync} to bound $\Prob_{L,R}(|(q^{12},(J-B)q^{12})| > \zeta) \to 0$, leaves an upper limit at most $\gamma$. Since $\gamma > 0$ was arbitrary,~\eqref{eq:macro-dev} follows.
+\end{proof}
+
+\begin{lemma}[Second-moment energy identity]\label{lem:energy-id}
+For every fixed $\beta > 1$ and every sequence $(L_n, R_n)$ with $R_n \to \infty$ and $L_n/R_n^{1+c} \to \infty$,
+\begin{equation}\label{eq:energy-id}
+ \lim_{n \to \infty} \E\big\la (R_{D_0}^{12})^2 \big\ra_{L_n, R_n} = \int_0^1 q^2\,\mu_\beta(dq).
+\end{equation}
+In particular, every subsequential limiting overlap law of $R_{D_0}$ satisfies $\E[R_{12}\kappa(R_{12})] = B_{\mu_\beta} := \int_0^1 q\kappa(q)\,\mu_\beta(dq)$.
+\end{lemma}
+
+\begin{proof}
+By Gaussian integration by parts, $\frac{\partial}{\partial \beta'} p_{L,R}(\beta') = \frac{\beta'}{2}(1 - \E\la (q, Jq)\ra_{L,R,\beta'})$, and $p_{L,R}(\beta')$ is convex in $\beta'$. By Theorem~\ref{thm:main-rate-grad}(a), $p_{L_n, R_n}(\beta') \to P_{\beta'}$ for every $\beta'$ in a neighborhood of $\beta$ contained in $(1,\infty)$. By~\cite[Lemma~B.1 and Corollary~B.2]{AL26} (for the pure two-spin model with coefficient $b_2 = \beta'/\sqrt{2}$), $P_{\beta'}$ is differentiable at $\beta$ with $P_\beta' = \frac{\beta}{2}(1 - \int_0^1 q^2\,\mu_\beta(dq))$, so Griffiths' lemma for convex functions gives $\E\la (q, Jq)\ra_{L_n, R_n} \to \int_0^1 q^2\,\mu_\beta(dq)$. By Proposition~\ref{prop:kac-sync}, $\E\la |(q, Jq) - (q, Bq)| \ra_{L_n, R_n} \to 0$. Translation invariance and the $O(W/L_n) \to 0$ boundary-block volume fraction then yield
+\[
+ \E\la (q, Bq)\ra_{L_n, R_n}
+ = \big(1 - O(W/L_n)\big)\E\big\la (R_{D_0}^{12})^2 \big\ra_{L_n, R_n} + O(W/L_n),
+\]
+proving~\eqref{eq:energy-id}. Multiplying by $\beta^2$ gives $\E[R_{12}\kappa(R_{12})] = B_{\mu_\beta}$.
+\end{proof}
+
+\subsection{Site deletion, cavity decomposition, and Jensen transfer}\label{subsec:deletion-transfer}
+
+For any finite set $A \subset \Lambda_L$ of $m \ge 1$ distinct sites, written $A = \{x_1,\ldots,x_m\}$, decompose~\eqref{eq:ham-def} as
+\begin{equation}\label{eq:m-site-decomp}
+ H_{L,R}(\sigma)
+ = H_{L,R}^{(-A)}(\sigma^{(-A)})
+ + \sum_{r=1}^m \sigma_{x_r} z_{x_r}(\sigma^{(-A)})
+ + W_A(\sigma_A),
+\end{equation}
+where $H_{L,R}^{(-A)}$ contains all ordered pairs $(u,v)$ with $u,v \notin A$,
+\[
+ z_{x_r}(\sigma^{(-A)}) := \beta \sum_{y \in \Lambda_L \setminus A} \sqrt{\frac{J(x_r - y)}{2}}\,(g_{x_r, y} + g_{y, x_r})\sigma_y \qquad (1 \le r \le m),
+\]
+and $W_A(\sigma_A) := \beta\sum_{u,v \in A}\sqrt{J(u-v)/2}\,g_{u,v}\sigma_u\sigma_v$. Because they use disjoint ordered-pair Gaussians, $H_{L,R}^{(-A)}$, $z_{x_1},\ldots,z_{x_m}$, and $W_A$ are mutually independent. Conditional on $H_{L,R}^{(-A)}$, each $z_{x_r}$ is centered Gaussian with covariance
+\begin{equation}\label{eq:cav-cov}
+ \E\big[z_{x_r}(\sigma^a) z_{x_r}(\sigma^b) \mid H_{L,R}^{(-A)}\big]
+ = \beta^2 \sum_{y \in \Lambda_L \setminus A} J(x_r - y)\sigma_y^a\sigma_y^b
+ = \beta^2 (J q^{ab})_{x_r} + O(m\beta^2 R^{-d})
+\end{equation}
+and diagonal variance $\beta^2(1 - \sum_{y \in A} J(x_r - y)) \le \beta^2$. Write $G_{L,R}^{(-A)}$ for the reduced Gibbs measure on $\{-1,1\}^{\Lambda_L \setminus A}$ with Hamiltonian $H_{L,R}^{(-A)}$ (equivalently on $\{-1,1\}^{\Lambda_L}$ with independent fair spins on $A$), and $\widetilde{G}_{L,R}$ for the Gibbs measure on $\{-1,1\}^{\Lambda_L}$ with $W_A$ omitted.
+
+\begin{lemma}[Deletion transfer and intra-$A$ removal]\label{lem:jensen-transfer}
+For any subset $A \subset \Lambda_L$ of $m \ge 1$ distinct sites:
+\begin{enumerate}
+\item[(a)] $\E\|G_{L,R} - \widetilde{G}_{L,R}\|_{\mathrm{TV}} \le C_{\beta, K} m R^{-d/2}$, with $G_{L,R} = \widetilde{G}_{L,R}$ identically when $m = 1$.
+\item[(b)] For every integer $k \ge 1$ and every measurable function $E : (\{-1,1\}^{\Lambda_L \setminus A})^k \to [0,\infty)$,
+\begin{equation}\label{eq:jensen-transfer}
+ \E\big[(G_{L,R}^{(-A)})^{\otimes k}(E)\big]
+ \le e^{k m \beta^2 / 2}\,\E\big[G_{L,R}^{\otimes k}(E)\big].
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) When $m = 1$, $W_{\{x_1\}} = \beta\sqrt{J(0)/2}\, g_{x_1, x_1}$ is independent of $\sigma$ and cancels from $G_{L,R}$. For general $m \ge 1$, $\operatorname{Var}(W_A(\sigma_A)) = \frac{\beta^2}{2}\sum_{u,v\in A} J(u-v) \le \frac{\beta^2 m^2}{2}\|J\|_\infty \le C_{\beta, K}^2 m^2 R^{-d}$. By the relative-entropy and Pinsker bound~\cite[Appendix~B.3]{AL26}, $\E\|G_{L,R} - \widetilde{G}_{L,R}\|_{\mathrm{TV}} \le \frac{1}{2}\sup_\sigma \operatorname{Var}(W_A(\sigma))^{1/2} \le C_{\beta, K} m R^{-d/2}$.
+
+(b) Let $\nu$ denote $G_{L,R}^{(-A)}$ extended by independent fair spins on $A$, and put
+\[
+ W(\sigma) := \sum_{r=1}^m \sigma_{x_r} z_{x_r}(\sigma^{(-A)}) + W_A(\sigma_A),
+\]
+which is independent of $H_{L,R}^{(-A)}$ with
+\[
+ \operatorname{Var}(W(\sigma))
+ = \beta^2 \sum_{r=1}^m \Big(1 - \sum_{y \in A} J(x_r - y)\Big) + \frac{\beta^2}{2}\sum_{u,v \in A} J(u-v)
+ \le m\beta^2.
+\]
+For any fixed tuple $(\sigma^1,\ldots,\sigma^k)$, Jensen's inequality applied first to $\exp$ and then to $\log$ (with $\E_W[W(\sigma^i)] = 0$) gives
+\[
+ \E_W\left[\frac{\exp(\sum_{i=1}^k W(\sigma^i))}{\nu(e^W)^k}\right]
+ \ge \exp\big(-k\,\E_W[\log\nu(e^W)]\big)
+ \ge \exp\big(-k\log\nu(\E_W[e^W])\big)
+ \ge e^{-k m \beta^2 / 2}.
+\]
+Multiplying by $E(\sigma^1,\ldots,\sigma^k) \ge 0$, integrating against $\nu^{\otimes k}$, and taking expectation over $H_{L,R}^{(-A)}$ proves~\eqref{eq:jensen-transfer}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main-array}}\label{subsec:proof-array}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-array}]
+By translation invariance of $\Lambda_{L_n}$ and Corollary~\ref{cor:kac-all}, choosing $A_0 > 0$ large enough that all windows $C_n^{(1)},\ldots,C_n^{(p)}$ lie inside $D_0 = \{0,\ldots,W-1\}^d$ ($W = \lfloor A_0 R_n^{1+c}\rfloor$) reduces the problem to identifying the limiting overlap-array law of the single macroblock $D_0$.
+
+By compactness of $\Omega$, pass to an arbitrary subsequence along which the annealed law of $R_{D_0}$ converges weakly to a limiting law $L$. Pick an independent uniformly random site $U \sim \mathrm{Unif}(D_0)$. Conditional on $U$ and the retained disorder $H_{L,R}^{(-U)}$, the reduced Gibbs measure $G_{L,R}^{(-U)}$ is independent of the omitted bonds incident to $U$, and restoring $\sigma_U$ via the independent cavity field $z_U$ recovers $G_{L,R}$ identically (Lemma~\ref{lem:jensen-transfer}(a) for $m=1$). Set $R_{D_0}^{\mathrm{red}, ab} := (|D_0| - 1)^{-1}\sum_{x \in D_0 \setminus \{U\}} \sigma_x^a\sigma_x^b$, which differs from $R_{D_0}^{ab}$ by at most $2 W^{-d} \to 0$. Passing to a further subsequence along the same index sequence, we may assume weak convergence of the reduced array $R_{D_0}^{\mathrm{red}}$ (under $\E_{g,U}[(G_{L,R}^{(-U)})^{\otimes\infty}]$, sampling reduced replicas independently of the omitted bonds) and of the full pair $(R_{D_0}, (\sigma_U^a)_{a\ge 1})$ (under $\E_{g,U}[G_{L,R}^{\otimes\infty}]$).
+
+By Dovbysh--Sudakov~\cite{DS84,Pan13}, the limiting exchangeable positive semidefinite unit-diagonal array $R^{\mathrm{red}}$ is directed by a random probability measure $G$ on the unit ball of $\ell^2$. We verify that the limiting joint law of $(R_{D_0}, (\sigma_U^a)_{a\ge 1})$ is the successor representation $(\widehat{G}, (\epsilon^a)_{a\ge 1})$ of~\cite[Lemma~4.1]{AL26} with $\kappa(q) = \beta^2 q$ and $h = 0$: conditional on $G$, let $Y$ be centered Gaussian on the unit ball with $\E[Y(v)Y(w) \mid G] = \beta^2(v\cdot w)$, sample $v^1, v^2, \ldots \sim \widehat{G}$ independently, and set $M_a := \tanh(Y(v^a))$ and $\cR$ for the completed sigma-field generated by the limiting overlaps $R = (v^a \cdot v^b)_{a < b}$. Fix $n_{\mathrm{rep}} \ge 1$, signs $e_1,\ldots,e_{n_{\mathrm{rep}}} \in \{-1,1\}$, a bounded continuous cylinder function $F$ of $(R^{ab})_{a<b\le n_{\mathrm{rep}}}$, and $k_{\mathrm{aux}} \ge 1$ auxiliary replicas. Conditional on $(H_{L,R}^{(-U)}, U)$ and $n_{\mathrm{rep}} + k_{\mathrm{aux}}$ i.i.d.\ reduced replicas $\sigma^1,\ldots,\sigma^{n_{\mathrm{rep}}},\tau^1,\ldots,\tau^{k_{\mathrm{aux}}} \sim G_{L,R}^{(-U)}$, the Gaussian cavity vector has covariance matrix $\Sigma^{\mathrm{cav}}$ with entries $\beta^2\sum_{y \neq U} J(U-y)\sigma_y^a\sigma_y^b$ ($a \neq b$) and diagonal $\beta^2(1 - J(0))$. Compare $\Sigma^{\mathrm{cav}}$ with $\Sigma^{\mathrm{blk}}$, having entries $\beta^2 R_{D_0}^{\mathrm{red}, ab}$ ($a \neq b$) and diagonal $\beta^2$. Both lie in the compact set $\cK_{n_{\mathrm{rep}}+k_{\mathrm{aux}}, \beta^2}$ of positive semidefinite matrices with diagonal entries at most $\beta^2$. By Proposition~\ref{prop:kac-sync} (uniformly over $U \in D_0$) and Lemma~\ref{lem:jensen-transfer}(b) (for $m=1, k=2$),
+\begin{equation}\label{eq:cav-blk-sync}
+ \E_{g,U}\Big\la \big|\Sigma_{ab}^{\mathrm{cav}} - \Sigma_{ab}^{\mathrm{blk}}\big|^2 \Big\ra_{G_{L,R}^{(-U)}} \longrightarrow 0
+ \qquad \text{for all } 1 \le a, b \le n_{\mathrm{rep}} + k_{\mathrm{aux}}.
+\end{equation}
+The auxiliary-replica approximation of~\cite[Appendix~B.4]{AL26} (using $Z_U = G_{L,R}^{(-U)}[\cosh(z_U)] \ge 1$ and $\operatorname{Var}(z_U(\sigma) \mid H^{(-U)}, U, \sigma) \le \beta^2$) replaces $Z_U^{-n_{\mathrm{rep}}}$ by $(k_{\mathrm{aux}}^{-1}\sum_{j=1}^{k_{\mathrm{aux}}} \cosh(z_U(\tau^j)))^{-n_{\mathrm{rep}}}$ with error $O_{\beta, n_{\mathrm{rep}}}(\|F\|_\infty k_{\mathrm{aux}}^{-1/2})$ uniformly in $L, R$. Integrating out the Gaussian vector produces a bounded uniformly continuous function $\Phi_{n_{\mathrm{rep}}, k_{\mathrm{aux}}}(\Sigma)$ on $\cK_{n_{\mathrm{rep}}+k_{\mathrm{aux}},\beta^2}$, multiplied by the retained bounded factor $F(R_{D_0}^{\mathrm{red}})$. By~\eqref{eq:cav-blk-sync} and boundedness of $F$, replacing $\Sigma^{\mathrm{cav}}$ by $\Sigma^{\mathrm{blk}}$ costs $o(1)$; passing to the subsequence limit of $R_{D_0}^{\mathrm{red}}$ and then letting $k_{\mathrm{aux}} \to \infty$ via the conditional strong law as in~\cite[Appendix~B.4]{AL26} yields~\cite[(4.1)--(4.2)]{AL26}.
+
+We verify the remaining hypotheses of~\cite[Sections~4--7]{AL26} for $(R, \epsilon)$:
+\begin{enumerate}
+\item[(i)] \emph{Energy identity~\cite[(4.4)]{AL26}:} $\E[R_{12}\kappa(R_{12})] = B_{\mu_\beta}$ by Lemma~\ref{lem:energy-id}.
+\item[(ii)] \emph{Site-overlap identity~\cite[(4.5)]{AL26}:} For any bounded continuous cylinder function $F$, averaging over $U \sim \mathrm{Unif}(D_0)$ gives $\E_{g,U}\la F(R_{D_0})\sigma_U^1\sigma_U^2 \ra_{L,R} = \E_g\la F(R_{D_0}) R_{D_0}^{12} \ra_{L,R}$ identically, passing to $\E[F(R)\epsilon^1\epsilon^2] = \E[F(R)R_{12}]$ and hence $\E[F(R)M_1 M_2] = \E[F(R)R_{12}]$ for all bounded Borel $F$.
+\item[(iii)] \emph{Conditional moment bounds~\cite[(4.19)]{AL26}:} For any one-group or two-group construction, accuracy $\delta > 0$, admissible $0 < \eta \le \eta_0(\beta,\ell,\delta)$ from Lemma~\ref{lem:macro-dev}, parameter $(S)$ or $(r,S)$, monomial $P_0$, and ordered tuple $t = (i_1,\ldots,i_\ell)$ of distinct replica labels, define $Z_{t,U} := P_0(\sigma_U^{i_1},\ldots,\sigma_U^{i_\ell})$, its limit $Z_t := P_0(\epsilon^{i_1},\ldots,\epsilon^{i_\ell})$, $A_{D_0} := |D_0|^{-1}\sum_{x\in D_0} P_0(\sigma_x^{i_1},\ldots,\sigma_x^{i_\ell})$, and the open constraint $C_\eta^t(M) := \{\max_{1 \le a < b \le \ell} |R^{i_a i_b} - M_{ab}| < \eta\}$ (the whole space when $\ell = 1$). For any nonnegative continuous cylinder test $T$ and continuous cutoff $\chi(R) = \min\{1, (\eta - \max_{a<b}|R^{i_a i_b} - M_{ab}|)_+\}$ ($\chi \equiv 1$ when $\ell = 1$), averaging over $U \sim \mathrm{Unif}(D_0)$ yields
+\begin{align*}
+ \big|\E_{g,U}\la T(R_{D_0})\chi(R_{D_0})(Z_{t,U} - c_*)\ra_{L,R}\big|
+ &= \big|\E_g\la T(R_{D_0})\chi(R_{D_0})(A_{D_0} - c_*)\ra_{L,R}\big| \\
+ &\le \delta\,\E_g\la T\chi \ra_{L,R} + 2\|T\|_\infty\,\E_g\la \mathbf{1}_{\cE_{D_0}(\eta,\delta)} \ra_{L,R}.
+\end{align*}
+By Lemma~\ref{lem:macro-dev} the second term vanishes, giving $|\E[T\chi(Z_t - c_*)]| \le \delta\,\E[T\chi]$ and hence $|\E[Z_t \mid \cR] - c_*| \le \delta$ almost surely on $C_\eta^t(M)$, simultaneously over countably many rational parameters, group sizes, monomials, tuples, and dyadic $\delta = 2^{-m}$ as in~\cite[Proposition~4.6, Step~1]{AL26}.
+\item[(iv)] \emph{Zero-field flip symmetry:} Evenness of $H_{L,R}$ implies invariance of $L$ under flipping any finite subset of replicas $\sigma^a \mapsto -\sigma^a$.
+\end{enumerate}
+
+The remainder of~\cite[Proposition~4.6]{AL26} after~\cite[(4.20)]{AL26} uses only these limiting identities, the independent Gaussian cavity tilt, and the ball approximation (never the SK origin of the predecessor). Applying~\cite[Proposition~4.6, Propositions~5.4--5.6, Proposition~6.1, Proposition~7.1, and Lemmas~7.2--7.3]{AL26} (first restricting possible squared norms via Propositions~5.4--5.5, identifying the signed-history conditional law on each sphere via Proposition~6.1 and ruling out spheres above $Q$ via Proposition~5.6, and reconstructing the signed array via Section~7) shows that every directing measure $\widehat{G}$ of $L$ is almost surely supported on $S_Q$ ($Q > 0$ since $\beta > 1$), and $L = \mathrm{Law}(R^{\mu_\beta, 0})$. Since $L$ was an arbitrary subsequential limit, compactness of $\Omega$ yields full-sequence convergence, proving part~(a) together with full RSB support~\cite[Theorem~1.1]{Lop26} and Poisson--Dirichlet clusters~\cite[Corollary~1.5]{AL26}.
+
+For part~(b), assigning bounded continuous cylinder functions $F_1,\ldots,F_r$ on $\Omega^p$ to pairwise disjoint finite blocks of replica labels $I_1,\ldots,I_r$ and using conditional independence of disjoint replica blocks given $g$ gives
+\begin{align*}
+ \E\bigg[\prod_{j=1}^r Q_{n; C^{(1)},\ldots,C^{(p)}}^g(F_j)\bigg]
+ &= \E\bigg\la \prod_{j=1}^r F_j\big((R_{C_n^{(1)}},\ldots,R_{C_n^{(p)}})|_{I_j}\big) \bigg\ra_{L_n, R_n} \\
+ &\longrightarrow \E\bigg[\prod_{j=1}^r (\mathrm{diag}_\# Q_{\mathrm{SK}(\beta),0}^{\mathrm{RPC}})(F_j)\bigg].
+\end{align*}
+Stone--Weierstrass on the compact metrizable space $\cP(\Omega^p)$~\cite[Section~8.1]{AL26} yields $Q_{n; C^{(1)},\ldots,C^{(p)}}^g \Rightarrow \mathrm{diag}_\# Q_{\mathrm{SK}(\beta),0}^{\mathrm{RPC}}$, and~\cite[Section~8.2]{AL26} yields~\eqref{eq:main-var} and non-self-averaging.
+\end{proof}
+
+\section{Limiting Quenched Local Spin Distributions and Infinite-Volume Passage}\label{sec:quenched-spins}
+
+\subsection{Proof of Theorem~\ref{thm:main-spins}}\label{subsec:proof-spins}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-spins}]
+By translation invariance and Corollary~\ref{cor:kac-all}, assume $A_n \cup C_n \subset D_0 = \{0,\ldots,W-1\}^d$ ($W = \lfloor A_0 R_n^{1+c}\rfloor$) and replace $C_n$ by $D_0$. Delete $A_n$ as in~\eqref{eq:m-site-decomp} to form $G_{L_n, R_n}^{(-A_n)}$, and pass to an arbitrary subsequence along which the reduced overlap array $R_{D_0}^{\mathrm{red}}$ (on $D_0 \setminus A_n$) under $G_{L_n, R_n}^{(-A_n)}$ converges weakly, with a Dovbysh--Sudakov directing measure $G$ on the unit ball of $\ell^2$.
+
+\emph{Step 1: Identification of the reduced directing measure $G$.}
+Restore the $m$ sites in $A_n$ via~\eqref{eq:m-site-decomp}. By Lemma~\ref{lem:jensen-transfer}(a), omitting $W_{A_n}$ changes $G_{L_n, R_n}$ by $O_{m,\beta,K}(R_n^{-d/2}) \to 0$ in expected total variation. Conditional on $H_{L_n, R_n}^{(-A_n)}$, the $m$ cavity fields $z_{x_{n,1}},\ldots,z_{x_{n,m}}$ are mutually independent centered Gaussian fields whose covariances~\eqref{eq:cav-cov} (holding the reduced configurations $\sigma^a, \sigma^b$ fixed) satisfy, by Proposition~\ref{prop:kac-sync} and Lemma~\ref{lem:jensen-transfer}(b),
+\begin{equation}\label{eq:m-site-sync}
+ \lim_{n \to \infty} \max_{1 \le r \le m}
+ \E\Big\la \big|\E[z_{x_{n,r}}(\sigma^a)z_{x_{n,r}}(\sigma^b) \mid H^{(-A_n)}, \sigma^a, \sigma^b] - \beta^2 R_{D_0}^{\mathrm{red}, ab}\big|^2 \Big\ra_{G_{L_n, R_n}^{(-A_n)}} = 0.
+\end{equation}
+Full overlaps $R_{D_0}^{ab}$ and reduced overlaps $R_{D_0}^{\mathrm{red}, ab} := |D_0 \setminus A_n|^{-1}\sum_{x \in D_0 \setminus A_n}\sigma_x^a\sigma_x^b$ differ by at most $2m/|D_0| \to 0$. For any $n_{\mathrm{rep}} \ge 1$, prescribed signs $(e_r^a) \in \{-1,1\}^{m n_{\mathrm{rep}}}$, and bounded continuous cylinder function $F$ of $(R^{ab})_{a<b\le n_{\mathrm{rep}}}$, the $\widetilde{G}_{L_n, R_n}$-expectation of $F(R_{D_0}^{\mathrm{red}})\prod_{a=1}^{n_{\mathrm{rep}}}\mathbf{1}\{\sigma_{A_n}^a = e^a\}$ equals
+\[
+ \widetilde{I}_n
+ := \E\Big[(G_{L_n, R_n}^{(-A_n)})^{\otimes n_{\mathrm{rep}}}\big(F(R_{D_0}^{\mathrm{red}}) A_{n_{\mathrm{rep}}} Z_{A_n}^{-n_{\mathrm{rep}}}\big)\Big],
+\]
+where $A_{n_{\mathrm{rep}}} := 2^{-m n_{\mathrm{rep}}}\exp(\sum_{a,r} e_r^a z_{x_{n,r}}(\sigma^a))$ and $Z_{A_n} := G_{L_n, R_n}^{(-A_n)}[\prod_{r=1}^m \cosh(z_{x_{n,r}})] \ge 1$. Approximating $Z_{A_n}$ by $k_{\mathrm{aux}}$ auxiliary replicas $\tau^1,\ldots,\tau^{k_{\mathrm{aux}}} \stackrel{\mathrm{i.i.d.}}{\sim} G_{L_n, R_n}^{(-A_n)}$ gives
+\[
+ \widehat{Z}_{A_n, k_{\mathrm{aux}}} := \frac{1}{k_{\mathrm{aux}}}\sum_{j=1}^{k_{\mathrm{aux}}}\prod_{r=1}^m \cosh(z_{x_{n,r}}(\tau^j)) \ge 1.
+\] By conditional independence of $z_{x_{n,1}},\ldots,z_{x_{n,m}}$ and $\operatorname{Var}(z_{x_{n,r}}(\sigma) \mid H^{(-A_n)}, \sigma) \le \beta^2$, we have
+\[
+ \E\big[(G_{L_n, R_n}^{(-A_n)})^{\otimes k_{\mathrm{aux}}}|\widehat{Z}_{A_n, k_{\mathrm{aux}}} - Z_{A_n}|^2\big]
+ \le \frac{e^{2m\beta^2}}{k_{\mathrm{aux}}},
+ \qquad
+ \E\big[(G_{L_n, R_n}^{(-A_n)})^{\otimes n_{\mathrm{rep}}}(A_{n_{\mathrm{rep}}}^2)\big]
+ \le 4^{-m n_{\mathrm{rep}}} e^{2 n_{\mathrm{rep}}^2 m \beta^2},
+\]
+so $|x^{-n_{\mathrm{rep}}} - y^{-n_{\mathrm{rep}}}| \le n_{\mathrm{rep}}|x-y|$ ($x,y \ge 1$) bounds $|\widetilde{I}_n - \widetilde{I}_{n, k_{\mathrm{aux}}}| \le n_{\mathrm{rep}}\|F\|_\infty e^{(n_{\mathrm{rep}}^2+1)m\beta^2} k_{\mathrm{aux}}^{-1/2}$. Integrating out the $m$ independent Gaussian vectors gives a bounded uniformly continuous function on $\cK_{n_{\mathrm{rep}}+k_{\mathrm{aux}},\beta^2}^m$ multiplying the retained factor $F(R_{D_0}^{\mathrm{red}})$. By~\eqref{eq:m-site-sync}, passing along the subsequence and then sending $k_{\mathrm{aux}} \to \infty$ (as in~\cite[Appendix~B.4]{AL26}) realizes the full-system directing measure $\widehat{G}$ of $R_{D_0}$ under $G_{L_n, R_n}$ as
+\begin{equation}\label{eq:m-site-reweight}
+ \widehat{G}(dv) = \frac{a(v)^m \prod_{r=1}^m \cosh(Y^{(r)}(v))}{\int a(w)^m \prod_{r=1}^m \cosh(Y^{(r)}(w))\, G(dw)}\, G(dv),
+ \qquad a(v) = e^{\beta^2(1 - \|v\|^2)/2},
+\end{equation}
+where $Y^{(1)},\ldots,Y^{(m)}$ are independent centered Gaussian fields defined on the unit ball of $\ell^2$ with covariance $\beta^2(v \cdot w)$, and the added-site spins are conditionally independent with means $\tanh(Y^{(r)}(v^a))$.
+
+By Theorem~\ref{thm:main-array}(a), $\widehat{G}(S_Q) = 1$ almost surely. Because the density in~\eqref{eq:m-site-reweight} is strictly positive and finite $G$-almost everywhere, $G$ and $\widehat{G}$ are mutually absolutely continuous, whence $G(S_Q) = 1$ almost surely (and $a(v) = e^{\beta^2(1-Q)/2}$ cancels from~\eqref{eq:m-site-reweight}).
+
+Now apply the one-site uniform cavity step to $G_{L_n, R_n}^{(-A_n)}$ by deleting an independent $U \sim \mathrm{Unif}(D_0 \setminus A_n)$ to obtain $G_{L_n, R_n}^{-(A_n \cup \{U\})}$ (with directing measure $G'$ along a further subsequence). By Lemma~\ref{lem:jensen-transfer}(b) (with $m+1$ deleted sites), cavity-covariance synchronization (Proposition~\ref{prop:kac-sync}) transfers directly from $G_{L_n, R_n}$ to $G_{L_n, R_n}^{-(A_n \cup \{U\})}$. For macroblock deviation suppression on $D_0 \setminus A_n$, filling in the $m$ omitted sites changes each overlap $R_{D_0}^{ab}$ and the monomial average $A_{D_0}$ by at most $2m/|D_0|$. Hence for any $\delta > 0$, any admissible $0 < \eta \le \frac{1}{2}\eta_0(\beta,\ell,\delta/2)$, and all sufficiently large $n$ (with $2m/|D_0| < \min(\eta, \delta/2)$), the reduced bad event $\cE_{D_0 \setminus A_n}^{\mathrm{red}}(\eta, \delta)$ is contained in the full-cube event $\cE_{D_0}(2\eta, \delta/2)$, so Lemma~\ref{lem:jensen-transfer}(b) (with $m$ deleted sites) and Lemma~\ref{lem:macro-dev} give
+\[
+ \E\big[(G_{L_n, R_n}^{(-A_n)})^{\otimes \ell}(\cE_{D_0 \setminus A_n}^{\mathrm{red}}(\eta, \delta))\big]
+ \le e^{\ell m \beta^2 / 2}\,\E\big\la \mathbf{1}_{\cE_{D_0}(2\eta, \delta/2)} \big\ra_{L_n, R_n}
+ \longrightarrow 0.
+\]
+Because $U \sim \mathrm{Unif}(D_0 \setminus A_n)$, the finite-volume averaging identity for~\cite[(4.20)]{AL26} holds identically on $D_0 \setminus A_n$ without translation invariance. Thus~\cite[Lemma~4.1 and Proposition~4.6, (4.15)--(4.16)]{AL26} hold for the cavity pair $(G', G)$. Since $G(S_Q) = 1$ almost surely, mutual absolute continuity gives $G'(S_Q) = 1$ almost surely as well, so the sphere restrictions on $\Sigma_Q$ satisfy $P(E_Q) = 1$ with restricted predecessor $G'_Q = G'$ and restricted successor $\widehat{G}'_Q = G$. Applying~\cite[Proposition~6.1]{AL26} directly on $\Sigma_Q$ (which uses only the sphere cavity formula~\cite[(5.8)]{AL26} and conditional field laws~\cite[(6.5)]{AL26}, not~\cite[(4.4)]{AL26}), together with zero-field flip symmetry of $G_{L_n, R_n}^{(-A_n)}$ and~\cite[Proposition~7.1 and Lemmas~7.2--7.3]{AL26}, identifies the annealed overlap-array law of $G$ as $\mathrm{Law}(R^{\mu_\beta, 0})$. By the disjoint-replica-block argument~\cite[Section~8.1]{AL26} and uniqueness of the directing measure up to linear isometry on the closed linear span of its support~\cite[Theorem~1.2 and Proposition~1.3]{AC12} (as in~\cite[Section~8.4]{AL26}), $G$ has the exact law of the symmetrized cascade $G_{\mu_\beta}^{\mathrm{RPC}}$ on $S_Q$.
+
+\emph{Step 2: Joint convergence of quenched spin and overlap laws.}
+Substituting the unique law of $G$ into the $m$-site cavity limit of Step~1 shows that for any $n_{\mathrm{rep}} \ge 1$, any prescribed $(e^1,\ldots,e^{n_{\mathrm{rep}}}) \in (\{-1,1\}^m)^{n_{\mathrm{rep}}}$, and any bounded continuous cylinder function $F$ depending on a finite set of replica labels $I_F$ disjoint from $\{1,\ldots,n_{\mathrm{rep}}\}$ (summing over the unspecified spins $\sigma_{A_n}^b \in \{-1,1\}^m$ for $b \in I_F$, which replaces $\prod_{r=1}^m \frac{1}{2}e^{e_r^b Y^{(r)}(v^b)}/Z_A$ multiplying $G(dv^b)$ by $\widehat{G}_A(dv^b)$, and integrating out $v^1,\ldots,v^{n_{\mathrm{rep}}}$ conditional on $(G, Y^{(1)},\ldots,Y^{(m)})$),
+\[
+ \E\Big\la F(R_{D_0}|_{I_F}) \prod_{a=1}^{n_{\mathrm{rep}}} \mathbf{1}\{\sigma_{A_n}^a = e^a\} \Big\ra_{L_n, R_n}
+ \longrightarrow
+ \E\bigg[ \widehat{Q}_{[m]}^{\mathrm{RPC}}(F) \prod_{a=1}^{n_{\mathrm{rep}}} \mu_{\mathrm{SK}(\beta); [m]}^{\mathrm{quench}}(e^a) \bigg].
+\]
+Taking products over pairwise disjoint finite replica blocks for $F_1,\ldots,F_s$ (disjoint from $\{1,\ldots,n_{\mathrm{rep}}\}$), noting uniqueness of the limit, and applying Stone--Weierstrass on the compact metrizable space $\cP(\{-1,1\}^m) \times \cP(\Omega)$ yields part~(a); uniformity over all $m$-element subsets in $D_0$ follows since convergence holds along every sequence $(A_n)$.
+
+For part~(b), every continuous function on the compact metrizable space $\cP(\{-1,1\}^{\Z^d})$ is uniformly approximated by polynomials in finite-set evaluations $\mu \mapsto \mu(\sigma_A = e)$, so applying part~(a) to every fixed finite subset $A \subset \Z^d$ gives $G_{L_n, R_n} \Rightarrow \Gamma_{\mathrm{SK}(\beta)}$ in $\cP(\{-1,1\}^{\Z^d})$.
+\end{proof}
+
+\subsection{Proof of Corollary~\ref{cor:inf-vol-first}}\label{subsec:proof-inf-vol}
+
+\begin{proof}[Proof of Corollary~\ref{cor:inf-vol-first}]
+Let $k \in \{1,2\}$ and fix inverse temperatures $\beta_1,\ldots,\beta_k > 1$. For each $R \ge 1$, let $(\Gamma_R^{(\beta_1)},\ldots,\Gamma_R^{(\beta_k)})$ be a subsequential weak limit in $\cP(\{-1,1\}^{\Z^d})^k$ of $(G_{L,R,\beta_1},\ldots,G_{L,R,\beta_k})$ (coupled with a common disorder $g$ on $\Lambda_L$) as $L \to \infty$. Let $\Phi_R : \cP(\{-1,1\}^{\Z^d})^k \to \R$ be any uniformly bounded sequence of functionals such that each $\Phi_R$ is continuous on $\cP(\{-1,1\}^{\Z^d})^k$ and depends only on the spin marginals inside a finite cube $[-M_R, M_R]^d \subset \Z^d$. This covers every continuous test of the quenched overlap array on finite windows $C_R^{(j)}$, every quenched spin marginal test on finite $A_R$, every finite-dimensional weak-topology test on $\cP(\{-1,1\}^{\Z^d})$, every cross-temperature overlap second moment $\la R_{C_R}(\sigma,\tau)^2 \ra$, and---because $R_{C_R}^{12}$ takes only finitely many values on a fixed finite window $C_R$---both $\la \psi(|R_{C_R}^{12}|) \ra$ and $\la \psi(|R_{C_R}^{12}|) \ra^2$ for any bounded Borel function $\psi : [0,1] \to \R$.
+
+Suppose $\E[\Phi_{R_n}(G_{L_n,R_n,\beta_1},\ldots,G_{L_n,R_n,\beta_k})] \to \lambda$ along every sequence with $R_n \to \infty$, $L_n / R_n^{1+c} \to \infty$, and $L_n > 2 M_{R_n}$. Suppose for contradiction that $|\E[\Phi_{R_n}(\Gamma_{R_n}^{(\beta_1)},\ldots,\Gamma_{R_n}^{(\beta_k)})] - \lambda| \ge \varepsilon > 0$ along some sequence $R_n \to \infty$. Because $\Phi_{R_n}$ is bounded and continuous on $\cP(\{-1,1\}^{\Z^d})^k$ at each fixed $R_n$, weak convergence along the defining subsequence of $L \to \infty$ allows us to choose $L_n > \max(n R_n^{1+c}, 2 M_{R_n})$ (so that all prescribed windows and sites lie inside the centered fundamental domain $[-L_n/2, L_n/2)^d$) such that
+\[
+ \Big|\E\big[\Phi_{R_n}(G_{L_n,R_n,\beta_1},\ldots,G_{L_n,R_n,\beta_k})\big]
+     - \E\big[\Phi_{R_n}(\Gamma_{R_n}^{(\beta_1)},\ldots,\Gamma_{R_n}^{(\beta_k)})\big]\Big| < \frac{\varepsilon}{2}.
+\]
+Then $R_n \to \infty$, $L_n/R_n^{1+c} \to \infty$, and $L_n > 2 M_{R_n}$, yet $|\E[\Phi_{R_n}(G_{L_n,R_n,\beta_1},\ldots,G_{L_n,R_n,\beta_k})] - \lambda| \ge \varepsilon/2$ for all $n$, a contradiction. Thus $\E[\Phi_R(\Gamma_R^{(\beta_1)},\ldots,\Gamma_R^{(\beta_k)})] \to \lambda$ as $R \to \infty$. In particular, for any bounded Borel $\psi$ whose discontinuity set has $\mu_\beta$-measure zero, $\operatorname{Var}(\la \psi(|R_{C_R}^{12}|) \ra_{\Gamma_R}) = \E[\la\psi(|R_{C_R}^{12}|)\ra_{\Gamma_R}^2] - (\E[\la\psi(|R_{C_R}^{12}|)\ra_{\Gamma_R}])^2 \to \frac{1}{3}\operatorname{Var}_{\mu_\beta}(\psi)$ (where the variance is over the law of the random measure $\Gamma_R$, including any extra metastate randomness), transferring Theorems~\ref{thm:main-array}, \ref{thm:main-spins}, and~\ref{thm:main-chaos} directly to the infinite-volume-first limit.
+\end{proof}
+
+\section{Zero-Field Local Temperature Chaos}\label{sec:temperature}
+
+Fix distinct inverse temperatures $\beta_1, \beta_2 > 1$ and zero external field. Replicas of both types use the same disorder $g$ and are conditionally independent given $g$. We adapt the two-temperature argument of~\cite[\S9]{AL26}. The new difficulty in the Kac model is that the covariance of a cavity field uses a spatial average ($J$-weighted) different from the local window average recovered by sampling a spin. We retain both arrays until the end, and then eliminate invisible Fourier modes via a measurable orthogonal-subspace sign symmetry.
+
+\subsection{Two arrays at one location}\label{subsec:two-arrays}
+
+Choose $C_R \subset \Lambda_L$ to be a cube centered at $0$ of any side $m_R \to \infty$ with $m_R \le \sqrt{R}$. For replica labels $i, j$ of either type $a(i), a(j) \in \{1,2\}$, write $q_x^{ij} = \sigma_x^i \sigma_x^j$. Along any sequence with $R \to \infty$ and $L/R^{1+c} \to \infty$, pass to an arbitrary subsequential joint limit of the off-diagonal arrays
+\[
+ U_{ij}^R := |C_R|^{-1}\sum_{x \in C_R} q_x^{ij},
+ \qquad
+ X_{ij}^R := \sum_{x \in \Lambda_L} J(x) q_x^{ij},
+\]
+together with the spins $\epsilon_i$ at one common independent uniform site of $C_R$. Write $U, X, \epsilon$ for the limits and $\cR$ for the completed sigma-field generated by both off-diagonal arrays $(U_{ij}, X_{ij})_{i<j}$. For distinct labels,
+\begin{equation}\label{eq:local-site}
+ \E[\epsilon_i \epsilon_j \mid \cR] = U_{ij},
+\end{equation}
+because the uniform site averages $q_x^{ij}$ over $C_R$ identically in the finite system. For labels of the same type $a \in \{1,2\}$, Corollary~\ref{cor:kac-all} gives $U_{ij} = X_{ij}$, and by Theorem~\ref{thm:main-array}(a) this common marginal array has the symmetrized SK law $R^{\mu_a, 0}$ with $\mu_a = \mu_{\beta_a}$ and $Q_a = \max\operatorname{supp}\mu_a \in (0,1)$. We adopt the diagonal convention $U_{ii} = X_{ii} = Q_{a(i)}$ in limiting Gram arrays (while the actual spin satisfies $\epsilon_i^2 = 1$).
+
+Use $m_a(q)$ and $c_{a,k}(q) = \E_{\mathrm{sc}} m_a(q)^k$ from~\cite[(9.3), Lemma~9.3]{AL26} (with unscaled covariance $q^2/2$). Given $\cR$, both the one-group spin estimate of~\cite[(9.6)]{AL26} and the two-group analogue of~\cite[(4.19)]{AL26} hold for same-type tuples: namely, multiplying the spin monomial by any bounded nonnegative continuous cylinder test of \emph{both} arrays and a continuous cutoff for the open constraint on the same-type overlaps, the uniform site averages that monomial on $C_R$; Proposition~\ref{prop:kac-mono} and Corollary~\ref{cor:kac-all} replace both the monomial average and the constraining overlaps by those on the macroblock $D_0$ of side $\lfloor R^{1+c}\rfloor$ while leaving the joint test unchanged; bounding the test by its supremum on the exceptional event, integrating out all unused replicas (including those of the other type), and applying Lemma~\ref{lem:macro-dev} transfers the estimate to the joint limit. As in~\cite[Proposition~4.6]{AL26}, the bounds hold simultaneously for countably many rational levels, tuples, deterministic sign choices, and accuracies, allowing labels and signs to be selected measurably from $\cR$.
+
+\subsection{The cavity law with an extra Gram coordinate}\label{subsec:extra-gram}
+
+In the reduced system, delete the uniformly chosen site $x \in C_R$ and omit it from both weighted overlaps. Conditional on $x$, the reduced Gibbs laws are independent of the bonds incident to $x$. On restoring the spin $\sigma_x$, the unscaled Gaussian field has covariance $\sum_{y \neq x} J(x - y) q_y^{ij}$, which differs from the reduced $X^R$ entry by $\sum_y |J(x-y) - J(y)| \le C |x|/R = O(R^{-1/2})$ uniformly in the configurations by the summed first differences of $J$, with diagonal $1 - J(0) \to 1$. Restoring $x$ changes the two arrays by at most $|C_R|^{-1} + \|J\|_\infty = o(1)$.
+
+To represent the two reduced Gram arrays simultaneously, each type induces a random probability on the product $B_{\ell^2} \times B_{\ell^2}$ of two unit balls, mapping $\sigma$ to $(u(\sigma), v(\sigma))$ using spin coordinates weighted by the square roots of the two averaging measures: $|C_R|^{-1/2}\sigma_y$ ($y \in C_R \setminus \{x\}$) for $u$, and $\sqrt{J(y)}\,\sigma_y$ ($y \in \Lambda_L \setminus \{x\}$) for $v$. For each coordinate independently, order an orthonormal basis by decreasing eigenvalues $\lambda_1 \ge \lambda_2 \ge \cdots \ge 0$ of the uncentered second-moment operator under the equal mixture of the two types, padded with zeros in $\ell^2$ and chosen measurably (e.g.\ by projecting coordinate vectors in order within tied eigenspaces). Equipping $B_{\ell^2} \times B_{\ell^2}$ with the compact metrizable weak product topology, extract a joint subsequential limit $(G_1, G_2)$ of the random probabilities. For either coordinate, the mean squared inner product of tails after position $k$ for two independent mixture draws equals $\sum_{j > k}\lambda_j^2 \le \lambda_{k+1}\sum_{j>k}\lambda_j \le 1/(k+1)$ since $\sum_j \lambda_j \le 1$; for prescribed types this costs at most a factor of $4$. Finite-coordinate truncations pass to the weak limit, and the same tail bound passes to $(G_1, G_2)$ via finite tail segments, so independent draws from $(G_1, G_2)$ realize the limiting reduced arrays before reweighting (and all auxiliary-replica averages).
+
+Conditional on $(G_1, G_2)$, introduce a common isonormal Gaussian field $z(v)$ on the second coordinate (constructed via an orthonormal Gaussian series, defined almost everywhere for $G_1, G_2$). Before averaging the spin weights, each reference sample carries an independent normal noise $\eta \sim \mathcal{N}(0, 1 - \|v\|^2)$ per label. For either sign $e \in \{-1,1\}$, averaging $e^{e\beta_a(z(v)+\eta)}$ over $\eta$ gives $e^{\beta_a^2(1 - \|v\|^2)/2} e^{e\beta_a z(v)}$, yielding the cavity tilt proportional to $\exp\{\beta_a^2(1 - \|v\|^2)/2\}\cosh(\beta_a z(v))$ and conditional spin mean $\tanh(\beta_a z(v))$. As in~\cite[proof of Lemma~9.5]{AL26}, replacing each type's normalizer ($\ge 1$) by an average of $k$ auxiliary coshes incurs $O(k^{-1/2})$ error in $L^2$; passing to the limit at fixed $k$ by continuity of finite Gaussian integrals in the covariance matrix and uniform exponential moments, then sending $k \to \infty$, proves the joint cavity representation with the $u$ coordinate retained.
+
+By the marginal SK cascade law (Theorem~\ref{thm:main-array}(a)) and~\cite[Lemma~9.6]{AL26}, both coordinates of each tilted measure $\widehat{G}_a$ are supported on spheres of squared radius $Q_a$: almost surely all distinct same-type absolute overlaps are at most $Q_a$ (extending by density to the norm support squared), while for each sampled label the supremum of absolute overlaps with other same-type labels is $Q_a$, forcing $\|u\|^2 = \|v\|^2 = Q_a$ by Cauchy--Schwarz. Since $\widehat{G}_a$ and $G_a$ are mutually absolutely continuous, the radial factor cancels, leaving
+\[
+ \widehat{G}_a(du, dv) = \frac{\cosh(\beta_a z(v))}{G_a[\cosh(\beta_a z)]}\, G_a(du, dv),
+\]
+with independent draws $(u_i, v_i) \sim \widehat{G}_{a(i)}$ conditional on $(G_1, G_2, z)$,
+\[
+ U_{ij} = u_i \cdot u_j, \qquad X_{ij} = v_i \cdot v_j, \qquad Y_i = \beta_{a(i)} z(v_i), \qquad M_i = \tanh Y_i,
+\]
+and $\E[M_i M_j \mid \cR] = U_{ij}$ for distinct labels $i \neq j$ by~\eqref{eq:local-site}.
+
+\paragraph{Conditional field laws with two arrays.}
+We verify the extension of~\cite[Lemma~9.5]{AL26} explicitly. Given $\cR$, a same-type pair $(M_1, M_2)$ has the two-branch scalar law~\cite[(4.16)]{AL26} at level $Q_a$, with common path up to $r = |X_{12}|$ and the sign of $X_{12}$ applied to the second coordinate (and independent branches with no extra sign change at $r = 0$, which has probability zero under $\mu_a$); in particular $\E[M_i^2 \mid \cR] = Q_{a(i)}$, and the conditional laws of $Y_i = \operatorname{arctanh} M_i$ and of a same-type pair $(Y_i, Y_j)$ depend only on the type and the pair overlap.
+
+Indeed, around two type-$a$ references with second coordinates $v_1, v_2$, select any fixed numbers $p_1, p_2$ of auxiliary labels from two distinct fresh infinite pools by taking the first whose $v$-coordinates lie in the open balls $B_{v_1}, B_{v_2}$ of radius $\delta$ around $v_1, v_2$. These choices are $\cR$-measurable (since same-type $X$-overlaps determine $v$-distances on the sphere of radius $\sqrt{Q_a}$) and finite almost surely. Conditional on $(G_1, G_2, z)$ and the reference, each chosen neighbor has the normalized restriction of $\widehat{G}_a$ to this ball in the second coordinate. Writing $G_{a, B_v}$ for the normalized restriction of $G_a$ before tilting, the joint density of a reference $(u, v)$ and one neighbor $(u', w)$ relative to $G_a(du,dv) G_{a, B_v}(du', dw)$ is
+\[
+ \frac{\cosh(\beta_a z(v))\cosh(\beta_a z(w))}{G_a[\cosh(\beta_a z)]\, G_{a, B_v}[\cosh(\beta_a z)]}.
+\]
+Both denominator factors are at least $1$. Under the reference Gaussian law, the numerator has uniformly bounded second moment while $\beta_a(z(w) - z(v))$ has fourth moment at most $3\beta_a^4 \delta^4$, so Cauchy--Schwarz gives an unconditional mean squared field difference of order $\delta^2$, independent of the ball mass. Multiplying by any bounded test of both arrays therefore incurs an $L^1$ error $O(\delta)$ times its supremum norm. Replacing $M_1^{p_1} M_2^{p_2}$ by products of distinct neighbor spins, fix an accuracy $e = 2^{-k}$, choose a finite mesh of levels in $[-Q_a, Q_a]$ smaller than half the uniform two-group tolerance at level $Q_a$ (using a countable sequence of accuracies and meshes, included in the simultaneous full-measure event of Section~\ref{subsec:two-arrays}), and then take $\delta > 0$ small enough; sending $\delta \downarrow 0$ and then $e \downarrow 0$ identifies all conditional moments of $(M_1, M_2)$ given $\cR$, hence its conditional joint law by compactness.
+
+\paragraph{The field derivative.}
+For a finite set of labels $I$ with $n_b$ labels of type $b \in \{1,2\}$ and fresh type-$b$ label $b+$, set $K_{ij}^* := \beta_{a(i)}\beta_{a(j)} X_{ij}$. For any bounded test $F$ of both arrays on $I$ and any $g \in C^1(\R^I)$ growing at most exponentially together with its first derivatives (with coefficients permitted to depend measurably and uniformly on both arrays on $I$),
+\begin{equation}\label{eq:two-array-ibp}
+ \E[F Y_i g(Y)]
+ = \E\bigg[F\bigg(\sum_{j \in I} K_{ij}^*(\partial_j g(Y) + g(Y) M_j)
+   - g(Y)\sum_{b=1}^2 n_b K_{i, b+}^* M_{b+}\bigg)\bigg].
+\end{equation}
+This is~\cite[(9.10)]{AL26} with the extra $u$-coordinate retained: conditioning on $(G_1, G_2)$ and holding all sampling coordinates $(u_j, v_j)_{j \in I}$ fixed while differentiating the Gaussian density $Z_1^{-n_1} Z_2^{-n_2}\prod_{j \in I} \cosh Y_j$ leaves both Gram arrays fixed; finite-coordinate projections pass to the limit by bounded covariance, normalizers $\ge 1$, and uniform Gaussian exponential moments as in~\cite[Lemma~4.3]{AL26}.
+
+\subsection{Identities and a possible tie}\label{subsec:ties}
+
+Fix two type-$a$ reference labels $1, 2$ and restrict first to $r = X_{12} \ge \eta > 0$. Write $Q = Q_a$, and for any label $j$ set $x = X_{1j}$, $y = X_{2j}$, $u = U_{1j}$, $v = U_{2j}$. Consider the test functions
+\begin{equation}\label{eq:kac-tests}
+ |sx + ty| \quad (s, t \in \R), \qquad (x - y) u, \qquad (y - x) v.
+\end{equation}
+For each such test $h_j$ and their finite linear combinations and uniform limits with continuous coefficients in $r$, we claim that
+\begin{equation}\label{eq:kac-ibp}
+ \sum_{b=1}^2 n_b \beta_b\,\E[F h_{b+}]
+ = \sum_{j \in I} \beta_{a(j)}\,\E[F h_j] - \beta_a\,\E[F c_h(r)],
+\end{equation}
+for every bounded test $F$ of both arrays on a finite set $I \supset \{1,2\}$ supported on $\{r \ge \eta\}$, where $c_h(r) := h_1 + h_2 - 2\E[h_{a+} \mid r]$ is computed with only the two same-type references as in~\cite[(9.11)--(9.12)]{AL26}.
+
+Indeed, for $|sx + ty|$, set $Z = s Y_1 + t Y_2$, $d_j = s X_{1j} + t X_{2j}$, and $L_r(\lambda) = \E[e^{\lambda Z} \mid \cR]$ (a deterministic function of $r$, $\ge 1$ by symmetry of the conditional pair law). Tilting by $e^{\lambda Z}/L_r(\lambda)$ preserves the joint law of both arrays. Applying~\eqref{eq:two-array-ibp} to $Z$ gives~\eqref{eq:kac-ibp} under the tilt with $h_j$ replaced by $d_j M_j$ and $\beta_a c_h(r)$ replaced by $\beta_a^{-1}[L_r'(\lambda)/L_r(\lambda) - \lambda\beta_a^2((s^2+t^2)Q + 2str)]$. As in~\cite[Lemma~9.7]{AL26}, including $j$ among the old labels in~\eqref{eq:two-array-ibp} and applying it to $Y_j$ with test $D_j e^{\lambda Z}/L_r(\lambda)$ shows that $D_j := Y_j - \lambda\beta_a\beta_{a(j)} d_j$ has uniformly bounded second moment under the tilt, so $d_j M_j \to |d_j|$ in $L^1$ as $\lambda \to +\infty$. Taking $I = \{1,2\}$ identifies the remainder in $L^1$ as $\beta_a c_h(r)$, proving~\eqref{eq:kac-ibp} for $|sx + ty|$. For $(x-y)u$, apply~\eqref{eq:two-array-ibp} to $(Y_1 - Y_2)M_1$: the left conditional mean and derivative term depend only on $r$, while each label $j$ contributes $\beta_a\beta_{a(j)}(X_{1j} - X_{2j})\E[M_1 M_j \mid \cR] = \beta_a\beta_{a(j)}(x-y)u$; taking $I = \{1,2\}$ identifies the remainder as $\beta_a c_h(r)$. Swapping $1$ and $2$ gives $(y-x)v$.
+
+If an allowed test $h(x, y, u, v)$ is continuous, vanishes at $(0,0,0,0)$, and vanishes at the two references and on almost every additional same-type label, then it also vanishes on the other type $b = 3 - a$ (the marked-coordinate version of~\cite[Lemma~9.8]{AL26}). Indeed, $c_h(r) = 0$, and taking one type-$b$ label $j$ with $F = \mathbf{1}_{\{r\ge\eta\}} h_j$ in~\eqref{eq:kac-ibp} gives $\E[\mathbf{1}_{\{r\ge\eta\}} h_{b+} h_j] = \E[\mathbf{1}_{\{r\ge\eta\}} h_j^2]$, so $h_j$ is conditionally constant on $\operatorname{supp}(\widehat{G}_b)$ by exchangeability and conditional independence. By~\cite[Lemma~9.6]{AL26} (using $0 \in \operatorname{supp}\mu_b$ from~\cite[Theorem~1.1]{Lop26}), for any integer $M \ge 1$ there exist $M$ support points in $\operatorname{supp}(\widehat{G}_b)$ whose mutual same-type absolute overlaps are at most $1/M$. Their common Gram matrix in each coordinate ($u$ and $v$) has operator norm at most $Q_b + 1 \le 2$, so summing the four squared projections onto $(u_1, u_2, v_1, v_2)$ yields at least one support point with all four entries arbitrarily small, forcing the constant to be $h(0,0,0,0) = 0$.
+
+Applying this to $|x| + |y| - |x+y|$, $(r|x| - Q|y|)_+$, and $(r|y| - Q|x|)_+$ (all vanishing on same-type triples by signed ultrametricity and $|x|, |y| \le Q$, as in~\cite[Lemma~9.9]{AL26}) shows that for any label of the other type, either $x = y = 0$ or
+\begin{equation}\label{eq:kac-ratio}
+ xy > 0, \qquad r|x| \le Q|y|, \qquad r|y| \le Q|x|.
+\end{equation}
+Next, define $D := \max\{\min(|x|,|y|), (r/Q)\max(|x|,|y|)\}$ and $(x - y) r x / D$ (zero at the origin). This is continuous, even, and positively homogeneous of degree one in $(x,y)$, hence uniformly approximated on $r \ge \eta$ by combinations of absolute linear forms with coefficients continuous in $r$~\cite[proof of Lemma~9.9]{AL26}. Subtracting $(x-y)u$ vanishes on same-type triples (where $u = x$, and $D = r$ whenever $x \neq y$) and at the references, hence vanishes on the other type. Repeating with $1, 2$ swapped yields, whenever $x \neq y$,
+\begin{equation}\label{eq:kac-unequal}
+ (u, v) = \frac{r}{\min(|x|, |y|)}(x, y).
+\end{equation}
+Sending $\eta \downarrow 0$ along a sequence and applying zero-field sign flips makes these assertions hold simultaneously for all countably many sampled triples.
+
+Suppose now that $x = y \neq 0$. Choose rational $0 < l < b < \min(r, |x|^2)$ in the support interval $[0, Q_a]$ of $\mu_a$~\cite[Theorem~1.1]{Lop26}. By~\cite[Lemma~9.10]{AL26}, infinitely many oriented type-$a$ labels have overlaps with reference $1$ and with each other in $[l, b)$; among the first $k$ of these, the mean squared $v$-projection onto $v_j$ is at most $Q_{a(j)}(Q/k + b) < |x|^2$ for large $k$ by the Gram row-sum bound, supplying a third type-$a$ label whose overlap $s \in (0, r)$ with reference $1$ (and hence with reference $2$ by signed ultrametricity) satisfies $|X_{3j}| < |x|$. Applying~\eqref{eq:kac-unequal} to $(1, 3)$ and $(2, 3)$ yields $u = v$ with the common sign of $x, y$. The same third-label argument with $0 < l < b < \min(Q_{a(i)}, |X_{ij}|^2)$ proves that $X_{ij} \neq 0$ always implies $U_{ij} \neq 0$ of the same sign. Combining~\eqref{eq:kac-ratio}, \eqref{eq:kac-unequal}, and the $x = y \neq 0$ case: for positively aligned same-type references with $r > 0$, whenever one cross covariance is nonzero, both are nonzero, $(u, v)$ share their sign, and
+\begin{equation}\label{eq:kac-min}
+ u \neq v \implies \min(|u|, |v|) = r.
+\end{equation}
+
+\subsection{Forcing a common scalar law and orthogonal sign reversal}\label{subsec:chaos-finish}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-chaos}]
+We first show that $X_{ij} = 0$ almost surely for every cross-temperature pair $(i, j)$. Suppose for contradiction that a cross covariance is nonzero with positive probability. Since $X_{ij} \neq 0 \implies U_{ij} \neq 0$ of the same sign, after orienting signs there is a positive-probability event on which a chosen cross pair $(1, 2)$ (type $1$ and type $2$) satisfies $X_{12} > 0$ and $U_{12} > s_0$ for some deterministic $s_0 > 0$. By~\cite[Theorem~1.1]{Lop26}, $\operatorname{supp}\mu_a = [0, Q_a]$ for both $a = 1, 2$. Fix $q \in (0, \min(Q_1, Q_2, s_0^2))$ and an arbitrarily small $\delta > 0$, and pick a rational interval $[l, b) \subset (q - \delta, q + \delta) \cap (0, \min(Q_1, Q_2, s_0^2))$ (which has positive mass under both $\mu_1$ and $\mu_2$). Around each reference, apply~\cite[Lemma~9.10]{AL26} to select infinitely many oriented same-type labels with mutual overlaps and overlaps with their reference in $[l, b)$. By~\eqref{eq:kac-ratio}, every selected label has positive $X$ with the opposite reference; by~\eqref{eq:kac-min}, its $U$ entry with the opposite reference equals either its same-type overlap (in $[l, b)$) or $U_{12} > s_0$. Since $b < s_0^2$, the Gram row-sum bound in the $u$-coordinate permits only finitely many labels to have $U$-overlap $> s_0$ with the opposite reference. Retain the first $k$ remaining labels in each family.
+
+Between the two retained families, every cross pair has positive $X$ (by~\eqref{eq:kac-ratio} propagated from a reference) and $U \ge l$ (otherwise applying~\eqref{eq:kac-min} to reference $2$, the type-$2$ label, and the type-$1$ label would give a contradiction). These selections depend only on $\cR$. Let $B_a$ be the average of the $k$ oriented spins in family $a \in \{1,2\}$. By~\eqref{eq:local-site}, $\E[(B_1 - B_2)^2 \mid \cR] \le 2/k + 2(b - l) \le 2/k + 4\delta$ on the event. For each fixed integer $p \ge 1$ and accuracy $e > 0$, choosing $\delta$ small enough for both one-group spin estimates of Section~\ref{subsec:two-arrays} and counting repeated indices gives $|\E[B_a^p \mid \cR] - c_{a,p}(q)| \le e + p(p-1)/k$. Sending $k \to \infty$ and then $\delta, e \downarrow 0$ yields $c_{1,p}(q) = c_{2,p}(q)$ for every $p \ge 1$ (since $x \mapsto x^p$ is $p$-Lipschitz on $[-1,1]$). These moments determine the law of $|m_a(q)|$ on $[0,1]$, contradicting~\cite[Lemma~9.3]{AL26} since $\beta_1 \neq \beta_2$.
+
+Hence $X_{ij} = 0$ almost surely across types in every subsequential limit. We now deduce $U_{ij} = 0$ without inverting $K$. For almost every pair $(G_1, G_2)$, the identity $v \cdot w = 0$ holds $(\widehat{G}_1 \otimes \widehat{G}_2)$-almost everywhere, hence $(G_1 \otimes G_2)$-almost everywhere by equivalence, and extends by continuity to the norm supports. Thus the closed linear spans $V_1, V_2 \subset \ell^2$ of the $v$-supports of $G_1$ and $G_2$ are orthogonal. The orthogonal projection $P_{V_1}$ is a measurable function of $G_1$, being the strong limit of $T_1(T_1 + n^{-1}I)^{-1}$ as $n \to \infty$ for the positive compact operator $T_1 = \int v \otimes v\, G_1(du, dv)$ (whose kernel is $V_1^\perp$). Define the orthogonal reflection $S := I - 2 P_{V_1}$, which acts as $-I$ on $V_1$ and $+I$ on $V_1^\perp \supset V_2$. Conditional on $(G_1, G_2)$, precomposing the isonormal field $z$ with $S$ produces a field $\tilde{z}(v) := z(Sv)$ with the exact same Gaussian law. Because $\tilde{z} = -z$ on $V_1$ and $\tilde{z} = +z$ on $V_2$, this measurable transformation preserves both $\cosh(\beta_1 z)$ and $\cosh(\beta_2 z)$ pointwise, hence preserves both tilted measures $\widehat{G}_1, \widehat{G}_2$ and the joint law of $(G_1, G_2, (u_i, v_i)_{i \ge 1})$ (including both arrays $U$ and $X$), while negating $M_i M_j$ for every cross-temperature pair $(i, j)$. Therefore,
+\[
+ U_{ij} = \E[M_i M_j \mid \cR] = -\E[M_i M_j \mid \cR] = 0
+ \qquad \text{almost surely.}
+\]
+Since the subsequential limit was arbitrary, compactness and boundedness yield $\E\la (R_{C_R}(\sigma,\tau))^2 \ra \to 0$ on every sequence of cubes $C_R$ with $m_R \to \infty$ and $m_R \le \sqrt{R}$.
+
+Finally, for any sequence of deterministic growing cubic windows $C_n \subset \Lambda_{L_n}$ of arbitrary growing side $s_n \to \infty$ ($s_n \le L_n$), set $m_n := \lfloor \min(\sqrt{s_n}, \sqrt{R_n}) \rfloor \to \infty$. Tiling $C_n$ by disjoint translates of the $m_n$-cube covers $C_n$ up to a boundary remainder of relative volume $O(m_n / s_n) \to 0$. Applying Jensen's inequality to the average over tiles and translation invariance of $\Lambda_{L_n}$ gives $\E\la R_{C_n}(\sigma,\tau)^2 \ra_{L_n, R_n} \to 0$, proving~\eqref{eq:main-chaos}.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+
+\begin{thebibliography}{15}
+
+\bibitem{AW90}
+M.~Aizenman and J.~Wehr,
+\emph{Rounding effects of quenched randomness on first-order phase transitions},
+Comm.\ Math.\ Phys.\ \textbf{130} (1990), 489--528.
+
+\bibitem{AC12}
+L.-P.~Arguin and S.~Chatterjee,
+\emph{Random overlap structures: properties and applications to spin glasses},
+Probab.\ Theory Related Fields \textbf{156} (2013), 375--413; arXiv:1011.1823.
+
+\bibitem{AL1/2}
+P.~M.~Aronow and P.~Lopatto,
+\emph{Quantitative Parisi formulas and fluctuations in the Sherrington--Kirkpatrick model},
+arXiv:2609.09103v1 (2026).
+
+\bibitem{AL26}
+P.~M.~Aronow and P.~Lopatto,
+\emph{Overlap structure of mixed even $p$-spin models},
+arXiv:2609.17442v1 (2026).
+
+\bibitem{ALea}
+P.~M.~Aronow and P.~Lopatto,
+\emph{The Parisi formula for the Edwards--Anderson model in the high-dimensional limit},
+hexagon:2610.00155v1 (2026).
+
+\bibitem{AL7/10}
+P.~M.~Aronow and P.~Lopatto,
+\emph{An $N^{-7/10}$ bound for the finite-size bias of the Sherrington--Kirkpatrick free energy},
+hexagon:2610.00177v1 (2026).
+
+\bibitem{DS84}
+L.~N.~Dovbysh and V.~N.~Sudakov,
+\emph{Gram-de Finetti matrices},
+J.\ Soviet Math.\ \textbf{27} (1984), 3047--3054; translated from Zap.\ Nauchn.\ Sem.\ LOMI \textbf{119} (1982), 77--86.
+
+\bibitem{FT04}
+S.~Franz and F.~L.~Toninelli,
+\emph{Finite-range spin glasses in the Kac limit: free energy and local observables},
+J.\ Phys.\ A \textbf{37} (2004), 7433--7446; arXiv:cond-mat/0404132.
+
+\bibitem{Guerra03}
+F.~Guerra,
+\emph{Broken replica symmetry bounds in the mean field spin glass model},
+Comm.\ Math.\ Phys.\ \textbf{233} (2003), 1--12.
+
+\bibitem{GT03}
+F.~Guerra and F.~L.~Toninelli,
+\emph{Some comments on the connection between disordered long range spin glass models and their mean field version},
+J.\ Phys.\ A \textbf{36} (2003), 10987--10995.
+
+\bibitem{Lop26}
+P.~Lopatto,
+\emph{Full replica symmetry breaking in the Sherrington--Kirkpatrick model},
+arXiv:2607.11756v4 (2026).
+
+\bibitem{Pan13}
+D.~Panchenko,
+\emph{The Sherrington--Kirkpatrick Model},
+Springer Monographs in Mathematics, Springer, New York, 2013.
+
+\bibitem{Tal11}
+M.~Talagrand,
+\emph{Mean Field Models for Spin Glasses, Vol.~I},
+Springer, Berlin, 2011.
+
+\end{thebibliography}
+
+\end{document}

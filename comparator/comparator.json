@@ -1,0 +1,40 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "KacSpinGlass",
+  "definition_names": [],
+  "theorem_names": [
+    "KacSpinGlass.thm_1_1_rate_exponent_ge",
+    "KacSpinGlass.thm_1_2_c_hundredth",
+    "KacSpinGlass.sec_1_1_kacProfile_coupling",
+    "KacSpinGlass.sec_1_1_autocorrelation",
+    "KacSpinGlass.sec_1_1_admissible_exists",
+    "KacSpinGlass.lemma_2_1_mass",
+    "KacSpinGlass.lemma_2_1_poisson_summation",
+    "KacSpinGlass.lemma_2_1_psd",
+    "KacSpinGlass.prop_2_2_projection",
+    "KacSpinGlass.eq_11_gaussian_interpolation",
+    "KacSpinGlass.prop_2_2",
+    "KacSpinGlass.prop_2_4_schur",
+    "KacSpinGlass.prop_2_4",
+    "KacSpinGlass.lemma_2_5",
+    "KacSpinGlass.thm_1_1_a_scale",
+    "KacSpinGlass.sec_1_1_sk_limit",
+    "KacSpinGlass.thm_1_1_a",
+    "KacSpinGlass.thm_1_1_a_convergence",
+    "KacSpinGlass.lemma_3_1_periodize",
+    "KacSpinGlass.lemma_3_1_sqrt_bounds",
+    "KacSpinGlass.lemma_3_1_glaeser",
+    "KacSpinGlass.thm_1_1_b_exponents",
+    "KacSpinGlass.prop_3_2_telescope",
+    "KacSpinGlass.prop_3_2_exponent",
+    "KacSpinGlass.lemma_3_3_swap",
+    "KacSpinGlass.thm_1_1_b_comparison",
+    "KacSpinGlass.sec_6_2_gram_tail"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
