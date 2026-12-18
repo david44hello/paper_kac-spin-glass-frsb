@@ -7,13 +7,23 @@ public import KacSpinGlass
 
 #check @KacSpinGlass.thm_1_1_a
 #print axioms KacSpinGlass.thm_1_1_a
-#check @KacSpinGlass.lemma_2_1_psd
-#print axioms KacSpinGlass.lemma_2_1_psd
-#check @KacSpinGlass.prop_2_2
-#print axioms KacSpinGlass.prop_2_2
-#check @KacSpinGlass.prop_2_4
-#print axioms KacSpinGlass.prop_2_4
-#check @KacSpinGlass.lemma_2_5
-#print axioms KacSpinGlass.lemma_2_5
-#check @KacSpinGlass.sec_1_1_autocorrelation
-#print axioms KacSpinGlass.sec_1_1_autocorrelation
+#check @KacSpinGlass.thm_1_1_b
+#print axioms KacSpinGlass.thm_1_1_b
+#check @KacSpinGlass.thm_1_2_a
+#print axioms KacSpinGlass.thm_1_2_a
+#check @KacSpinGlass.thm_1_2_b
+#print axioms KacSpinGlass.thm_1_2_b
+#check @KacSpinGlass.thm_1_2_b_variance
+#print axioms KacSpinGlass.thm_1_2_b_variance
+#check @KacSpinGlass.thm_1_3_a
+#print axioms KacSpinGlass.thm_1_3_a
+#check @KacSpinGlass.thm_1_3_b
+#print axioms KacSpinGlass.thm_1_3_b
+#check @KacSpinGlass.thm_1_4
+#print axioms KacSpinGlass.thm_1_4
+#check @KacSpinGlass.cor_1_5_a
+#print axioms KacSpinGlass.cor_1_5_a
+#check @KacSpinGlass.cor_1_5_b
+#print axioms KacSpinGlass.cor_1_5_b
+#check @KacSpinGlass.cor_1_5_c
+#print axioms KacSpinGlass.cor_1_5_c

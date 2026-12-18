@@ -1,8 +1,10 @@
-# Lean proofs: the quantitative free-energy bound for Gaussian Kac spin glasses
+# Lean proofs: replica symmetry breaking for Gaussian Kac spin glasses
 
-This folder proves in Lean 4, with Lean's mathematical library, Theorem 1.1(a) of the paper: for the zero-field Gaussian Kac spin glass on `(ℤ/Lℤ)^d` with an admissible interaction profile, `0 ≤ P_β − p_{L,R}(β) ≤ C R^{−7d/(7d+10)}` for every `β > 1`, `R ≥ R₁(d, K)` and integer `L ≥ R`, with `P_β = lim_N p_{N,β}`, taking only the Aronow–Lopatto `N^{−7/10}` bound from the literature; its qualitative form (convergence for every `β`, uniformly in `L ≥ R`) is proved with no cited result. It also proves the steps of Section 2 (torus positivity, the SK upper comparison, the block lower comparison, the oscillation bound), the facts of Section 1.1 about admissible profiles, and steps of Sections 3 and 6. The Gaussian interpolation identity (11), the Poisson summation formula and the existence of the SK limit are proved; Guerra's bound (for Proposition 2.2 and the pressure-to-gradient comparison, as printed) and the Aronow–Lopatto bound enter as explicit hypotheses. The pressure-to-gradient inequality behind Theorem 1.1(b) is also proved. Every theorem uses only Lean's three standard axioms. Theorems 1.1(b), 1.2–1.4 and Corollary 1.5 are not formalized.
+The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_kac-spin-glass-frsb).
 
-What is proved, and what is outside the formalization: [WHAT_TO_READ.md](WHAT_TO_READ.md).
+This folder proves in Lean 4, with Lean's mathematical library Mathlib, the main results of the paper for the zero-field Gaussian Kac spin glass on `(ℤ/Lℤ)^d`, to the extent that Mathlib permits. Theorem 1.1 is proved in both parts: the free-energy rate `0 ≤ P_β − p_{L,R}(β) ≤ C R^{−a(d)}` and the gradient energy bound `E_R ≤ C R^{−a(d)/6}`, taking only the Aronow–Lopatto `N^{−7/10}` bound from the literature. Theorems 1.2–1.4 and Corollary 1.5 (overlap arrays, quenched spin laws, temperature chaos, infinite-volume-first limits) are proved in moment form from the paper's Kac-specific estimates (Propositions 3.2 and 3.4, Lemmas 4.1 and 4.2, all proved here), from cited results of Aronow and Lopatto taken as explicit hypotheses, and from the paper's identification step for limit objects, which is not formalized and is also taken as an explicit hypothesis. Every theorem uses only Lean's three standard axioms.
+
+What is proved, what is taken as given, and how the release was checked: [WHAT_TO_READ.md](WHAT_TO_READ.md).
 
 ## How to verify
 
@@ -13,7 +15,7 @@ What is proved, and what is outside the formalization: [WHAT_TO_READ.md](WHAT_TO
 
    It fetches the compiled Mathlib library, builds every proof, checks the hashes of the frozen statement files, and compares the axioms that Lean reports for each theorem with [AUDIT.md](AUDIT.md). It ends with these lines:
 
-       Audited 27 distinct declarations across 27 mapped rows (18 unmapped).
+       Audited 46 distinct declarations across 46 mapped rows (9 unmapped).
        PASS Published AUDIT.md matches the permitted axiom reports.
        PASS Build, source scan and mapped declaration audit.
 
