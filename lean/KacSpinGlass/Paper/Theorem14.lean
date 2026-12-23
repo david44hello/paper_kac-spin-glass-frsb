@@ -67,6 +67,8 @@ theorem chaos_cross_overlap {β Q q2 : Bool → ℝ} {μ : Bool → Measure ℝ}
   exact hconv
 
 section Theorem14
+/-! In this section `d ≥ 1`, `K` is an admissible profile, the two inverse temperatures are different and
+above `1`, `0 < c < a(d)/12`, `R n → ∞` and `L n / R n ^ (1 + c) → ∞`. The cited theorems are hypotheses. -/
 
 -- the model
 variable {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ} (hK : Admissible d K rK)

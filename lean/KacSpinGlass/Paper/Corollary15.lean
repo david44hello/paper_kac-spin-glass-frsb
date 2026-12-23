@@ -66,6 +66,10 @@ theorem variance_clamp_pos {μ : Measure ℝ} [IsProbabilityMeasure μ]
   simpa using Measure.map_congr hid
 
 section Corollary15
+/-! In this section `d ≥ 1`, `K` is an admissible profile, `β > 1` and `0 < c < a(d)/12`. For all large `R`
+the law `ℒ R` of the random state `Γ_R` is a limit in distribution of the periodic Gibbs measures at the fixed
+range `R` (`IsVolumeLimit`). The windows are cubes in `ℤ^d` whose sides tend to infinity, inside one cube of
+side `O(R ^ (1 + c))`. The cited theorems are hypotheses. -/
 
 -- the model
 variable {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ} (hK : Admissible d K rK)

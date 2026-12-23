@@ -18,6 +18,9 @@ open KacSpinGlass.Limit KacSpinGlass.General
 open scoped NNReal BoundedContinuousFunction
 
 section Theorem13
+/-! In this section `d ≥ 1`, `K` is an admissible profile, `β > 1`, `0 < c < a(d)/12`, `R n → ∞` and
+`L n / R n ^ (1 + c) → ∞`. The windows are cubes whose sides tend to infinity, and the windows and the sites
+lie inside one cube of side `O(R n ^ (1 + c))`. The cited theorems are hypotheses. -/
 
 -- the model
 variable {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ} (hK : Admissible d K rK)

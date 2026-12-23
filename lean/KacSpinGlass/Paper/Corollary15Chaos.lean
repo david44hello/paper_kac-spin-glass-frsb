@@ -17,6 +17,8 @@ open KacSpinGlass.Limit KacSpinGlass.General
 open scoped NNReal BoundedContinuousFunction
 
 section Chaos15
+/-! In this section `d ≥ 1`, `K` is an admissible profile and `0 < c < a(d)/12`. The cited theorems are
+hypotheses. -/
 
 -- the model
 variable {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ} (hK : Admissible d K rK)

@@ -24,6 +24,7 @@ open KacSpinGlass.Limit
 open scoped BoundedContinuousFunction
 
 section Joint
+/-! In this section `K` is an admissible profile, `R > 0` is fixed and `L k → ∞`. -/
 
 variable {d : ℕ} {K : (Fin d → ℝ) → ℝ} {rK : ℝ} (hK : Admissible d K rK) {R : ℝ} (hR : 0 < R)
   {𝒟 : Type*} [TopologicalSpace 𝒟] [PolishSpace 𝒟] [MeasurableSpace 𝒟] [BorelSpace 𝒟]

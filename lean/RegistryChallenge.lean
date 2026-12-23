@@ -46,7 +46,7 @@ abbrev SKPairs (N : ℕ) : Type := {p : Fin N × Fin N // p.1 < p.2}
 noncomputable def skCoeff (N : ℕ) (β : ℝ) : (Fin N → Bool) → SKPairs N → ℝ :=
   fun σ p => β / Real.sqrt N * spin (σ p.1.1) * spin (σ p.1.2)
 /-- The zero-field SK expected pressure
-`p_{N,β} = N⁻¹ E log ∑_σ exp(β N^{-1/2} ∑_{i<j} g_{ij} σ_i σ_j)`. -/
+`p_{N,β} = N⁻¹ E log ∑_σ exp(β N^{-1/2} ∑_{i<j} g_{ij} σ_i σ_j)` for `N ≥ 1`, and `0` for `N = 0`. -/
 noncomputable def skPressure (N : ℕ) (β : ℝ) : ℝ := (N : ℝ)⁻¹ * freeEnergy (skCoeff N β)
 /-- Coefficients `β √(J(x-y)/2) σ_x σ_y` of the ordered-pair Kac Hamiltonian (3). -/
 noncomputable def kacCoeff {Λ : Type} [AddGroup Λ] (J : Λ → ℝ) (β : ℝ) : (Λ → Bool) → Λ × Λ → ℝ :=
@@ -66,7 +66,8 @@ def reduceMod (d L : ℕ) (y : Fin d → ℤ) : Torus d L := fun i => (y i : ZMo
 transform `∫ K(x) e^{-iξ·x} dx` of the paper's (1). -/
 noncomputable def cosTransform {d : ℕ} (K : (Fin d → ℝ) → ℝ) (ξ : Fin d → ℝ) : ℝ :=
   ∫ x, K x * Real.cos (∑ i, ξ i * x i)
-/-- An admissible interaction profile (Section 1.1), supported in `{|x|_∞ ≤ rK}`. -/
+/-- An admissible interaction profile (Section 1.1): smooth, even, nonnegative, of integral `1`, with nonnegative
+Fourier transform, supported in `{|x|_∞ ≤ rK}`. -/
 structure Admissible (d : ℕ) (K : (Fin d → ℝ) → ℝ) (rK : ℝ) : Prop where
   smooth : ContDiff ℝ ∞ K
   nonneg : ∀ x, 0 ≤ K x
@@ -112,8 +113,8 @@ noncomputable def kacCrossMoment {Λ : Type} [AddGroup Λ] [Fintype Λ] [Decidab
 noncomputable def skMoment (N : ℕ) (β : ℝ) (ι : Type) [Fintype ι] [DecidableEq ι]
     (f : (ι → Fin N → Bool) → ℝ) : ℝ :=
   ∫ g, gibbsAvg (gaussHam (skCoeff N β) g) ι f ∂(stdGaussian (SKPairs N))
-/-- The local overlap `R_D(σ, τ) = |D|⁻¹ ∑_{x ∈ D} σ_x τ_x` in a nonempty window `D`. The sides of
-the windows in the theorems tend to infinity. -/
+/-- The local overlap `R_D(σ, τ) = |D|⁻¹ ∑_{x ∈ D} σ_x τ_x` in a nonempty window `D`, and `0` for an
+empty one. The sides of the windows in the theorems tend to infinity, so only finitely many can be empty. -/
 noncomputable def overlap {S : Type} (D : Finset S) (σ τ : S → Bool) : ℝ :=
   ((D.card : ℝ))⁻¹ * ∑ x ∈ D, spin (σ x) * spin (τ x)
 /-- The overlap matrix `(R_D(σ^a, σ^b))_{a,b ∈ ι}` of a family of replicas. -/
@@ -295,9 +296,8 @@ def ALLemma34 (β : ℝ) (c₁ : ℕ → ℝ → ℝ) (c₂ : ℕ → ℕ → �
         skMoment N β (Fin (twoGroup k a b r S (c₂ a b r S)).ℓ)
             (deviation Finset.univ (twoGroup k a b r S (c₂ a b r S)) η δ)
           ≤ C * Real.exp (-(c₀ * N)))
-/-- **AL Lemma 5.3**, the part (5.3) and (5.5), without field: `J(q) = β² q - E[M artanh M]`,
-`M = u(t, X_t)` at the time `t = β² q`, is smaller than `β² ∫ t² μ(dt)` for `q < q_β`, and equal to
-it for `q ≥ q_β`. -/
+/-- **AL Lemma 5.3**, the part (5.3) and (5.5), without field: `J(q) = β² q - E[M artanh M]`, `M = u(t, X_t)` at the
+time `t = β² q`, is smaller than `β² ∫ t² μ(dt)` for `0 ≤ q < q_β`, and equal to it for `q_β ≤ q ≤ 1`. -/
 def ALLemma53 {Ω : Type} [MeasurableSpace Ω] (β : ℝ) (μ : Measure ℝ) (u : ℝ → ℝ → ℝ)
     (P : Measure Ω) (X : ℝ → ℝ → ℝ → Ω → ℝ) : Prop :=
   let J : ℝ → ℝ := fun q => β ^ 2 * q -
@@ -360,8 +360,8 @@ structure IsExchArray (K : ℝ) (P : Measure Ω) (T : Ω → Arr) : Prop where
   diag : ∀ ω i, T ω i i = K
   bound : ∀ᵐ ω ∂P, ∀ i j, |T ω i j| ≤ K
   exch : ∀ s : Equiv.Perm ℕ, P.map (fun ω i j => T ω (s i) (s j)) = P.map T
-/-- The conclusions of the general theorem: the Ghirlanda–Guerra law of a new overlap,
-ultrametricity, and consistent signs. -/
+/-- The conclusions of the general theorem: the Ghirlanda–Guerra law of the absolute value of a new
+overlap, ultrametricity of the absolute values, and consistent signs. -/
 structure HasCascadeLaw (P : Measure Ω) (T : Ω → Arr) (ρ : Measure ℝ) : Prop where
   gg : ∀ n : ℕ, 1 ≤ n → ∀ (Φ : (Fin n → Fin n → ℝ) → ℝ), Measurable Φ → (∃ B, ∀ x, |Φ x| ≤ B) →
     ∀ (h : ℝ → ℝ), Measurable h → (∃ B, ∀ x, |h x| ≤ B) →
@@ -625,7 +625,7 @@ theorem exists_isParisiDiffusionOf {β : ℝ} (hβ : β ≠ 0) {μ : Measure ℝ
       (X : ℝ → ℝ → ℝ → Ω → ℝ), IsParisiDiffusionOf β μ u P B X := by sorry
 open KacSpinGlass.General
 /-- **Uniqueness of the limit array**: every exchangeable array with diagonal `1` that has the
-Ghirlanda–Guerra law of a new overlap for `μ`, ultrametricity and consistent signs, and whose law
+Ghirlanda–Guerra law of the absolute value of a new overlap for `μ`, ultrametricity of the absolute values and consistent signs, and whose law
 does not change when finitely many labels are flipped, has the law `cascadeLaw 1 μ`. So the
 recursion that defines `cascadeLaw` describes the symmetrized Parisi cascade array of `μ`. -/
 theorem theorem_1_2_unique {μ : Measure ℝ} [IsProbabilityMeasure μ]
@@ -635,6 +635,9 @@ theorem theorem_1_2_unique {μ : Measure ℝ} [IsProbabilityMeasure μ]
       P.map (fun ω => flipArr s (T ω)) = P.map T) :
     P.map T = cascadeLaw 1 μ := by sorry
 section Theorem12
+/-! In this section `d ≥ 1`, `K` is an admissible profile, `β > 1`, `0 < c < a(d)/12`, `R n → ∞` and
+`L n / R n ^ (1 + c) → ∞`. The windows are cubes whose sides tend to infinity, all inside one cube of side
+`O(R n ^ (1 + c))`. The cited theorems are hypotheses. -/
 variable {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ} (hK : Admissible d K rK)
   {β : ℝ} (hβ : 1 < β) {c : ℝ} (hc : 0 < c) (hca : c < rateExponent d / 12)
 variable {μ : Measure ℝ} {φ u V φ₃ : ℝ → ℝ → ℝ} (hμ : IsParisiMeasure β μ φ u V φ₃)
@@ -659,7 +662,7 @@ theorem theorem_1_2_directing :
       (G : Kernel Ω₀ HilbertSeq) (_ : IsMarkovKernel G),
       (∀ᵐ ω ∂Q₀, ∀ᵐ v ∂G ω, ‖v‖ ^ 2 = topPoint μ) ∧ IsDirectingMeasure μ Q₀ G := by sorry
 /-- **Theorem 1.2 (a), "in particular"**: the limit array is exchangeable; it has the
-Ghirlanda–Guerra law of a new overlap, ultrametricity and consistent signs (`HasCascadeLaw`); its
+Ghirlanda–Guerra law of the absolute value of a new overlap, ultrametricity of the absolute values and consistent signs (`HasCascadeLaw`); its
 law does not change when finitely many labels are flipped (with these properties it is unique, see
 `theorem_1_2_unique`); for `0 < q < q_β` the clusters `|R_ij| > q` are the exchangeable random
 partition with parameters `(μ_β([0,q]), 0)`; at `q = 0` there is a single cluster; and the support
@@ -719,6 +722,9 @@ theorem exists_isGaussField (E : Type) [NormedAddCommGroup E] [InnerProductSpace
     ∃ (Γ : Type) (_ : MeasurableSpace Γ) (γ : Measure Γ) (Y : E → Γ → ℝ), IsGaussField β γ Y
     := by sorry
 section Theorem13
+/-! In this section `d ≥ 1`, `K` is an admissible profile, `β > 1`, `0 < c < a(d)/12`, `R n → ∞` and
+`L n / R n ^ (1 + c) → ∞`. The windows are cubes whose sides tend to infinity, and the windows and the sites
+lie inside one cube of side `O(R n ^ (1 + c))`. The cited theorems are hypotheses. -/
 variable {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ} (hK : Admissible d K rK)
   {β : ℝ} (hβ : 1 < β) {c : ℝ} (hc : 0 < c) (hca : c < rateExponent d / 12)
 variable {μ : Measure ℝ} {φ u V φ₃ : ℝ → ℝ → ℝ} (hμ : IsParisiMeasure β μ φ u V φ₃)
@@ -781,6 +787,8 @@ theorem theorem_1_3_b :
 end Theorem13
 /-! ## Theorem 1.4 -/
 section Theorem14
+/-! In this section `d ≥ 1`, `K` is an admissible profile, the two inverse temperatures are different and
+above `1`, `0 < c < a(d)/12`, `R n → ∞` and `L n / R n ^ (1 + c) → ∞`. The cited theorems are hypotheses. -/
 variable {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ} (hK : Admissible d K rK)
   {β : Bool → ℝ} (hβ : ∀ a, 1 < β a) (hne : β false ≠ β true) {c : ℝ} (hc : 0 < c)
   (hca : c < rateExponent d / 12)
@@ -816,6 +824,7 @@ theorem exists_isVolumeLimit (β : ℝ) : ∃ ℒ, IsVolumeLimit K R β ℒ := b
 theorem exists_isVolumeLimitPair (β₁ β₂ : ℝ) : ∃ ℒ, IsVolumeLimitPair K R β₁ β₂ ℒ := by sorry
 end Existence
 section Joint
+/-! In this section `K` is an admissible profile, `R > 0` is fixed and `L k → ∞`. -/
 variable {d : ℕ} {K : (Fin d → ℝ) → ℝ} {rK : ℝ} (hK : Admissible d K rK) {R : ℝ} (hR : 0 < R)
   {𝒟 : Type*} [TopologicalSpace 𝒟] [PolishSpace 𝒟] [MeasurableSpace 𝒟] [BorelSpace 𝒟]
   (L : ℕ → ℕ) [∀ k, NeZero (L k)] (hL : Tendsto L atTop atTop)
@@ -851,6 +860,10 @@ theorem isVolumeLimitPair_of_joint {β₁ β₂ : ℝ}
     IsVolumeLimitPair K R β₁ β₂ (ℳ.map Prod.snd) := by sorry
 end Joint
 section Corollary15
+/-! In this section `d ≥ 1`, `K` is an admissible profile, `β > 1` and `0 < c < a(d)/12`. For all large `R`
+the law `ℒ R` of the random state `Γ_R` is a limit in distribution of the periodic Gibbs measures at the fixed
+range `R` (`IsVolumeLimit`). The windows are cubes in `ℤ^d` whose sides tend to infinity, inside one cube of
+side `O(R ^ (1 + c))`. The cited theorems are hypotheses. -/
 variable {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ} (hK : Admissible d K rK)
   {β : ℝ} (hβ : 1 < β) {c : ℝ} (hc : 0 < c) (hca : c < rateExponent d / 12)
 variable {μ : Measure ℝ} {φ u V φ₃ : ℝ → ℝ → ℝ} (hμ : IsParisiMeasure β μ φ u V φ₃)
@@ -935,6 +948,8 @@ theorem corollary_1_5_state :
 end Spins
 end Corollary15
 section Chaos15
+/-! In this section `d ≥ 1`, `K` is an admissible profile and `0 < c < a(d)/12`. The cited theorems are
+hypotheses. -/
 variable {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ} (hK : Admissible d K rK)
   {β : Bool → ℝ} (hβ : ∀ a, 1 < β a) (hne : β false ≠ β true) {c : ℝ} (hc : 0 < c)
   (hca : c < rateExponent d / 12)

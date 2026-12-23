@@ -42,7 +42,7 @@ noncomputable def skCoeff (N : ℕ) (β : ℝ) : (Fin N → Bool) → SKPairs N 
   fun σ p => β / Real.sqrt N * spin (σ p.1.1) * spin (σ p.1.2)
 
 /-- The zero-field SK expected pressure
-`p_{N,β} = N⁻¹ E log ∑_σ exp(β N^{-1/2} ∑_{i<j} g_{ij} σ_i σ_j)`. -/
+`p_{N,β} = N⁻¹ E log ∑_σ exp(β N^{-1/2} ∑_{i<j} g_{ij} σ_i σ_j)` for `N ≥ 1`, and `0` for `N = 0`. -/
 noncomputable def skPressure (N : ℕ) (β : ℝ) : ℝ :=
   (N : ℝ)⁻¹ * freeEnergy (skCoeff N β)
 
@@ -71,7 +71,8 @@ transform `∫ K(x) e^{-iξ·x} dx` of the paper's (1). -/
 noncomputable def cosTransform {d : ℕ} (K : (Fin d → ℝ) → ℝ) (ξ : Fin d → ℝ) : ℝ :=
   ∫ x, K x * Real.cos (∑ i, ξ i * x i)
 
-/-- An admissible interaction profile (Section 1.1), supported in `{|x|_∞ ≤ rK}`. -/
+/-- An admissible interaction profile (Section 1.1): smooth, even, nonnegative, of integral `1`, with nonnegative
+Fourier transform, supported in `{|x|_∞ ≤ rK}`. -/
 structure Admissible (d : ℕ) (K : (Fin d → ℝ) → ℝ) (rK : ℝ) : Prop where
   smooth : ContDiff ℝ ∞ K
   nonneg : ∀ x, 0 ≤ K x
@@ -128,8 +129,8 @@ noncomputable def skMoment (N : ℕ) (β : ℝ) (ι : Type) [Fintype ι] [Decida
     (f : (ι → Fin N → Bool) → ℝ) : ℝ :=
   ∫ g, gibbsAvg (gaussHam (skCoeff N β) g) ι f ∂(stdGaussian (SKPairs N))
 
-/-- The local overlap `R_D(σ, τ) = |D|⁻¹ ∑_{x ∈ D} σ_x τ_x` in a nonempty window `D`. The sides of
-the windows in the theorems tend to infinity. -/
+/-- The local overlap `R_D(σ, τ) = |D|⁻¹ ∑_{x ∈ D} σ_x τ_x` in a nonempty window `D`, and `0` for an
+empty one. The sides of the windows in the theorems tend to infinity, so only finitely many can be empty. -/
 noncomputable def overlap {S : Type} (D : Finset S) (σ τ : S → Bool) : ℝ :=
   ((D.card : ℝ))⁻¹ * ∑ x ∈ D, spin (σ x) * spin (τ x)
 
@@ -374,9 +375,8 @@ def ALLemma34 (β : ℝ) (c₁ : ℕ → ℝ → ℝ) (c₂ : ℕ → ℕ → �
             (deviation Finset.univ (twoGroup k a b r S (c₂ a b r S)) η δ)
           ≤ C * Real.exp (-(c₀ * N)))
 
-/-- **AL Lemma 5.3**, the part (5.3) and (5.5), without field: `J(q) = β² q - E[M artanh M]`,
-`M = u(t, X_t)` at the time `t = β² q`, is smaller than `β² ∫ t² μ(dt)` for `q < q_β`, and equal to
-it for `q ≥ q_β`. -/
+/-- **AL Lemma 5.3**, the part (5.3) and (5.5), without field: `J(q) = β² q - E[M artanh M]`, `M = u(t, X_t)` at the
+time `t = β² q`, is smaller than `β² ∫ t² μ(dt)` for `0 ≤ q < q_β`, and equal to it for `q_β ≤ q ≤ 1`. -/
 def ALLemma53 {Ω : Type} [MeasurableSpace Ω] (β : ℝ) (μ : Measure ℝ) (u : ℝ → ℝ → ℝ)
     (P : Measure Ω) (X : ℝ → ℝ → ℝ → Ω → ℝ) : Prop :=
   let J : ℝ → ℝ := fun q => β ^ 2 * q -
@@ -480,8 +480,8 @@ structure IsExchArray (K : ℝ) (P : Measure Ω) (T : Ω → Arr) : Prop where
   bound : ∀ᵐ ω ∂P, ∀ i j, |T ω i j| ≤ K
   exch : ∀ s : Equiv.Perm ℕ, P.map (fun ω i j => T ω (s i) (s j)) = P.map T
 
-/-- The conclusions of the general theorem: the Ghirlanda–Guerra law of a new overlap,
-ultrametricity, and consistent signs. -/
+/-- The conclusions of the general theorem: the Ghirlanda–Guerra law of the absolute value of a new
+overlap, ultrametricity of the absolute values, and consistent signs. -/
 structure HasCascadeLaw (P : Measure Ω) (T : Ω → Arr) (ρ : Measure ℝ) : Prop where
   gg : ∀ n : ℕ, 1 ≤ n → ∀ (Φ : (Fin n → Fin n → ℝ) → ℝ), Measurable Φ → (∃ B, ∀ x, |Φ x| ≤ B) →
     ∀ (h : ℝ → ℝ), Measurable h → (∃ B, ∀ x, |h x| ≤ B) →

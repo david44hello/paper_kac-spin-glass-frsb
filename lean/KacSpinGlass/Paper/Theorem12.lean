@@ -29,7 +29,7 @@ open KacSpinGlass.Limit KacSpinGlass.General
 open scoped NNReal BoundedContinuousFunction
 
 /-- **Uniqueness of the limit array**: every exchangeable array with diagonal `1` that has the
-Ghirlanda–Guerra law of a new overlap for `μ`, ultrametricity and consistent signs, and whose law
+Ghirlanda–Guerra law of the absolute value of a new overlap for `μ`, ultrametricity of the absolute values and consistent signs, and whose law
 does not change when finitely many labels are flipped, has the law `cascadeLaw 1 μ`. So the
 recursion that defines `cascadeLaw` describes the symmetrized Parisi cascade array of `μ`. -/
 theorem theorem_1_2_unique {μ : Measure ℝ} [IsProbabilityMeasure μ]
@@ -41,6 +41,9 @@ theorem theorem_1_2_unique {μ : Measure ℝ} [IsProbabilityMeasure μ]
   cascade_unique zero_le_one hμ hT h hflip
 
 section Theorem12
+/-! In this section `d ≥ 1`, `K` is an admissible profile, `β > 1`, `0 < c < a(d)/12`, `R n → ∞` and
+`L n / R n ^ (1 + c) → ∞`. The windows are cubes whose sides tend to infinity, all inside one cube of side
+`O(R n ^ (1 + c))`. The cited theorems are hypotheses. -/
 
 -- the model
 variable {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ} (hK : Admissible d K rK)
@@ -93,7 +96,7 @@ theorem theorem_1_2_directing :
   (parisi_cascade_facts hd hK hβ hc hca hμ hX hAL h34 h53 h54 hB1 hLop L R hR hLR).1
 
 /-- **Theorem 1.2 (a), "in particular"**: the limit array is exchangeable; it has the
-Ghirlanda–Guerra law of a new overlap, ultrametricity and consistent signs (`HasCascadeLaw`); its
+Ghirlanda–Guerra law of the absolute value of a new overlap, ultrametricity of the absolute values and consistent signs (`HasCascadeLaw`); its
 law does not change when finitely many labels are flipped (with these properties it is unique, see
 `theorem_1_2_unique`); for
 `0 < q < q_β` the clusters `|R_ij| > q` are the exchangeable random partition with parameters

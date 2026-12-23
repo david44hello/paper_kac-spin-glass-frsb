@@ -12,24 +12,23 @@ project:
     infinity and L/R^(1+c) tend to infinity, with 0 < c < a(d)/12. In finitely many cubic windows
     whose sides tend to infinity, inside a cube of side O(R^(1+c)), the overlap arrays converge
     jointly in law to copies of one array, the symmetrized Parisi cascade array of the Parisi
-    measure mu_beta. (3) This array satisfies the Ghirlanda-Guerra identities, is ultrametric, has
-    clusters |R_ij| > q, for 0 < q < q_beta, with the law of the exchangeable partition with
-    parameters (mu_beta([0,q]), 0), and is the only exchangeable array with diagonal 1, these
-    identities for mu_beta, ultrametricity, consistent signs and invariance under flips. The support of mu_beta is
-    [0, q_beta]. (4) Under the conditions of (2) the random quenched laws of the overlap arrays
-    converge in distribution, the variance over the disorder of the Gibbs mean of psi(|R_12|) tends
-    to a third of the variance of psi under mu_beta for bounded Borel psi whose discontinuities are
-    a null set of mu_beta, and the quenched law of |R_12| has no deterministic limit. (5) Under the
-    conditions of (2) the laws of the spins at m distinct sites in the same cube as the windows
-    converge in distribution, jointly with the overlaps, to an explicit random law, and the periodic Gibbs
-    measures converge in distribution to a random probability measure on {-1,1}^(Z^d). (6) For two
-    different inverse temperatures above 1 with common disorder, and R and L as in (2), the overlap
-    in cubic windows whose sides tend to infinity and are at most L tends to zero in mean square. (7) The limits in
-    (2), (4), (5) and (6) also hold if L tends to infinity first and R second, for every limit in
-    distribution of the periodic Gibbs measures at fixed R. Such limits exist, and states sampled
-    from a metastate are covered. (8) For every Parisi measure with a solution of its
-    equation, the diffusion, the directing measure of the limit array and the Gaussian field that
-    appear in the statements exist.
+    measure mu_beta. (3) This array satisfies the Ghirlanda-Guerra identities for |R_1,n+1| given the overlaps of
+    the first n replicas, its absolute values are ultrametric, its clusters |R_ij| > q have, for 0 < q < q_beta,
+    the law of the exchangeable partition with parameters (mu_beta([0,q]), 0), and it is the only symmetric
+    exchangeable array with diagonal 1 and entries in [-1, 1], with these identities for mu_beta, ultrametric
+    absolute values, consistent signs and invariance under flips. The support of mu_beta is [0, q_beta]. (4) Under
+    the conditions of (2) the random quenched laws of the overlap arrays converge in distribution, the variance
+    over the disorder of the Gibbs mean of psi(|R_12|) tends to a third of the variance of psi under mu_beta for
+    bounded Borel psi whose discontinuities are a null set of mu_beta, and the quenched law of |R_12| has no
+    deterministic limit. (5) Under the conditions of (2) the laws of the spins at m distinct sites in the same cube
+    as the windows converge in distribution, jointly with the overlaps, to an explicit random law, and the periodic
+    Gibbs measures converge in distribution to a random probability measure on {-1,1}^(Z^d). (6) For two different
+    inverse temperatures above 1 with common disorder, and R and L as in (2), the overlap in cubic windows whose
+    sides tend to infinity and are at most L tends to zero in mean square. (7) The limits in (2), (4), (5) and (6)
+    also hold if L tends to infinity first and R second, for every limit in distribution of the periodic Gibbs
+    measures at fixed R. Such limits exist, and states sampled from a metastate are covered. (8) For every Parisi
+    measure with a solution of its equation, the diffusion, the directing measure of the limit array and the
+    Gaussian field that appear in the statements exist.
   authors: [Dave Goel]
   license: Apache-2.0
   responsible_maintainers: [Dave Goel]
@@ -124,7 +123,6 @@ summary:
     converge in distribution, and the model has temperature chaos. The proofs start from cited
     theorems on the Sherrington-Kirkpatrick model, which are explicit hypotheses.
 status:
-  completeness: complete
   scope: >-
     The 31 compared theorems state Theorems 1.1 to 1.4 and Corollary 1.5 of the paper in all parts,
     with one exception named below. They also state that the diffusion, the directing measure, the
@@ -138,7 +136,10 @@ status:
     functional with a solution of its equation. That such a minimizer and solution
     exist, and that there is only one minimizer, are cited facts and not proved here. The exception: for the clusters in
     Theorem 1.2 (a) Lean proves the law of the partition. That its ranked block frequencies have a
-    Poisson-Dirichlet law is a classical theorem, which is not formalized. CLAIM_MAP.tsv lists the scope of each statement.
+    Poisson-Dirichlet law is a classical theorem, which is not formalized. Also not formalized are Remark 2.6, the remark
+    on the conventions for the Hamiltonian and the discussion in Section 7. Lemmas 3.3, 4.3, 6.1 and 6.2, Corollary 3.5 and
+    Theorem C.1 are proved in the form in which the main proofs use them, not as separate statements. CLAIM_MAP.tsv lists
+    the scope of each statement.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
