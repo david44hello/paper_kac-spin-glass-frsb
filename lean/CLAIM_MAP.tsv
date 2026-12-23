@@ -1,0 +1,65 @@
+paper_claim	paper_section	lean_declaration	scope_class	scope_notes	comparator
+Section 1.1, admissible profiles exist in every dimension	Section 1.1	KacSpinGlass.sec_1_1_admissible_exists	PROVED	Admissible means smooth, even, nonnegative, compactly supported, of integral 1, with nonnegative Fourier transform. So the hypothesis Admissible is not empty. In all rows on a limit R -> infinity in Theorems 1.2 to 1.4 and Corollary 1.5 the profile is admissible, the inverse temperatures are above 1, 0 < c < a(d)/12, and R and L/R^(1+c) tend to infinity (in Corollary 1.5: L first, then R).	yes
+Section 1.1, autocorrelations of smooth nonnegative compactly supported functions of integral 1 are admissible	Section 1.1	KacSpinGlass.sec_1_1_autocorrelation	PROVED		no
+Section 1.1, the periodized profile is nonnegative, even and has sum one	Section 1.1	KacSpinGlass.sec_1_1_kacProfile_coupling	PROVED	For R > 0 with Z_R > 0.	no
+Section 1.1, the free energies of the SK model converge from below	Section 1.1	KacSpinGlass.sec_1_1_sk_limit	PROVED	This limit is P_beta in all statements.	yes
+Theorem 1.1, the exponent a(d) is at least 7/17	Section 1.2	KacSpinGlass.theorem_1_1_exponent	PROVED		yes
+Theorem 1.1 (a), two-sided bound on the free energy	Section 1.2	KacSpinGlass.theorem_1_1_a	PROVED GIVEN the N^{-7/10} bound of Aronow and Lopatto	R_1 depends on d and K only. C depends on the constant of the cited bound.	yes
+Theorem 1.1 (a), convergence of the free energy without a rate	Section 1	KacSpinGlass.theorem_1_1_a_convergence	PROVED	No cited theorem is used.	no
+Theorem 1.1 (b), bound on the gradient energy	Section 1.2	KacSpinGlass.theorem_1_1_b	PROVED GIVEN the N^{-7/10} bound of Aronow and Lopatto	The square root of J is the symmetric positive semidefinite convolution root. Its existence is part of the statement.	yes
+Theorem 1.2, c = 1/100 is allowed in every dimension	Section 1.2	KacSpinGlass.thm_1_2_c_hundredth	PROVED		no
+Theorem 1.2 (a), joint convergence of the overlap arrays to the cascade array	Section 1.2	KacSpinGlass.theorem_1_2_a	PROVED GIVEN the cited theorems of Aronow and Lopatto and of Lopatto	Continuous tests of the overlaps of m replicas in p windows, for every m and p.	yes
+Theorem 1.2 (a), Ghirlanda-Guerra identities, ultrametricity, clusters and support of the limit	Section 1.2	KacSpinGlass.theorem_1_2_a_limit	PROVED GIVEN the cited theorems of Aronow and Lopatto and of Lopatto	The law of the partition into clusters is proved. That its ranked frequencies have the law PD(mu([0,q]), 0) is a classical theorem and not formalized.	yes
+Theorem 1.2 (a), these properties determine the law of the array	Section 1.2	KacSpinGlass.theorem_1_2_unique	PROVED	So the recursion that defines the cascade array describes the symmetrized Parisi cascade.	yes
+Section 1.1, the cascade array has a directing measure on the sphere	Section 1.1	KacSpinGlass.theorem_1_2_directing	PROVED GIVEN the cited theorems of Aronow and Lopatto and of Lopatto	For beta > 1. A statement about beta and the Parisi measure only.	yes
+Section 1.1, every directing measure lives on the sphere of radius sqrt(q_beta)	Section 1.1	KacSpinGlass.directing_sphere	PROVED GIVEN the cited theorems of Aronow and Lopatto and of Lopatto	For beta > 1.	yes
+Theorem 1.2 (b), convergence of the quenched laws of the overlap arrays	Section 1.2	KacSpinGlass.theorem_1_2_b_quenched	PROVED GIVEN the cited theorems of Aronow and Lopatto and of Lopatto	Convergence in distribution of random probability measures, for every directing measure of the cascade array.	yes
+Theorem 1.2 (b), the variance over the disorder	Section 1.2	KacSpinGlass.theorem_1_2_b_variance	PROVED GIVEN the cited theorems of Aronow and Lopatto and of Lopatto	Bounded Borel functions whose discontinuities in [0,1] are a null set of the Parisi measure.	yes
+Theorem 1.2 (b), no deterministic limit of the quenched overlap law	Section 1.2	KacSpinGlass.theorem_1_2_b_no_deterministic_limit	PROVED GIVEN the cited theorems of Aronow and Lopatto and of Lopatto		yes
+Theorem 1.3, the Gaussian field on the directing measure exists	Section 1.2	KacSpinGlass.exists_isGaussField	PROVED	On every separable real Hilbert space.	yes
+Theorem 1.3, the weights are integrable	Section 1.2	KacSpinGlass.theorem_1_3_weights	PROVED GIVEN the cited theorems of Aronow and Lopatto and of Lopatto	Almost surely. So the default values in the two definitions are used on a null set only.	yes
+Theorem 1.3 (a), joint limit of the local spin law and the quenched overlap law	Section 1.2	KacSpinGlass.theorem_1_3_a	PROVED GIVEN the cited theorems of Aronow and Lopatto and of Lopatto	p windows. Arbitrary sequences of site lists, which is the same as uniformity over all subsets.	yes
+Theorem 1.3 (b), the infinite-volume law and convergence to it	Section 1.2	KacSpinGlass.theorem_1_3_b	PROVED GIVEN the cited theorems of Aronow and Lopatto and of Lopatto	The consistency of the marginals, which the paper takes from the cavity invariance, is part of the conclusion.	yes
+Theorem 1.4, temperature chaos without field	Section 1.2	KacSpinGlass.theorem_1_4	PROVED GIVEN the cited theorems of Aronow and Lopatto and of Lopatto	Cubic windows of any side that tends to infinity and is at most L.	yes
+Corollary 1.5, limits in infinite volume exist	Section 1.2	KacSpinGlass.exists_isVolumeLimit	PROVED	For an admissible profile and every fixed range R > 0.	yes
+Corollary 1.5, limits in infinite volume exist for two temperatures with common disorder	Section 1.2	KacSpinGlass.exists_isVolumeLimitPair	PROVED	For an admissible profile and every fixed range R > 0.	yes
+Corollary 1.5, limits jointly with the disorder are covered	Section 1.2	KacSpinGlass.isVolumeLimit_of_joint	PROVED	The corollary itself asks only for a limit in law of the states.	yes
+Corollary 1.5, states sampled from a metastate are covered	Section 1.2	KacSpinGlass.isVolumeLimit_of_metastate	PROVED		yes
+Corollary 1.5, limits of pairs jointly with the disorder are covered	Section 1.2	KacSpinGlass.isVolumeLimitPair_of_joint	PROVED		yes
+Corollary 1.5 for Theorem 1.2 (a)	Section 1.2	KacSpinGlass.corollary_1_5_array	PROVED GIVEN the cited theorems of Aronow and Lopatto and of Lopatto		yes
+Corollary 1.5 for Theorem 1.2 (b), quenched laws	Section 1.2	KacSpinGlass.corollary_1_5_quenched	PROVED GIVEN the cited theorems of Aronow and Lopatto and of Lopatto		yes
+Corollary 1.5 for Theorem 1.2 (b), variance	Section 1.2	KacSpinGlass.corollary_1_5_variance	PROVED GIVEN the cited theorems of Aronow and Lopatto and of Lopatto	The variance is over the law of the random state.	yes
+Corollary 1.5 for Theorem 1.2 (b), no deterministic limit	Section 1.2	KacSpinGlass.corollary_1_5_no_deterministic_limit	PROVED GIVEN the cited theorems of Aronow and Lopatto and of Lopatto		yes
+Corollary 1.5 for Theorem 1.3 (a)	Section 1.2	KacSpinGlass.corollary_1_5_spins	PROVED GIVEN the cited theorems of Aronow and Lopatto and of Lopatto		yes
+Corollary 1.5 for Theorem 1.3 (b)	Section 1.2	KacSpinGlass.corollary_1_5_state	PROVED GIVEN the cited theorems of Aronow and Lopatto and of Lopatto		yes
+Corollary 1.5 for Theorem 1.4	Section 1.2	KacSpinGlass.corollary_1_5_chaos	PROVED GIVEN the cited theorems of Aronow and Lopatto and of Lopatto		yes
+The Parisi diffusion exists	Section 1.1 and Appendix C.1	KacSpinGlass.exists_isParisiDiffusionOf	PROVED	For beta not 0, given a Parisi measure with the solution of its equation. The Brownian motion is constructed.	yes
+Lemma 2.1, normalization	Section 2	KacSpinGlass.lemma_2_1_mass	PROVED		no
+Lemma 2.1, Poisson summation	Section 2	KacSpinGlass.lemma_2_1_poisson_summation	PROVED		no
+Lemma 2.1, positivity on the torus	Section 2	KacSpinGlass.lemma_2_1_psd	PROVED		no
+Equation (11), Gaussian interpolation	Section 2	KacSpinGlass.eq_11_gaussian_interpolation	PROVED		no
+Proposition 2.2, comparison with the SK model	Section 2	KacSpinGlass.prop_2_2_projection; KacSpinGlass.prop_2_2_at_limit	PROVED	prop_2_2 has the same statement for a general upper bound P.	no
+Proposition 2.4, lower bound	Section 2	KacSpinGlass.prop_2_4	PROVED GIVEN the N^{-7/10} bound of Aronow and Lopatto		no
+Lemma 2.5, oscillation of the Kac profile	Section 2	KacSpinGlass.lemma_2_5	PROVED		no
+Lemma 3.1, estimates for square roots	Section 3.1	KacSpinGlass.lemma_3_1_periodize; KacSpinGlass.lemma_3_1_sqrt_bounds; KacSpinGlass.lemma_3_1_glaeser	PROVED	The second inequality of (16) is not stated on its own.	no
+Proof of Theorem 1.1 (b), from the free energy to the gradient	Section 3.2	KacSpinGlass.theorem_1_1_b_comparison_at_limit	PROVED		no
+Proposition 3.2, synchronization of the overlaps	Section 3.2	KacSpinGlass.prop_3_2; KacSpinGlass.prop_3_2_window	PROVED GIVEN the N^{-7/10} bound of Aronow and Lopatto	Cubic windows.	no
+Lemma 3.3, the exchange of two sites in its proof	Section 3.2	KacSpinGlass.lemma_3_3_swap	PROVED	The lemma itself is not stated on its own.	no
+Proposition 3.4, synchronization of local monomials	Section 3.3	KacSpinGlass.prop_3_4	PROVED GIVEN the N^{-7/10} bound of Aronow and Lopatto		no
+Lemma 4.1, suppression of deviations on macroblocks	Section 4.1	KacSpinGlass.lemma_4_1; KacSpinGlass.lemma_4_1_sup	PROVED GIVEN the N^{-7/10} bound and Lemma 3.4 of Aronow and Lopatto		no
+Lemma 4.2, second moment of the overlap	Section 4.1	KacSpinGlass.lemma_4_2	PROVED GIVEN the N^{-7/10} bound and Lemma B.1 of Aronow and Lopatto		no
+Sections 3 and 4, the finite-volume inputs of the limit arguments hold for the Kac model	Section 4	KacSpinGlass.sec_4_3_inputs	PROVED GIVEN the N^{-7/10} bound, Lemma 3.4 and Lemma B.1 of Aronow and Lopatto		no
+Section 4.3, limits of the overlap arrays have a cavity representation	Section 4.3	KacSpinGlass.Limit.exists_cavityLimit; KacSpinGlass.Limit.dovbyshSudakov_hilbertSeq	PROVED	Includes the theorem of Dovbysh and Sudakov in the form that is used.	no
+Theorem C.1 and Proposition C.3, the sphere and the three properties of the array	Appendix C	KacSpinGlass.Limit.hasCascadeLaw_of_cavity	PROVED	In the form in which the proof of Theorem 1.2 uses them.	no
+Proposition C.2, the scalar functions determine a measure	Appendix C	KacSpinGlass.General.proposition_c_2	PROVED	With the functions sinh(theta x), theta > 0.	no
+Lemma 6.1 (b), integration by parts for two temperatures	Section 6.2	KacSpinGlass.Limit.typed_ibp	PROVED		no
+Sections 6.3 and 6.4, overlaps between two temperatures vanish in the limit	Section 6	KacSpinGlass.Limit.TwoTemp.cross_eq_zero	PROVED	For the limit objects, which exists_twoTemp constructs from the Kac systems.	no
+Lemma 9.3 of Aronow and Lopatto without field, for 0 < q <= 1 the scalar law at the level q determines the temperature	Section 6.4	KacSpinGlass.Limit.lemma93_of_parisi	PROVED	Proved here, so Theorem 1.4 has no input beyond those of Theorem 1.2.	no
+Section 6.2, the tail bound for the eigenvalues	Section 6.2	KacSpinGlass.sec_6_2_gram_tail	PROVED	The proof in Lean does not need it.	no
+Definition of iidKernel, measurability of the law of an i.i.d. sequence	Definitions	KacSpinGlass.Limit.measurable_infinitePi_kernel	PROVED	A small fact that a definition needs.	yes
+Definition of vectorArrayLaw, measurability of the overlap array	Definitions	KacSpinGlass.measurable_gram_sequence	PROVED	A small fact that a definition needs.	yes
+Definition of overlapArrayLaw, the Gibbs measure is a probability measure	Definitions	KacSpinGlass.isProbabilityMeasure_gibbsMeasure	PROVED	A small fact that a definition needs.	yes
+Definition of overlapArrayLaw, measurability of the overlap arrays	Definitions	KacSpinGlass.measurable_windowArrays	PROVED	A small fact that a definition needs.	yes
+Theorem 1.3, the reweighted law is a probability measure	Definitions	KacSpinGlass.isProbabilityMeasure_cavityMeasure	PROVED	A small fact that a definition needs.	yes
+Theorem 1.3, the quenched spin law is a probability measure	Definitions	KacSpinGlass.isProbabilityMeasure_quenchedSpinLaw	PROVED	A small fact that a definition needs.	yes
+Definition of stateArrayLaw, continuity of the overlap arrays	Definitions	KacSpinGlass.continuous_stateArrays	PROVED	A small fact that a definition needs.	yes
