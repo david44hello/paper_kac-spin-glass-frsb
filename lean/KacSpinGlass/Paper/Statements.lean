@@ -43,23 +43,17 @@ public import KacSpinGlass.Proofs.Assembly
 public import KacSpinGlass.Proofs.SKLimit
 
 /-!
-# Statements of the formalized claims of the paper
+# Theorem 1.1 and the estimates of Sections 2 to 4
 
-One theorem per claim, named by the paper's numbering. The Gaussian interpolation identity (11),
-the Poisson summation formula, the existence of the SK limit `P_β = lim_N p_{N,β}` and Guerra's
-bound `p_{N,β} ≤ P_β` at that limit are proved here.
+One theorem per claim, with the number of the paper. Theorems 1.2 to 1.4 and Corollary 1.5 are in
+the other files of this folder. The Gaussian interpolation identity (11), the Poisson summation
+formula, the existence of the SK limit `P_β = lim_N p_{N,β}` and Guerra's bound `p_{N,β} ≤ P_β` at
+that limit are proved here.
 
-Cited results enter as explicit hypotheses: `ALFiniteSizeBound` (Aronow–Lopatto, the `N^{-7/10}`
-bound, Theorem 1.1), the derivative of `P_β` (Aronow–Lopatto, *Overlap structure*, Lemma B.1 and
-Corollary B.2), `SKDeviationBound` (ibid., Lemma 3.4), `SKArrayConvergence` (ibid., Theorem 1.2),
-the SK variance identity (ibid., Section 8.2), and `GuerraBound` where a
-statement is made for a general `P`.
-
-Theorem 1.1 (both parts) and the Kac-specific inputs of Sections 3 and 4.1 are proved from these.
-Theorems 1.2–1.4 and Corollary 1.5 are stated in moment form; their proofs also take as an explicit
-hypothesis the paper's identification step for limit objects (`ArrayIdentification`,
-`SpinIdentification`, `ChaosIdentification` in `Defs/Identification.lean`), which is not
-formalized here.
+Theorems of other authors are explicit hypotheses: `ALFiniteSizeBound` (Aronow–Lopatto, the
+`N^{-7/10}` bound, Theorem 1.1), the derivative of `P_β` (Aronow–Lopatto, *Overlap structure of
+mixed even p-spin models*, Lemma B.1 and Corollary B.2), `SKDeviationBound` (ibid., Lemma 3.4), and
+`GuerraBound` where a statement is made for a general `P`.
 -/
 
 @[expose] public section
@@ -72,8 +66,8 @@ open scoped ContDiff
 /-! ## Section 1 -/
 
 /-- Theorem 1.1 (the exponent): `a(d) = 7d/(7d+10) ≥ 7/17` for every `d ≥ 1`. -/
-theorem thm_1_1_rate_exponent_ge {d : ℕ} (hd : 1 ≤ d) : (7 / 17 : ℝ) ≤ rateExponent d :=
-  thm_1_1_rate_exponent_ge_proof hd
+theorem theorem_1_1_exponent {d : ℕ} (hd : 1 ≤ d) : (7 / 17 : ℝ) ≤ rateExponent d :=
+  theorem_1_1_rate_exponent_ge_proof hd
 
 /-- Theorem 1.2 (the exponent): `c = 1/100` satisfies `0 < c < a(d)/12` in every dimension. -/
 theorem thm_1_2_c_hundredth {d : ℕ} (hd : 1 ≤ d) :
@@ -178,13 +172,13 @@ theorem lemma_2_5 {d : ℕ} {K : (Fin d → ℝ) → ℝ} {rK : ℝ} (hK : Admis
 
 /-- Theorem 1.1(a), proof (the scale `ℓ = ⌈R^{10/(10+7d)}⌉`): for large `R`,
 `2 ≤ ℓ ≤ R/4`, `ℓ^{-7d/10} ≤ R^{-a(d)}` and `ℓ/R ≤ 2 R^{-a(d)}`. -/
-theorem thm_1_1_a_scale {d : ℕ} (hd : 1 ≤ d) :
+theorem theorem_1_1_a_scale {d : ℕ} (hd : 1 ≤ d) :
     ∃ R₁ : ℝ, 1 ≤ R₁ ∧ ∀ R : ℝ, R₁ ≤ R →
       2 ≤ ⌈R ^ (10 / (10 + 7 * d : ℝ))⌉₊ ∧
       (⌈R ^ (10 / (10 + 7 * d : ℝ))⌉₊ : ℝ) ≤ R / 4 ∧
       (⌈R ^ (10 / (10 + 7 * d : ℝ))⌉₊ : ℝ) ^ (-(7 * d / 10 : ℝ)) ≤ R ^ (-rateExponent d) ∧
       (⌈R ^ (10 / (10 + 7 * d : ℝ))⌉₊ : ℝ) / R ≤ 2 * R ^ (-rateExponent d) :=
-  thm_1_1_a_scale_proof hd
+  theorem_1_1_a_scale_proof hd
 
 /-- Section 1.1 (`P_β := lim_N p_{N,β}`): for every `β` the SK pressures converge, and
 `p_{N,β} ≤ lim_N p_{N,β}` for every `N ≥ 1` (by superadditivity of `N p_{N,β}`). -/
@@ -197,28 +191,28 @@ theorem sec_1_1_sk_limit (β : ℝ) :
 there is `R₁ = R₁(d, K)` such that for every `β > 1` and every constant `Cβ` of the
 Aronow–Lopatto bound at `P_β = lim_N p_{N,β}` there is `C` with
 `0 ≤ P_β - p_{L,R}(β) ≤ C R^{-a(d)}` for all `R ≥ R₁` and all integers `L ≥ R`. -/
-theorem thm_1_1_a {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ}
+theorem theorem_1_1_a {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ}
     (hK : Admissible d K rK) :
     ∃ R₁ : ℝ, 1 ≤ R₁ ∧ ∀ β Cβ : ℝ, 1 < β → ALFiniteSizeBound β (skLimit β) Cβ →
       ∃ C : ℝ, ∀ R : ℝ, R₁ ≤ R → ∀ (L : ℕ) [NeZero L], R ≤ L →
         0 ≤ skLimit β - kacPressure (kacProfile K R L) β ∧
         skLimit β - kacPressure (kacProfile K R L) β ≤ C * R ^ (-rateExponent d) :=
-  thm_1_1_a_proof hd hK
+  theorem_1_1_a_proof hd hK
 
 /-- Theorem 1.1(a), qualitative form (the Franz–Toninelli convergence cited in Section 1): for
 `d ≥ 1`, an admissible `K`, every `β` and every `ε > 0`, `0 ≤ P_β - p_{L,R}(β) ≤ ε` for all
 large `R` and all integers `L ≥ R`, with `P_β = lim_N p_{N,β}`. -/
-theorem thm_1_1_a_convergence {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ}
+theorem theorem_1_1_a_convergence {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ}
     (hK : Admissible d K rK) (β : ℝ) (ε : ℝ) (hε : 0 < ε) :
     ∃ R₁ : ℝ, 1 ≤ R₁ ∧ ∀ R : ℝ, R₁ ≤ R → ∀ (L : ℕ) [NeZero L], R ≤ L →
       0 ≤ skLimit β - kacPressure (kacProfile K R L) β ∧
       skLimit β - kacPressure (kacProfile K R L) β ≤ ε :=
-  thm_1_1_a_convergence_proof hd hK β ε hε
+  theorem_1_1_a_convergence_proof hd hK β ε hε
 
 /-! ## Section 3 -/
 
-/-- Lemma 3.1 (first inequality of (16), periodization contraction): for nonnegative summable `f`, `h`
-on `ℤ^d` and every `L ≥ 1`, `∑_x (√(Π_L f)(x) - √(Π_L h)(x))² ≤ ∑_y (√f(y) - √h(y))²`. -/
+/-- Lemma 3.1 (first inequality of (16), periodization contraction): for nonnegative summable `f`,
+`h` on `ℤ^d` and every `L ≥ 1`, `∑_x (√(Π_L f)(x) - √(Π_L h)(x))² ≤ ∑_y (√f(y) - √h(y))²`. -/
 theorem lemma_3_1_periodize {d L : ℕ} [NeZero L] (f h : (Fin d → ℤ) → ℝ)
     (hf : ∀ y, 0 ≤ f y) (hh : ∀ y, 0 ≤ h y) (hfs : Summable f) (hhs : Summable h) :
     ∑ x, (Real.sqrt (periodize L f x) - Real.sqrt (periodize L h x)) ^ 2 ≤
@@ -241,12 +235,12 @@ theorem lemma_3_1_glaeser (f : ℝ → ℝ) (hf : ContDiff ℝ 2 f) (hnn : ∀ x
 
 /-- Theorem 1.1(b), proof of (17) (the choice `s = R^{-5a/6}`, `u = R^{-2a/3}`): for
 `0 < a ≤ 1` and `R ≥ 1`, `R^{-a}/s + s/u + u^{1/4} + R^{-1} u^{-1/4} + s ≤ 5 R^{-a/6}`. -/
-theorem thm_1_1_b_exponents {a R : ℝ} (ha : 0 < a) (ha1 : a ≤ 1) (hR : 1 ≤ R) :
+theorem theorem_1_1_b_exponents {a R : ℝ} (ha : 0 < a) (ha1 : a ≤ 1) (hR : 1 ≤ R) :
     R ^ (-a) / R ^ (-(5 * a / 6)) + R ^ (-(5 * a / 6)) / R ^ (-(2 * a / 3)) +
         (R ^ (-(2 * a / 3))) ^ (1 / 4 : ℝ) + R⁻¹ * (R ^ (-(2 * a / 3))) ^ (-(1 / 4 : ℝ)) +
         R ^ (-(5 * a / 6)) ≤
       5 * R ^ (-(a / 6)) :=
-  thm_1_1_b_exponents_proof ha ha1 hR
+  theorem_1_1_b_exponents_proof ha ha1 hR
 
 /-- Proposition 3.2 (proof, telescoping): if each of `l` steps has second moment at most `ε`
 (for any measure), their sum has second moment at most `l² ε`. -/
@@ -277,13 +271,13 @@ on a finite abelian group with `H` positive semidefinite, any `D` and `s`, and G
   + (β²/2) (∑_z |H(z) - J(z) - s D(z)| + ∑_z (√H(z) - √J(z))²)`.
 For `H = J_s` and `D = A J`, this is the comparison step toward (17); the asymptotic bound
 also uses the pressure, heat and Hellinger estimates. -/
-theorem thm_1_1_b_comparison {Λ : Type} [AddCommGroup Λ] [Fintype Λ] [DecidableEq Λ]
+theorem theorem_1_1_b_comparison {Λ : Type} [AddCommGroup Λ] [Fintype Λ] [DecidableEq Λ]
     (J H D : Λ → ℝ) (hJ : IsCouplingProfile J) (hH : IsCouplingProfile H)
     (hpsd : IsPosSemidefKernel H) (β P s : ℝ) (hG : GuerraBound β P) :
     β ^ 2 / 4 * s * gradForm J D β ≤ P - kacPressure J β +
       β ^ 2 / 2 * ((∑ z, |H z - J z - s * D z|) +
         ∑ z, (Real.sqrt (H z) - Real.sqrt (J z)) ^ 2) :=
-  thm_1_1_b_comparison_proof J H D hJ hH hpsd β P s hG
+  theorem_1_1_b_comparison_proof J H D hJ hH hpsd β P s hG
 
 /-- Proposition 2.2 at `P = P_β` (exact SK upper comparison, with Guerra's bound at the SK limit
 proved here from the superadditivity of the SK free energy and Fekete's lemma): for a positive
@@ -299,13 +293,13 @@ theorem prop_2_2_at_limit {Λ : Type} [AddCommGroup Λ] [Fintype Λ]
 the SK limit proved: for coupling profiles `J`, `H` with `H` positive semidefinite, any `D` and `s`,
 `(β²/4) s N⁻¹ ∑_{x,y} D(x-y) E⟨1 - q_x q_y⟩ ≤ P_β - p_L(β; J)
   + (β²/2) (∑_z |H(z) - J(z) - s D(z)| + ∑_z (√H(z) - √J(z))²)`. -/
-theorem thm_1_1_b_comparison_at_limit {Λ : Type} [AddCommGroup Λ] [Fintype Λ] [DecidableEq Λ]
+theorem theorem_1_1_b_comparison_at_limit {Λ : Type} [AddCommGroup Λ] [Fintype Λ] [DecidableEq Λ]
     (J H D : Λ → ℝ) (hJ : IsCouplingProfile J) (hH : IsCouplingProfile H)
     (hpsd : IsPosSemidefKernel H) (β s : ℝ) :
     β ^ 2 / 4 * s * gradForm J D β ≤ skLimit β - kacPressure J β +
       β ^ 2 / 2 * ((∑ z, |H z - J z - s * D z|) +
         ∑ z, (Real.sqrt (H z) - Real.sqrt (J z)) ^ 2) :=
-  thm_1_1_b_comparison_proof J H D hJ hH hpsd β (skLimit β) s (SK.limit β).2
+  theorem_1_1_b_comparison_proof J H D hJ hH hpsd β (skLimit β) s (SK.limit β).2
 
 /-! ## Headline results: Theorems 1.1(b)–1.4 and Corollary 1.5 -/
 
@@ -316,7 +310,7 @@ integers `L ≥ R` the symmetric positive semidefinite convolution square root `
 `J = J_{R,L}` exists and the gradient energy `E_R = E⟨(F, -A F)⟩` of `F = J^{1/2} q`, `A = R² Δ`,
 equals `R² ∑_j E⟨|F(e_j) - F(0)|²⟩` and `N⁻¹ ∑_{x,y} (A J)(x-y) E⟨1 - q_x q_y⟩`, and satisfies
 `E_R ≤ C R^{-a(d)/6}`. -/
-theorem thm_1_1_b {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ}
+theorem theorem_1_1_b {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ}
     (hK : Admissible d K rK) :
     ∃ R₁ : ℝ, 1 ≤ R₁ ∧ ∀ β Cβ : ℝ, 1 < β → ALFiniteSizeBound β (skLimit β) Cβ →
       ∃ C : ℝ, ∀ R : ℝ, R₁ ≤ R → ∀ (L : ℕ) [NeZero L], R ≤ L →
@@ -325,240 +319,7 @@ theorem thm_1_1_b {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : �
           spatialEnergy J B R β = originEnergy J B R β ∧
           spatialEnergy J B R β = gradForm J (scaledLap R J) β ∧
           spatialEnergy J B R β ≤ C * R ^ (-(rateExponent d / 6)) :=
-  thm_1_1_b_proof hd hK
-
-/-- **Theorem 1.2(a)** (super-range synchronization of the overlap array), in moment form: for
-`d ≥ 1`, an admissible `K`, `β > 1` and `0 < c < a(d)/12`, along any sequence with `R_n → ∞` and
-`L_n / R_n^{1+c} → ∞`, and for cubic windows `C_n^{(1)}, …, C_n^{(p)}` with sides tending to
-infinity that lie in a common cube of side at most `A₀ R_n^{1+c}`, the joint overlap-array
-moments `E⟨T(R_{C_n^{(1)}}, …, R_{C_n^{(p)}})⟩` converge, for every continuous test `T` of
-finitely many replicas, to the moments `E[T(R, …, R)]` of the diagonal copy of the zero-field SK
-limiting overlap array `R` (identified by Aronow–Lopatto as the symmetrized Ruelle cascade array
-`R^{μ_β,0}`). Cited inputs: the Aronow–Lopatto finite-size bound, Aronow–Lopatto Lemma B.1
-(`P_β` is differentiable at `β` with derivative `(β/2)(1 - q2)`, `q2 = ∫ q² μ_β(dq)`),
-Aronow–Lopatto Lemma 3.4, Aronow–Lopatto Theorem 1.2 (convergence of the SK overlap array), and
-the identification step `ArrayIdentification` (Section 4.3; not formalized). -/
-theorem thm_1_2_a {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ}
-    (hK : Admissible d K rK) {β : ℝ} (hβ : 1 < β) {c : ℝ} (hc : 0 < c)
-    (hca : c < rateExponent d / 12) (Cβ : ℝ) (hAL : ALFiniteSizeBound β (skLimit β) Cβ)
-    (q2 : ℝ) (hq2 : HasDerivAt skLimit (β / 2 * (1 - q2)) β) (Cons : Set Construction)
-    (hdev : SKDeviationBound β Cons)
-    (hSK : SKArrayConvergence β) (hid : ArrayIdentification β q2 Cons)
-    (L : ℕ → ℕ) [∀ n, NeZero (L n)] (R : ℕ → ℝ) (hR : Tendsto R atTop atTop)
-    (hLR : Tendsto (fun n => (L n : ℝ) / R n ^ (1 + c)) atTop atTop)
-    {p : ℕ} (x : ∀ n, Fin p → Torus d (L n)) (s : ℕ → Fin p → ℕ)
-    (hs : ∀ j, Tendsto (fun n => s n j) atTop atTop) (A₀ : ℝ)
-    (hdiam : ∀ n, ∃ x₀ : Torus d (L n), ∀ j,
-      cube (x n j) (s n j) ⊆ cube x₀ ⌊A₀ * R n ^ (1 + c)⌋₊)
-    (ι : Type) [Fintype ι] [DecidableEq ι] (T : (Fin p → ι → ι → ℝ) → ℝ) (hT : Continuous T) :
-    Tendsto (fun n => kacMoment (kacProfile K (R n) (L n)) β ι fun σ =>
-        T fun j => overlapMatrix (cube (x n j) (s n j)) σ) atTop
-      (𝓝 (skArrayLimit β ι fun Q => T fun _ => Q)) :=
-  thm_1_2_a_proof kacMoment_translate window_sync_closed monomial_sync_closed deviation_closed energy_closed hd hK hβ hc hca Cβ hAL q2 hq2 Cons hdev hSK hid L R hR hLR x s hs A₀ hdiam ι T hT
-
-/-- **Theorem 1.2(b)** (quenched overlap-array law), in moment form: under the hypotheses of
-Theorem 1.2(a), for continuous tests `T_1, …, T_r` the quenched moments
-`E[∏_j ⟨T_j(R_{C_n^{(1)}}, …, R_{C_n^{(p)}})⟩]` converge to those of the diagonal copy of the SK
-limiting quenched overlap-array law. (These mixed moments determine convergence in distribution of
-the random quenched law on the compact space of laws.) -/
-theorem thm_1_2_b {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ}
-    (hK : Admissible d K rK) {β : ℝ} (hβ : 1 < β) {c : ℝ} (hc : 0 < c)
-    (hca : c < rateExponent d / 12) (Cβ : ℝ) (hAL : ALFiniteSizeBound β (skLimit β) Cβ)
-    (q2 : ℝ) (hq2 : HasDerivAt skLimit (β / 2 * (1 - q2)) β) (Cons : Set Construction)
-    (hdev : SKDeviationBound β Cons)
-    (hSK : SKArrayConvergence β) (hid : ArrayIdentification β q2 Cons)
-    (L : ℕ → ℕ) [∀ n, NeZero (L n)] (R : ℕ → ℝ) (hR : Tendsto R atTop atTop)
-    (hLR : Tendsto (fun n => (L n : ℝ) / R n ^ (1 + c)) atTop atTop)
-    {p : ℕ} (x : ∀ n, Fin p → Torus d (L n)) (s : ℕ → Fin p → ℕ)
-    (hs : ∀ j, Tendsto (fun n => s n j) atTop atTop) (A₀ : ℝ)
-    (hdiam : ∀ n, ∃ x₀ : Torus d (L n), ∀ j,
-      cube (x n j) (s n j) ⊆ cube x₀ ⌊A₀ * R n ^ (1 + c)⌋₊)
-    (r : ℕ) (ι : Type) [Fintype ι] [DecidableEq ι] (T : Fin r → (Fin p → ι → ι → ℝ) → ℝ)
-    (hT : ∀ j, Continuous (T j)) :
-    Tendsto (fun n => kacQuenchedMoment (kacProfile K (R n) (L n)) β r ι fun j σ =>
-        T j fun i => overlapMatrix (cube (x n i) (s n i)) σ) atTop
-      (𝓝 (skQuenchedLimit β r ι fun j Q => T j fun _ => Q)) :=
-  thm_1_2_b_proof @thm_1_2_a hd hK hβ hc hca Cβ hAL q2 hq2 Cons hdev hSK hid L R hR hLR x s hs A₀ hdiam r ι T hT
-
-/-- **Theorem 1.2(b)**, (7) (non-self-averaging variance), for continuous `ψ`: under the
-hypotheses of Theorem 1.2(a) with one window `C_n`, if the SK moments
-`E⟨ψ(|R^{12}|)⟩_{SK,N} → v₁` and `E[⟨ψ(|R^{12}|)⟩²_{SK,N}] → v₂` satisfy Aronow–Lopatto's identity
-`v₂ - v₁² = (1/3) Var_{μ_β}(ψ)` (Aronow–Lopatto Section 8.2, (8.2)–(8.3), and Theorem 1.3) for the
-Parisi measure `μ_β`, then
-`Var_g⟨ψ(|R_{C_n}^{12}|)⟩ → (1/3) Var_{μ_β}(ψ)`. -/
-theorem thm_1_2_b_variance {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ}
-    (hK : Admissible d K rK) {β : ℝ} (hβ : 1 < β) {c : ℝ} (hc : 0 < c)
-    (hca : c < rateExponent d / 12) (Cβ : ℝ) (hAL : ALFiniteSizeBound β (skLimit β) Cβ)
-    (q2 : ℝ) (hq2 : HasDerivAt skLimit (β / 2 * (1 - q2)) β) (Cons : Set Construction)
-    (hdev : SKDeviationBound β Cons)
-    (hSK : SKArrayConvergence β) (hid : ArrayIdentification β q2 Cons)
-    (L : ℕ → ℕ) [∀ n, NeZero (L n)] (R : ℕ → ℝ) (hR : Tendsto R atTop atTop)
-    (hLR : Tendsto (fun n => (L n : ℝ) / R n ^ (1 + c)) atTop atTop)
-    (x : ∀ n, Torus d (L n)) (s : ℕ → ℕ) (hs : Tendsto s atTop atTop) (A₀ : ℝ)
-    (hsA : ∀ n, (s n : ℝ) ≤ A₀ * R n ^ (1 + c))
-    (μβ : Measure ℝ) [IsProbabilityMeasure μβ] (ψ : ℝ → ℝ) (hψ : Continuous ψ)
-    (v₁ v₂ : ℝ)
-    (hv₁ : Tendsto (fun N : ℕ =>
-      skMoment N β (Fin 2) (fun σ => ψ |overlap Finset.univ (σ 0) (σ 1)|)) atTop (𝓝 v₁))
-    (hv₂ : Tendsto (fun N : ℕ =>
-      skQuenchedMoment N β 2 (Fin 2) (fun _ σ => ψ |overlap Finset.univ (σ 0) (σ 1)|)) atTop
-      (𝓝 v₂))
-    (hvar : v₂ - v₁ ^ 2 = 1 / 3 * variance ψ μβ) :
-    Tendsto (fun n =>
-        kacQuenchedMoment (kacProfile K (R n) (L n)) β 2 (Fin 2)
-            (fun _ σ => ψ |overlap (cube (x n) (s n)) (σ 0) (σ 1)|) -
-          kacMoment (kacProfile K (R n) (L n)) β (Fin 2)
-            (fun σ => ψ |overlap (cube (x n) (s n)) (σ 0) (σ 1)|) ^ 2) atTop
-      (𝓝 (1 / 3 * variance ψ μβ)) :=
-  thm_1_2_b_variance_proof @thm_1_2_b hd hK hβ hc hca Cβ hAL q2 hq2 Cons hdev hSK hid L R hR hLR x s hs A₀ hsA μβ ψ hψ v₁ v₂ hv₁ hv₂ hvar
-
-/-- **Theorem 1.3(a)** (limiting quenched local spin laws), in moment form: under the hypotheses
-of Theorem 1.2(a), for `m` distinct sites `A_n` and a cubic window `C_n` with side tending to
-infinity, all in a common cube of side at most `A₀ R_n^{1+c}`, the joint moments
-`E⟨∏_{i<a} 1{σ^i_{A_n} = e^i} · T((R_{C_n}(τ^j, τ^k))_{j,k<b})⟩` (spin patterns of `a` replicas
-`σ^i` and overlaps of `b` disjoint replicas `τ^j`)
-converge to the moments `law` of the paper's limiting pair `(μ^{quench}_{SK(β);[m]}, Q̂^{RPC}_{[m]})`
-of (8). Cited inputs as in Theorem 1.2(a), with the identification step `SpinIdentification`
-(Section 5.1; not formalized). -/
-theorem thm_1_3_a {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ}
-    (hK : Admissible d K rK) {β : ℝ} (hβ : 1 < β) {c : ℝ} (hc : 0 < c)
-    (hca : c < rateExponent d / 12) (Cβ : ℝ) (hAL : ALFiniteSizeBound β (skLimit β) Cβ)
-    (q2 : ℝ) (hq2 : HasDerivAt skLimit (β / 2 * (1 - q2)) β) (Cons : Set Construction)
-    (hdev : SKDeviationBound β Cons)
-    (law : SpinLaw) (hid : SpinIdentification β q2 Cons law)
-    (L : ℕ → ℕ) [∀ n, NeZero (L n)] (R : ℕ → ℝ) (hR : Tendsto R atTop atTop)
-    (hLR : Tendsto (fun n => (L n : ℝ) / R n ^ (1 + c)) atTop atTop)
-    {m : ℕ} (A : ∀ n, Fin m → Torus d (L n)) (hA : ∀ n, Function.Injective (A n))
-    (x : ∀ n, Torus d (L n)) (s : ℕ → ℕ) (hs : Tendsto s atTop atTop) (A₀ : ℝ)
-    (hdiam : ∀ n, ∃ x₀ : Torus d (L n), cube (x n) (s n) ⊆ cube x₀ ⌊A₀ * R n ^ (1 + c)⌋₊ ∧
-      ∀ r, A n r ∈ cube x₀ ⌊A₀ * R n ^ (1 + c)⌋₊)
-    (a b : ℕ) (e : Fin a → Fin m → Bool) (T : (Fin b → Fin b → ℝ) → ℝ) (hT : Continuous T) :
-    Tendsto (fun n => kacMoment (kacProfile K (R n) (L n)) β (Fin a ⊕ Fin b) fun σ =>
-        spinPattern (A n) e (fun i => σ (Sum.inl i)) *
-          T (overlapMatrix (cube (x n) (s n)) fun j => σ (Sum.inr j))) atTop
-      (𝓝 (law m a b e T)) :=
-  thm_1_3_a_proof kacMoment_translate window_sync_closed monomial_sync_closed deviation_closed energy_closed hd hK hβ hc hca Cβ hAL q2 hq2 Cons hdev law hid L R hR hLR A hA x s hs A₀ hdiam a b e T hT
-
-/-- **Theorem 1.3(b)** (infinite-volume Gibbs law), in moment form: under the hypotheses of
-Theorem 1.2(a), with `G_{L_n,R_n}` viewed on `{-1,1}^{ℤ^d}` by periodic extension, for every
-finite list `A` of distinct sites of `ℤ^d` and patterns `e^i`, the moments
-`E[∏_{i<a} G(σ_A = e^i)]` converge to those of `Γ_{SK(β)}` (given by `law` with no overlap test). These
-moments determine convergence in distribution in the weak topology on laws on `{-1,1}^{ℤ^d}`. -/
-theorem thm_1_3_b {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ}
-    (hK : Admissible d K rK) {β : ℝ} (hβ : 1 < β) {c : ℝ} (hc : 0 < c)
-    (hca : c < rateExponent d / 12) (Cβ : ℝ) (hAL : ALFiniteSizeBound β (skLimit β) Cβ)
-    (q2 : ℝ) (hq2 : HasDerivAt skLimit (β / 2 * (1 - q2)) β) (Cons : Set Construction)
-    (hdev : SKDeviationBound β Cons)
-    (law : SpinLaw) (hid : SpinIdentification β q2 Cons law)
-    (L : ℕ → ℕ) [∀ n, NeZero (L n)] (R : ℕ → ℝ) (hR : Tendsto R atTop atTop)
-    (hLR : Tendsto (fun n => (L n : ℝ) / R n ^ (1 + c)) atTop atTop)
-    {m : ℕ} (A : Fin m → Fin d → ℤ) (hA : Function.Injective A)
-    (a : ℕ) (e : Fin a → Fin m → Bool) :
-    Tendsto (fun n => kacMoment (kacProfile K (R n) (L n)) β (Fin a)
-        (spinPattern (fun r => reduceMod d (L n) (A r)) e)) atTop
-      (𝓝 (law m a 0 e fun _ => 1)) :=
-  thm_1_3_b_proof @thm_1_3_a hd hK hβ hc hca Cβ hAL q2 hq2 Cons hdev law hid L R hR hLR A hA a e
-
-/-- **Theorem 1.4** (zero-field local temperature chaos): for `d ≥ 1`, an admissible `K`, distinct
-`β₁, β₂ > 1` and `0 < c < a(d)/12`, along any sequence with `R_n → ∞` and `L_n / R_n^{1+c} → ∞`,
-for cubic windows `C_n` of any side `s_n → ∞` (`s_n ≤ L_n`), with `σ ~ G_{β₁}` and `τ ~ G_{β₂}`
-sharing the disorder, `E⟨R_{C_n}(σ, τ)²⟩ → 0`. Cited inputs for both temperatures as in
-Theorem 1.2(a), with the identification step `ChaosIdentification` (Section 6; not formalized). -/
-theorem thm_1_4 {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ}
-    (hK : Admissible d K rK) {β₁ β₂ : ℝ} (hβ₁ : 1 < β₁) (hβ₂ : 1 < β₂) (hne : β₁ ≠ β₂)
-    {c : ℝ} (hc : 0 < c) (hca : c < rateExponent d / 12)
-    (C₁ C₂ : ℝ) (hAL₁ : ALFiniteSizeBound β₁ (skLimit β₁) C₁)
-    (hAL₂ : ALFiniteSizeBound β₂ (skLimit β₂) C₂)
-    (q2₁ q2₂ : ℝ) (hq2₁ : HasDerivAt skLimit (β₁ / 2 * (1 - q2₁)) β₁)
-    (hq2₂ : HasDerivAt skLimit (β₂ / 2 * (1 - q2₂)) β₂) (Cons₁ Cons₂ : Set Construction)
-    (hdev₁ : SKDeviationBound β₁ Cons₁) (hdev₂ : SKDeviationBound β₂ Cons₂)
-    (hid : ChaosIdentification β₁ β₂ q2₁ q2₂ Cons₁ Cons₂)
-    (L : ℕ → ℕ) [∀ n, NeZero (L n)] (R : ℕ → ℝ) (hR : Tendsto R atTop atTop)
-    (hLR : Tendsto (fun n => (L n : ℝ) / R n ^ (1 + c)) atTop atTop)
-    (x : ∀ n, Torus d (L n)) (s : ℕ → ℕ) (hs : Tendsto s atTop atTop) (hsL : ∀ n, s n ≤ L n) :
-    Tendsto (fun n => kacCrossMoment (kacProfile K (R n) (L n)) β₁ β₂ fun σ τ =>
-        overlap (cube (x n) (s n)) σ τ ^ 2) atTop (𝓝 0) :=
-  thm_1_4_proof kacCrossMoment_translate window_sync_closed monomial_sync_closed deviation_closed energy_closed hd hK hβ₁ hβ₂ hne hc hca C₁ C₂ hAL₁ hAL₂ q2₁ q2₂ hq2₁ hq2₂ Cons₁ Cons₂ hdev₁ hdev₂ hid L R hR hLR x s hs hsL
-
-/-- **Corollary 1.5** (infinite-volume-first limit), overlap arrays: under the hypotheses of
-Theorem 1.2(a), for each real `R` let `Γ_R` be a subsequential limit of `G_{L,R}` jointly with the
-disorder along `L = L_k(R) → ∞`, tested on windows `C_R^{(j)} ⊂ ℤ^d` with sides tending to
-infinity inside a common cube of side at most `A₀ R^{1+c}`: if the quenched moments converge,
-`E[∏_j ⟨T_j⟩_{L_k(R), R}] → Γ_R(T)`, then `Γ_R(T)` converges as `R → ∞` to the corresponding
-moment of the SK limit (Theorem 1.2 with `G_{L_n,R_n}` replaced by `Γ_R`). -/
-theorem cor_1_5_a {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ}
-    (hK : Admissible d K rK) {β : ℝ} (hβ : 1 < β) {c : ℝ} (hc : 0 < c)
-    (hca : c < rateExponent d / 12) (Cβ : ℝ) (hAL : ALFiniteSizeBound β (skLimit β) Cβ)
-    (q2 : ℝ) (hq2 : HasDerivAt skLimit (β / 2 * (1 - q2)) β) (Cons : Set Construction)
-    (hdev : SKDeviationBound β Cons)
-    (hSK : SKArrayConvergence β) (hid : ArrayIdentification β q2 Cons)
-    (Lk : ℝ → ℕ → ℕ) [∀ R k, NeZero (Lk R k)] (hLk : ∀ᶠ R in atTop, Tendsto (Lk R) atTop atTop)
-    {p : ℕ} (z : ℝ → Fin p → Fin d → ℤ) (s : ℝ → Fin p → ℕ)
-    (hs : ∀ j, Tendsto (fun R => s R j) atTop atTop) (A₀ : ℝ)
-    (hdiam : ∀ᶠ R in atTop, ∃ z₀ : Fin d → ℤ, ∀ j i, z₀ i ≤ z R j i ∧
-      (z R j i : ℝ) + s R j ≤ z₀ i + A₀ * R ^ (1 + c))
-    (r : ℕ) (ι : Type) [Fintype ι] [DecidableEq ι] (T : Fin r → (Fin p → ι → ι → ℝ) → ℝ)
-    (hT : ∀ j, Continuous (T j)) (Γ : ℝ → ℝ)
-    (hΓ : ∀ᶠ R in atTop, Tendsto (fun k => kacQuenchedMoment (kacProfile K R (Lk R k)) β r ι fun j σ =>
-        T j fun i => overlapMatrix (cube (reduceMod d (Lk R k) (z R i)) (s R i)) σ) atTop
-      (𝓝 (Γ R))) :
-    Tendsto Γ atTop (𝓝 (skQuenchedLimit β r ι fun j Q => T j fun _ => Q)) :=
-  cor_1_5_a_proof hd hK hβ hc hca Cβ hAL q2 hq2 Cons hdev hSK hid Lk hLk z s hs A₀ hdiam r ι T hT Γ hΓ (by
-    intro L _ R hR hLR x s' hs' A₀' hdiam'
-    exact thm_1_2_b hd hK hβ hc hca Cβ hAL q2 hq2 Cons hdev hSK hid L R hR hLR x s' hs' A₀'
-      hdiam' r ι T hT)
-
-/-- **Corollary 1.5** (infinite-volume-first limit), quenched spin laws: under the hypotheses of
-Theorem 1.3, for each real `R` let `Γ_R` be a subsequential limit of `G_{L,R}` along
-`L = L_k(R) → ∞`, tested on `m` distinct sites `A_R ⊂ ℤ^d` and a window `C_R ⊂ ℤ^d` with side
-tending to infinity, all in a common cube of side at most `A₀ R^{1+c}`: if the moments converge
-to `Γ_R(e, T)`, then `Γ_R(e, T)` converges as `R → ∞` to the corresponding SK moment. -/
-theorem cor_1_5_b {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ}
-    (hK : Admissible d K rK) {β : ℝ} (hβ : 1 < β) {c : ℝ} (hc : 0 < c)
-    (hca : c < rateExponent d / 12) (Cβ : ℝ) (hAL : ALFiniteSizeBound β (skLimit β) Cβ)
-    (q2 : ℝ) (hq2 : HasDerivAt skLimit (β / 2 * (1 - q2)) β) (Cons : Set Construction)
-    (hdev : SKDeviationBound β Cons)
-    (law : SpinLaw) (hid : SpinIdentification β q2 Cons law)
-    (Lk : ℝ → ℕ → ℕ) [∀ R k, NeZero (Lk R k)] (hLk : ∀ᶠ R in atTop, Tendsto (Lk R) atTop atTop)
-    {m : ℕ} (A : ℝ → Fin m → Fin d → ℤ) (hA : ∀ᶠ R in atTop, Function.Injective (A R))
-    (z : ℝ → Fin d → ℤ) (s : ℝ → ℕ) (hs : Tendsto s atTop atTop) (A₀ : ℝ)
-    (hdiam : ∀ᶠ R in atTop, ∃ z₀ : Fin d → ℤ, ∀ i, z₀ i ≤ z R i ∧
-      (z R i : ℝ) + s R ≤ z₀ i + A₀ * R ^ (1 + c) ∧
-      ∀ r, z₀ i ≤ A R r i ∧ (A R r i : ℝ) + 1 ≤ z₀ i + A₀ * R ^ (1 + c))
-    (a b : ℕ) (e : Fin a → Fin m → Bool) (T : (Fin b → Fin b → ℝ) → ℝ) (hT : Continuous T) (Γ : ℝ → ℝ)
-    (hΓ : ∀ᶠ R in atTop, Tendsto (fun k => kacMoment (kacProfile K R (Lk R k)) β (Fin a ⊕ Fin b)
-        fun σ => spinPattern (fun r => reduceMod d (Lk R k) (A R r)) e (fun i => σ (Sum.inl i)) *
-          T (overlapMatrix (cube (reduceMod d (Lk R k) (z R)) (s R)) fun j => σ (Sum.inr j)))
-      atTop (𝓝 (Γ R))) :
-    Tendsto Γ atTop (𝓝 (law m a b e T)) :=
-  cor_1_5_b_proof hd hK hβ hc hca Cβ hAL q2 hq2 Cons hdev law hid Lk hLk A hA z s hs A₀ hdiam a b e T hT Γ hΓ (by
-    intro L _ R hR hLR A' hA' x s' hs' A₀' hdiam'
-    exact thm_1_3_a hd hK hβ hc hca Cβ hAL q2 hq2 Cons hdev law hid L R hR hLR A' hA' x s'
-      hs' A₀' hdiam' a b e T hT)
-
-/-- **Corollary 1.5** (infinite-volume-first limit), temperature chaos: under the hypotheses of
-Theorem 1.4, for each real `R` let `(Γ_R^{(β₁)}, Γ_R^{(β₂)})` be a subsequential limit of
-`(G_{L,R,β₁}, G_{L,R,β₂})` with common disorder along `L = L_k(R) → ∞`, tested on a window
-`C_R ⊂ ℤ^d` of any side `s_R → ∞`: if `E⟨R_{C_R}(σ, τ)²⟩_{L_k(R), R} → Γ_R`, then `Γ_R → 0` as
-`R → ∞`. -/
-theorem cor_1_5_c {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ}
-    (hK : Admissible d K rK) {β₁ β₂ : ℝ} (hβ₁ : 1 < β₁) (hβ₂ : 1 < β₂) (hne : β₁ ≠ β₂)
-    {c : ℝ} (hc : 0 < c) (hca : c < rateExponent d / 12)
-    (C₁ C₂ : ℝ) (hAL₁ : ALFiniteSizeBound β₁ (skLimit β₁) C₁)
-    (hAL₂ : ALFiniteSizeBound β₂ (skLimit β₂) C₂)
-    (q2₁ q2₂ : ℝ) (hq2₁ : HasDerivAt skLimit (β₁ / 2 * (1 - q2₁)) β₁)
-    (hq2₂ : HasDerivAt skLimit (β₂ / 2 * (1 - q2₂)) β₂) (Cons₁ Cons₂ : Set Construction)
-    (hdev₁ : SKDeviationBound β₁ Cons₁) (hdev₂ : SKDeviationBound β₂ Cons₂)
-    (hid : ChaosIdentification β₁ β₂ q2₁ q2₂ Cons₁ Cons₂)
-    (Lk : ℝ → ℕ → ℕ) [∀ R k, NeZero (Lk R k)] (hLk : ∀ᶠ R in atTop, Tendsto (Lk R) atTop atTop)
-    (z : ℝ → Fin d → ℤ) (s : ℝ → ℕ) (hs : Tendsto s atTop atTop) (Γ : ℝ → ℝ)
-    (hΓ : ∀ᶠ R in atTop, Tendsto (fun k => kacCrossMoment (kacProfile K R (Lk R k)) β₁ β₂ fun σ τ =>
-        overlap (cube (reduceMod d (Lk R k) (z R)) (s R)) σ τ ^ 2) atTop (𝓝 (Γ R))) :
-    Tendsto Γ atTop (𝓝 0) :=
-  cor_1_5_c_proof hd hK hβ₁ hβ₂ hne hc hca C₁ C₂ hAL₁ hAL₂ q2₁ q2₂ hq2₁ hq2₂ Cons₁ Cons₂ hdev₁ hdev₂ hid Lk hLk z s hs Γ hΓ (by
-    intro L _ R hR hLR x s' hs' hsL
-    exact thm_1_4 hd hK hβ₁ hβ₂ hne hc hca C₁ C₂ hAL₁ hAL₂ q2₁ q2₂ hq2₁ hq2₂ Cons₁ Cons₂
-      hdev₁ hdev₂ hid L R hR hLR x s' hs' hsL)
+  theorem_1_1_b_proof hd hK
 
 /-! ## Sections 3 and 4.1: synchronization, deviation suppression, energy identity -/
 
@@ -659,9 +420,10 @@ theorem lemma_4_2 {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : �
     (hLR : Tendsto (fun n => (L n : ℝ) / R n ^ (1 + c)) atTop atTop) (A₀ : ℝ) (hA₀ : 0 < A₀) :
     Tendsto (fun n => kacMoment (kacProfile K (R n) (L n)) β (Fin 2) fun σ =>
       overlap (cube 0 ⌊A₀ * R n ^ (1 + c)⌋₊) (σ 0) (σ 1) ^ 2) atTop (𝓝 q2) :=
-  lemma_4_2_proof kacMoment_translate hd hK hβ hc hca Cβ hAL q2 hq2 L R hR hLR A₀ hA₀ (prop_3_2_window hd hK hβ hc hca Cβ hAL L R hR hLR A₀ hA₀ fun _ => 0)
+  lemma_4_2_proof kacMoment_translate hd hK hβ hc hca Cβ hAL q2 hq2 L R hR hLR A₀ hA₀
+      (prop_3_2_window hd hK hβ hc hca Cβ hAL L R hR hLR A₀ hA₀ fun _ => 0)
 
-/-- **Section 4.3** (the Kac model satisfies the inputs of the identification step): under the
+/-- **Section 4.3** (the inputs of the limit arguments hold for the Kac model): under the
 hypotheses of Theorem 1.2(a), the Kac systems `J_{R_n, L_n}` with the macroblocks
 `D_0 = {0, …, W-1}^d`, `W = ⌊A₀ R_n^{1+c}⌋`, satisfy `LocalInputs` (positive semidefinite coupling
 profiles of vanishing maximum, growing windows, the energy identity, cavity covariance
@@ -675,7 +437,8 @@ theorem sec_4_3_inputs {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {r
     (hLR : Tendsto (fun n => (L n : ℝ) / R n ^ (1 + c)) atTop atTop) (A₀ : ℝ) (hA₀ : 0 < A₀) :
     LocalInputs β q2 Cons (fun n => kacProfile K (R n) (L n))
       (fun n => cube 0 ⌊A₀ * R n ^ (1 + c)⌋₊) :=
-  sec_4_3_inputs_proof window_sync_closed deviation_closed energy_closed hd hK hβ hc hca Cβ hAL q2 hq2 Cons hdev L R hR hLR A₀ hA₀
+  sec_4_3_inputs_proof window_sync_closed deviation_closed energy_closed hd hK hβ hc hca Cβ hAL q2
+      hq2 Cons hdev L R hR hLR A₀ hA₀
 
 /-! ## Section 6 -/
 

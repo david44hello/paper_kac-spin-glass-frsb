@@ -60,7 +60,8 @@ theorem weight_cont {a : ℝ → (S → Bool) → ι → ℝ}
   · have hh (σ) : Continuous (fun t => gaussHam (a t) g σ) :=
       continuous_finsetSum _ fun i _ => (ha σ i).mul continuous_const
     refine (continuous_finsetProd _ fun i _ => ?_).continuousAt
-    exact (Real.continuous_exp.comp (hh (s i))).div (continuous_finsetSum _ fun σ _ => Real.continuous_exp.comp (hh σ))
+    exact (Real.continuous_exp.comp (hh (s i))).div (continuous_finsetSum _ fun σ _ =>
+        Real.continuous_exp.comp (hh σ))
       (fun _ => (Z_pos _).ne')
 
 theorem change_bound (H V : (S → Bool) → ℝ) (s : Tuple S k) (M : ℝ)
@@ -114,7 +115,8 @@ theorem mass_deriv {a v : ℝ → (S → Bool) → ι → ℝ} {t : ℝ} (s : Tu
     (Eventually.of_forall fun _ => (weight_int _ _).aestronglyMeasurable)
     (weight_int _ _) (change_int _ _ _).aestronglyMeasurable
     (ae_of_all _ fun g _ hx => change_bound _ _ _ _ (hx.2 g))
-    (integrable_finsetSum Finset.univ fun (_ : Fin k) _ => integrable_finsetSum Finset.univ fun (_ : S → Bool) _ => hM.add hM) ?_).2
+    (integrable_finsetSum Finset.univ fun (_ : Fin k) _ => integrable_finsetSum Finset.univ fun
+        (_ : S → Bool) _ => hM.add hM) ?_).2
   exact ae_of_all _ fun g _ hx => weight_deriv s fun σ =>
     HasDerivAt.fun_sum (u := Finset.univ) fun i _ => (hx.1 σ i).mul_const (g i)
 

@@ -81,7 +81,8 @@ theorem finite {K : (Fin d → ℝ) → ℝ} {rK R β u : ℝ} (hK : Admissible 
   let N : ℝ := Fintype.card (Torus d L)
   let J := kacProfile K R L
   let a := kacCoeff J β
-  let F := fun (s : Tuple (Fin (W ^ d)) κ.ℓ) => c * ((W ^ d : ℕ) : ℝ) * deviation Finset.univ κ η δ s
+  let F := fun (s : Tuple (Fin (W ^ d)) κ.ℓ) => c * ((W ^ d : ℕ) : ℝ) * deviation Finset.univ κ η δ
+      s
   have hn : 0 < N := by unfold N; positivity
   have ht := size e
   rw [Nat.cast_pow] at ht

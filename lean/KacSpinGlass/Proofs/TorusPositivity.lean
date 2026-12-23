@@ -246,7 +246,8 @@ theorem TorusPositivity_fourier {Λ : Type} [AddCommGroup Λ] [Fintype Λ] [Deci
     · have h' : a + -x + y = 0 := hiff.mpr h
       rw [ite_eq_left_of_eq_true _ _ (eq_true h'), ite_eq_left_of_eq_true _ _ (eq_true h)]
     · have h' : ¬(a + -x + y = 0) := fun h' => h (hiff.mp h')
-      rw [ite_eq_right_of_eq_false _ _ (eq_false h'), ite_eq_right_of_eq_false _ _ (eq_false h), mul_zero]
+      rw [ite_eq_right_of_eq_false _ _ (eq_false h'), ite_eq_right_of_eq_false _ _ (eq_false h),
+          mul_zero]
   have hswap : ∀ a, ∑ ψ : AddChar Λ ℂ, ∑ x, ∑ y, ((J a : ℂ) * v x * v y) * ψ (a + -x + y) =
       ∑ x, ∑ y, if a = x - y then (J a : ℂ) * v x * v y * (Fintype.card Λ : ℂ) else 0 := by
     intro a

@@ -27,7 +27,7 @@ namespace KacSpinGlass
 open Filter Topology
 
 /-- `a(d) = 7d/(7d+10) ≥ 7/17` for every `d ≥ 1`. -/
-theorem thm_1_1_rate_exponent_ge_proof {d : ℕ} (hd : 1 ≤ d) :
+theorem theorem_1_1_rate_exponent_ge_proof {d : ℕ} (hd : 1 ≤ d) :
     (7 / 17 : ℝ) ≤ rateExponent d := by
   have hd' : (1 : ℝ) ≤ d := by exact_mod_cast hd
   unfold rateExponent
@@ -37,14 +37,14 @@ theorem thm_1_1_rate_exponent_ge_proof {d : ℕ} (hd : 1 ≤ d) :
 /-- `0 < 1/100 < a(d)/12` for every `d ≥ 1`. -/
 theorem thm_1_2_c_hundredth_proof {d : ℕ} (hd : 1 ≤ d) :
     (0 : ℝ) < 1 / 100 ∧ (1 / 100 : ℝ) < rateExponent d / 12 := by
-  have h := thm_1_1_rate_exponent_ge_proof hd
+  have h := theorem_1_1_rate_exponent_ge_proof hd
   constructor
   · norm_num
   · linarith
 
 /-- With `s = R^{-5a/6}` and `u = R^{-2a/3}`, the five error terms sum to at most
 `5 R^{-a/6}`. -/
-theorem thm_1_1_b_exponents_proof {a R : ℝ} (ha : 0 < a) (ha1 : a ≤ 1) (hR : 1 ≤ R) :
+theorem theorem_1_1_b_exponents_proof {a R : ℝ} (ha : 0 < a) (ha1 : a ≤ 1) (hR : 1 ≤ R) :
     R ^ (-a) / R ^ (-(5 * a / 6)) + R ^ (-(5 * a / 6)) / R ^ (-(2 * a / 3)) +
         (R ^ (-(2 * a / 3))) ^ (1 / 4 : ℝ) + R⁻¹ * (R ^ (-(2 * a / 3))) ^ (-(1 / 4 : ℝ)) +
         R ^ (-(5 * a / 6)) ≤
@@ -110,14 +110,14 @@ theorem Exponents_scale_aux {θ a b R : ℝ} (hθ : 0 < θ) (hθa : θ + a = 1) 
 
 /-- The block scale `ℓ = ⌈R^{10/(10+7d)}⌉` satisfies `2 ≤ ℓ ≤ R/4`, `ℓ^{-7d/10} ≤ R^{-a(d)}`
 and `ℓ/R ≤ 2 R^{-a(d)}` for all large `R`. -/
-theorem thm_1_1_a_scale_proof {d : ℕ} (hd : 1 ≤ d) :
+theorem theorem_1_1_a_scale_proof {d : ℕ} (hd : 1 ≤ d) :
     ∃ R₁ : ℝ, 1 ≤ R₁ ∧ ∀ R : ℝ, R₁ ≤ R →
       2 ≤ ⌈R ^ (10 / (10 + 7 * d : ℝ))⌉₊ ∧
       (⌈R ^ (10 / (10 + 7 * d : ℝ))⌉₊ : ℝ) ≤ R / 4 ∧
       (⌈R ^ (10 / (10 + 7 * d : ℝ))⌉₊ : ℝ) ^ (-(7 * d / 10 : ℝ)) ≤ R ^ (-rateExponent d) ∧
       (⌈R ^ (10 / (10 + 7 * d : ℝ))⌉₊ : ℝ) / R ≤ 2 * R ^ (-rateExponent d) := by
   have ha : 0 < rateExponent d :=
-    lt_of_lt_of_le (by norm_num) (thm_1_1_rate_exponent_ge_proof hd)
+    lt_of_lt_of_le (by norm_num) (theorem_1_1_rate_exponent_ge_proof hd)
   have hden1 : (10 + 7 * d : ℝ) ≠ 0 := by positivity
   have hden2 : (7 * d + 10 : ℝ) ≠ 0 := by positivity
   have hθpos : (0 : ℝ) < 10 / (10 + 7 * d : ℝ) := by positivity

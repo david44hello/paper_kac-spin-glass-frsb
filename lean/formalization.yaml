@@ -1,0 +1,316 @@
+version: v0.4
+project:
+  name: >-
+    Replica symmetry breaking and temperature chaos for Gaussian Kac spin glasses
+  description: >-
+    31 compared theorems on the Gaussian Kac spin glass without field on the torus (Z/LZ)^d, d >= 1,
+    with a smooth, even, nonnegative, compactly supported interaction profile of integral 1 whose
+    Fourier transform is nonnegative, at inverse temperatures beta > 1. Theorems of other authors on the
+    Sherrington-Kirkpatrick (SK) model are explicit hypotheses, listed under status.scope. (1) For L >= R >= R_1 the free energy per site lies between P_beta - C R^(-a(d))
+    and P_beta, where P_beta is the limit of the SK free energies and a(d) = 7d/(7d+10), and the
+    gradient energy of the smoothed overlap field is at most C R^(-a(d)/6). (2) Let R tend to
+    infinity and L/R^(1+c) tend to infinity, with 0 < c < a(d)/12. In finitely many cubic windows
+    whose sides tend to infinity, inside a cube of side O(R^(1+c)), the overlap arrays converge
+    jointly in law to copies of one array, the symmetrized Parisi cascade array of the Parisi
+    measure mu_beta. (3) This array satisfies the Ghirlanda-Guerra identities, is ultrametric, has
+    clusters |R_ij| > q, for 0 < q < q_beta, with the law of the exchangeable partition with
+    parameters (mu_beta([0,q]), 0), and is the only exchangeable array with diagonal 1, these
+    identities for mu_beta, ultrametricity, consistent signs and invariance under flips. The support of mu_beta is
+    [0, q_beta]. (4) Under the conditions of (2) the random quenched laws of the overlap arrays
+    converge in distribution, the variance over the disorder of the Gibbs mean of psi(|R_12|) tends
+    to a third of the variance of psi under mu_beta for bounded Borel psi whose discontinuities are
+    a null set of mu_beta, and the quenched law of |R_12| has no deterministic limit. (5) Under the
+    conditions of (2) the laws of the spins at m distinct sites in the same cube as the windows
+    converge in distribution, jointly with the overlaps, to an explicit random law, and the periodic Gibbs
+    measures converge in distribution to a random probability measure on {-1,1}^(Z^d). (6) For two
+    different inverse temperatures above 1 with common disorder, and R and L as in (2), the overlap
+    in cubic windows whose sides tend to infinity and are at most L tends to zero in mean square. (7) The limits in
+    (2), (4), (5) and (6) also hold if L tends to infinity first and R second, for every limit in
+    distribution of the periodic Gibbs measures at fixed R. Such limits exist, and states sampled
+    from a metastate are covered. (8) For every Parisi measure with a solution of its
+    equation, the diffusion, the directing measure of the limit array and the Gaussian field that
+    appear in the statements exist.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.PR, math-ph, cond-mat.dis-nn]
+  msc2020: [82B44, 60K35, 82D30, 60G15]
+sources:
+- title: "Parisi's Replica Symmetry Breaking Proved for Kac Spin Glasses in Every Dimension"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25322415
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25322415
+  relationship: formalizes
+  note: >-
+    Preprint. First version December 17, 2026. All numbers are those of version 4. The formalization
+    covers Theorems 1.1 to 1.4 and Corollary 1.5.
+- title: "Overlap structure of mixed even p-spin models"
+  authors: [P. M. Aronow, P. Lopatto]
+  id: arXiv:2609.17442
+  type: paper
+  location: https://arxiv.org/abs/2609.17442
+  relationship: background
+  note: >-
+    Preprint (2026), version 1. Lemmas 3.4, 5.3 and B.1 and the last part of Proposition 5.4 are
+    hypotheses, for the SK model without field. The solution of the Parisi equation and its
+    bounds are those of Section 2, Lemmas 2.1, 2.2 and 2.3. Lemma 9.3 is proved here for zero field.
+- title: "An N^{-7/10} bound for the finite-size bias of the Sherrington-Kirkpatrick free energy"
+  authors: [P. M. Aronow, P. Lopatto]
+  id: hexagon:2610.00177
+  type: paper
+  location: https://hexagonmath.org/2610.00177
+  relationship: background
+  note: >-
+    Preprint (2026), version 1. Theorem 1.1 is a hypothesis.
+- title: "Full replica symmetry breaking in the Sherrington-Kirkpatrick model"
+  authors: [P. Lopatto]
+  id: arXiv:2607.11756
+  type: paper
+  location: https://arxiv.org/abs/2607.11756
+  relationship: background
+  note: >-
+    Preprint (2026), version 4. Theorem 1.1 is a hypothesis.
+- title: "The Parisi formula has a unique minimizer"
+  authors: [A. Auffinger, W.-K. Chen]
+  id: 10.1007/s00220-014-2254-z
+  type: paper
+  location: https://doi.org/10.1007/s00220-014-2254-z
+  relationship: background
+  note: >-
+    Comm. Math. Phys. 335 (2015), 1429-1444. Cited for the fact that there is only one Parisi measure.
+    No theorem has this as a hypothesis: the theorems hold for every minimizer.
+related_formalizations:
+- id: https://github.com/david44hello/paper_kac-spin-glass-frsb/tree/6ceb91e10800fd9260eb22bc9b078f9dd997cb5f/lean
+  relationship: builds-on
+  note: >-
+    The Lean files published with versions 2 and 3 of the same paper. They prove Theorem 1.1.
+    Theorems 1.2 to 1.4 and Corollary 1.5 stand there only in moment form, with the identification
+    of the limits as a hypothesis. The present library proves this step.
+- id: https://github.com/pmaronow/sk-mean-bias-palomar/tree/7601a9d5ade08066632bc68b9a615e163f2dd02c
+  relationship: other
+  note: >-
+    Lean proof by Aronow and Lopatto of the bound on the finite-size bias, PALOMAR-2026-10-11-000006.
+    The present library does not import it and has the bound as a hypothesis.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Replica symmetry breaking and temperature chaos for Gaussian Kac spin glasses
+  abstract: >-
+    Machine-checked proofs of the main theorems of the source paper: for spin glasses with Gaussian
+    couplings of long finite range R on a d-dimensional torus, without field and at every inverse
+    temperature above one, the overlaps of replicas in growing windows converge to the Parisi
+    cascade of the Sherrington-Kirkpatrick model, the quenched spin laws and the Gibbs measures
+    converge in distribution, and the model has temperature chaos. The proofs start from cited
+    theorems on the Sherrington-Kirkpatrick model, which are explicit hypotheses.
+status:
+  completeness: complete
+  scope: >-
+    The 31 compared theorems state Theorems 1.1 to 1.4 and Corollary 1.5 of the paper in all parts,
+    with one exception named below. They also state that the diffusion, the directing measure, the
+    Gaussian field, the limits in infinite volume and the admissible profiles exist, the first two
+    for every Parisi measure with a solution of its equation. No step of the paper's own proofs is
+    a hypothesis.
+    The cited theorems that are hypotheses are about the SK model or its Parisi measure, not about
+    the Kac model: Theorem 1.1 of the paper of Aronow and Lopatto on the finite-size bias, Lemmas
+    3.4, 5.3 and B.1 and the last part of Proposition 5.4 of their paper on the overlap
+    structure, and Theorem 1.1 of Lopatto. The theorems hold for every minimizer of the Parisi
+    functional with a solution of its equation. That such a minimizer and solution
+    exist, and that there is only one minimizer, are cited facts and not proved here. The exception: for the clusters in
+    Theorem 1.2 (a) Lean proves the law of the partition. That its ranked block frequencies have a
+    Poisson-Dirichlet law is a classical theorem, which is not formalized. CLAIM_MAP.tsv lists the scope of each statement.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The cascade array is defined by a recursion for the labels, and a compared theorem shows that
+    the properties in Theorem 1.2 determine its law. Theorem 1.3 (a) has finitely many windows, the
+    paper has one. The uniformity over sets of sites in Theorem 1.3 (a) is stated with arbitrary
+    sequences of site lists. In Corollary 1.5 the paper takes the limits jointly with the disorder.
+    Lean asks only for a limit in law of the states, and proves that limits jointly with the
+    disorder and states sampled from a metastate are of this kind. WHAT_TO_READ.md has the details.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: KacSpinGlass
+  statements:
+  - source: "Theorem 1.1, the exponent a(d) is at least 7/17."
+    lean: KacSpinGlass.theorem_1_1_exponent
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1 (a), two-sided bound on the free energy."
+    lean: KacSpinGlass.theorem_1_1_a
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1 (b), bound on the gradient energy."
+    lean: KacSpinGlass.theorem_1_1_b
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2 (a), these properties determine the law of the array."
+    lean: KacSpinGlass.theorem_1_2_unique
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 1.1, the cascade array has a directing measure on the sphere."
+    lean: KacSpinGlass.theorem_1_2_directing
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2 (a), Ghirlanda-Guerra identities, ultrametricity, clusters and support of the limit."
+    lean: KacSpinGlass.theorem_1_2_a_limit
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2 (a), joint convergence of the overlap arrays to the cascade array."
+    lean: KacSpinGlass.theorem_1_2_a
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2 (b), convergence of the quenched laws of the overlap arrays."
+    lean: KacSpinGlass.theorem_1_2_b_quenched
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2 (b), the variance over the disorder."
+    lean: KacSpinGlass.theorem_1_2_b_variance
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2 (b), no deterministic limit of the quenched overlap law."
+    lean: KacSpinGlass.theorem_1_2_b_no_deterministic_limit
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3, the weights are integrable."
+    lean: KacSpinGlass.theorem_1_3_weights
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3 (a), joint limit of the local spin law and the quenched overlap law."
+    lean: KacSpinGlass.theorem_1_3_a
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3 (b), the infinite-volume law and convergence to it."
+    lean: KacSpinGlass.theorem_1_3_b
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.4, temperature chaos without field."
+    lean: KacSpinGlass.theorem_1_4
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.5 for Theorem 1.2 (b), quenched laws."
+    lean: KacSpinGlass.corollary_1_5_quenched
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.5 for Theorem 1.2 (a)."
+    lean: KacSpinGlass.corollary_1_5_array
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.5 for Theorem 1.2 (b), variance."
+    lean: KacSpinGlass.corollary_1_5_variance
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.5 for Theorem 1.2 (b), no deterministic limit."
+    lean: KacSpinGlass.corollary_1_5_no_deterministic_limit
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.5 for Theorem 1.3 (a)."
+    lean: KacSpinGlass.corollary_1_5_spins
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.5 for Theorem 1.3 (b)."
+    lean: KacSpinGlass.corollary_1_5_state
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.5 for Theorem 1.4."
+    lean: KacSpinGlass.corollary_1_5_chaos
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 1.1, admissible profiles exist in every dimension."
+    lean: KacSpinGlass.sec_1_1_admissible_exists
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 1.1, the free energies of the SK model converge from below."
+    lean: KacSpinGlass.sec_1_1_sk_limit
+    module: RegistryChallenge
+    status: proved
+  - source: "The Parisi diffusion exists."
+    lean: KacSpinGlass.exists_isParisiDiffusionOf
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3, the Gaussian field on the directing measure exists."
+    lean: KacSpinGlass.exists_isGaussField
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 1.1, every directing measure lives on the sphere of radius sqrt(q_beta)."
+    lean: KacSpinGlass.directing_sphere
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.5, limits in infinite volume exist."
+    lean: KacSpinGlass.exists_isVolumeLimit
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.5, limits in infinite volume exist for two temperatures with common disorder."
+    lean: KacSpinGlass.exists_isVolumeLimitPair
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.5, limits jointly with the disorder are covered."
+    lean: KacSpinGlass.isVolumeLimit_of_joint
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.5, states sampled from a metastate are covered."
+    lean: KacSpinGlass.isVolumeLimit_of_metastate
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.5, limits of pairs jointly with the disorder are covered."
+    lean: KacSpinGlass.isVolumeLimitPair_of_joint
+    module: RegistryChallenge
+    status: proved
+  - source: "Definition of iidKernel, measurability of the law of an i.i.d. sequence."
+    lean: KacSpinGlass.Limit.measurable_infinitePi_kernel
+    module: RegistryChallenge
+    status: proved
+  - source: "Definition of vectorArrayLaw, measurability of the overlap array."
+    lean: KacSpinGlass.measurable_gram_sequence
+    module: RegistryChallenge
+    status: proved
+  - source: "Definition of overlapArrayLaw, the Gibbs measure is a probability measure."
+    lean: KacSpinGlass.isProbabilityMeasure_gibbsMeasure
+    module: RegistryChallenge
+    status: proved
+  - source: "Definition of overlapArrayLaw, measurability of the overlap arrays."
+    lean: KacSpinGlass.measurable_windowArrays
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3, the reweighted law is a probability measure."
+    lean: KacSpinGlass.isProbabilityMeasure_cavityMeasure
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3, the quenched spin law is a probability measure."
+    lean: KacSpinGlass.isProbabilityMeasure_quenchedSpinLaw
+    module: RegistryChallenge
+    status: proved
+  - source: "Definition of stateArrayLaw, continuity of the overlap arrays."
+    lean: KacSpinGlass.continuous_stateArrays
+    module: RegistryChallenge
+    status: proved

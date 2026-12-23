@@ -62,7 +62,7 @@ theorem macro_cavity {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK 
       kacMoment (kacProfile K (R n) (L n)) β (Fin 2) (fun σ =>
         (∑ y, kacProfile K (R n) (L n) (x-y) * (spin (σ 0 y) * spin (σ 1 y)) -
           overlap (cube o (W n)) (σ 0) (σ 1)) ^ 2) ≤ ε := by
-  obtain ⟨R₁, h₁, hrate⟩ := thm_1_1_b_proof hd hK
+  obtain ⟨R₁, h₁, hrate⟩ := theorem_1_1_b_proof hd hK
   obtain ⟨C, hC⟩ := hrate β Cβ hβ hAL
   have hr := Oscillation_rK_nonneg hK
     ((pow_pos (zero_lt_one : (0 : ℝ) < 1) d).trans_le

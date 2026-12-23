@@ -22,7 +22,8 @@ noncomputable def ham (a : X → ι → ℝ) (u : X → ℝ) (g : ι → ℝ) (x
 noncomputable def Z (H : X → ℝ) := ∑ x, Real.exp (H x)
 noncomputable def prob (H : X → ℝ) (x : X) := Real.exp (H x) / Z H
 
-theorem Zpos (H : X → ℝ) : 0 < Z H := Finset.sum_pos (fun _ _ => Real.exp_pos _) Finset.univ_nonempty
+theorem Zpos (H : X → ℝ) :
+    0 < Z H := Finset.sum_pos (fun _ _ => Real.exp_pos _) Finset.univ_nonempty
 
 theorem prob_pos (H : X → ℝ) (x : X) : 0 < prob H x :=
   div_pos (Real.exp_pos _) (Zpos H)

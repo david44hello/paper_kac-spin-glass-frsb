@@ -22,7 +22,8 @@ omit [Fintype Λ] [DecidableEq Λ] in
 private theorem average_le {D : Finset Λ} (hn : D.Nonempty)
     (p : Λ → ℝ) (c : ℝ) (h : ∀ x ∈ D, p x ≤ c) :
     (D.card : ℝ)⁻¹ * ∑ x ∈ D, p x ≤ c := by
-  refine (mul_le_mul_of_nonneg_left (Finset.sum_le_sum h) (by positivity : 0 ≤ (D.card : ℝ)⁻¹)).trans_eq ?_
+  refine (mul_le_mul_of_nonneg_left (Finset.sum_le_sum h)
+      (by positivity : 0 ≤ (D.card : ℝ)⁻¹)).trans_eq ?_
   rw [Finset.sum_const, nsmul_eq_mul, inv_mul_cancel_left₀ (Nat.cast_pos.mpr hn.card_pos).ne']
 
 omit [Fintype Λ] [DecidableEq Λ] in
@@ -58,7 +59,8 @@ private theorem site_swap (D : Finset Λ) (f : (Fin k → Bool) → ℝ) (hf : �
     abs_of_nonneg (by positivity : 0 ≤ (D.card : ℝ)⁻¹), div_eq_inv_mul]
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-  refine (Finset.sum_le_univ_sum_of_nonneg (fun z => abs_nonneg (F (Equiv.swap x y z) - F z))).trans ?_
+  refine (Finset.sum_le_univ_sum_of_nonneg (fun z => abs_nonneg
+      (F (Equiv.swap x y z) - F z))).trans ?_
   rw [hu]
   linarith
 

@@ -1,57 +1,41 @@
 # Parisi's Replica Symmetry Breaking Proved for Kac Spin Glasses in Every Dimension
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** v3  
+**Version:** `v4` (2026-12-23)  
 **Permanent record:** https://mathpreprints.org/GCFMT.BGVWT  
-**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25542436  
-**Preprint:** [Zenodo (latest version): 10.5281/zenodo.25322415](https://doi.org/10.5281/zenodo.25322415) · [Zenodo (`v1`): 10.5281/zenodo.25322416](https://doi.org/10.5281/zenodo.25322416)  
+**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25557561  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25322415  
+**Hexagon Math:** https://hexagonmath.org/2612.03666
 
-This repository contains the frozen manuscript ([`paper/kac_spin_glass_frsb_v3.pdf`](paper/kac_spin_glass_frsb_v3.pdf), `v3`), public LaTeX source ([`paper/kac_spin_glass_frsb.tex`](paper/kac_spin_glass_frsb.tex)) with figure ([`paper/fig1_kac_scales.pdf`](paper/fig1_kac_scales.pdf)), and Lean 4 formalization companion (`lean/` and `comparator/`) for *Parisi's Replica Symmetry Breaking Proved for Kac Spin Glasses in Every Dimension*.
+## Abstract
 
-## Summary
-
-Franz and Toninelli (2004) proved that the free energy of finite-dimensional Kac spin glasses converges to the Sherrington–Kirkpatrick (SK) Parisi free energy as the interaction range `R → ∞`, whereas their overlap theorem required added random perturbations. We resolve the unperturbed zero-field Kac model in every dimension `d ≥ 1` and at every `β > 1` for all smooth, even, nonnegative, compactly supported profiles with nonnegative Fourier transform (zeros allowed). As `R → ∞` with torus side `L ≫ R^(1+c)` (`0 < c < a(d)/12`, `a(d) = 7d/(7d+10)`), on growing cubic windows of diameter `O(R^(1+c))` the multi-replica overlap array converges to the symmetrized SK Ruelle cascade, yielding full replica symmetry breaking, ultrametricity, Poisson–Dirichlet clusters, and exact non-self-averaging variance. We also identify limiting quenched spin laws and infinite-volume Gibbs measures, prove zero-field temperature chaos on all growing cubic windows, and transfer every result to infinite-volume-first limits including Aizenman–Wehr metastates. The key inputs are a free-energy rate `O(R^(−a(d)))` and a heat-semigroup gradient bound.
-
-## Repository Contents
-
-| Path | Description |
-| --- | --- |
-| `paper/kac_spin_glass_frsb_v3.pdf` | Frozen `v3` manuscript PDF (26 pages) |
-| `paper/kac_spin_glass_frsb.tex` | Public LaTeX source for `v3` |
-| `paper/fig1_kac_scales.pdf` | Figure 1 PDF |
-| `paper/kac_spin_glass_frsb_v1.pdf` | Frozen `v1` manuscript PDF (22 pages, preserved) |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`KacSpinGlass`, `25` unconditional `PROVED` + `21` conditional `PROVED GIVEN` = `46` mapped declarations across `86` `.lean` files, `0` custom axioms) |
-| `comparator/` | Sandboxed `lake comparator` challenge file (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`) |
-| `SHA256SUMS` | SHA-256 checksums for the manuscript, source, repository metadata, and frozen statement digest |
+Franz and Toninelli (2004) proved that the free energy of finite-dimensional Kac spin glasses converges to the Sherrington-Kirkpatrick (SK) Parisi free energy as the interaction range R -> infinity, whereas their overlap theorem required added random perturbations. We resolve the unperturbed zero-field Kac model in every dimension d >= 1 and at every beta > 1 for all smooth, even, nonnegative, compactly supported profiles with nonnegative Fourier transform (zeros allowed). As R -> infinity with torus side L >> R^(1+c) (0 < c < a(d)/12, a(d) = 7d/(7d+10)), on growing cubic windows of diameter O(R^(1+c)) the multi-replica overlap array converges to the symmetrized SK Ruelle cascade, yielding full replica symmetry breaking, ultrametricity, Poisson-Dirichlet clusters, and exact non-self-averaging variance. We also identify limiting quenched spin laws and infinite-volume Gibbs measures, prove zero-field temperature chaos on all growing cubic windows, and transfer every result to infinite-volume-first limits including Aizenman-Wehr metastates. The key inputs are a free-energy rate O(R^(-a(d))) and a heat-semigroup gradient bound.
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_kac-spin-glass-frsb/tree/v2/lean (checked with `lake comparator` using `nanoda` 0.4.32). 25 of 46 checked statements are proved unconditionally (including Lemmas 2.1 and 2.5, the Gaussian interpolation identity of Section 2 for spin configurations, and the convergence of the free energy without a rate), and 21 (Theorem 1.1, Theorems 1.2, 1.3, and 1.4 and Corollary 1.5 in moment form for continuous tests, Propositions 2.2, 2.4, and 3.4, Proposition 3.2 for cubic windows, Lemmas 4.1 and 4.2, and steps toward them) are proved from cited results of Guerra and of Aronow and Lopatto and, for Theorems 1.2–1.4 and Corollary 1.5, also from the limit law and the identification of the limits, assumed for general Gaussian systems and proved by hand in this paper for the Kac model in Sections 4.3, 5.1, and 6, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem 1.2, Theorem 1.3, Theorem 1.4, Corollary 1.5, and Proposition 3.2 are not formalized as stated.
+Lean 4 source: https://github.com/david44hello/paper_kac-spin-glass-frsb/tree/v4/lean (checked with lake comparator using nanoda 0.4.32; registered on Palomar at https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000101&version=1). 18 of 38 checked statements are proved unconditionally (the bound a(d) ≥ 7/17, the existence of admissible profiles, of the limit P_β, of the Gaussian field in Theorem 1.3 and of the limits in Corollary 1.5 for one and for two temperatures, the uniqueness of the limiting array in Theorem 1.2(a), the existence of the Parisi diffusion, the three statements that limits taken jointly with the disorder and states sampled from a metastate are covered by Corollary 1.5, and seven small lemmas that the definitions need), and 20 (Theorems 1.1, 1.2, 1.3 and 1.4 and Corollary 1.5, with the existence of the directing measure on the sphere) are proved from cited theorems passed as theorem inputs (not formalized in Lean, and not custom Lean axioms): [6, Theorem 1.1] (the only one for Theorem 1.1), [4, Lemmas 3.4, 5.3 and B.1 and Proposition 5.4], and [12, Theorem 1.1]. The theorems hold for every minimizer μ_β of the Parisi functional whose Parisi equation has a solution with the bounds of [4, Section 2]. For the clusters in Theorem 1.2(a) Lean proves the law of the random partition. That its ranked frequencies have the law PD(μ_β([0,q]), 0) is not formalized.
 
-See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), and [`comparator/README.md`](comparator/README.md).
+## Contents
 
-## How to Verify
+- `paper/kac_spin_glass_frsb_v4.pdf`: the paper (v4, 33 pages).
+- `paper/kac_spin_glass_frsb_v4.tex`: its LaTeX source.
+- `paper/fig1_kac_scales.pdf`: the figures.
+- `lean/`: the Lean 4 formalization.
+- `SHA256SUMS`: checksums of the files.
 
-From the repository root:
-
-```bash
-sha256sum -c lean/FROZEN_STATEMENTS_SHA256SUMS
-(cd lean && bash scripts/check.sh)
-```
-
-For the sandboxed comparator check, see [`comparator/README.md`](comparator/README.md).
+Earlier versions remain available at their tags.
 
 ## License
 
-- Manuscript (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- Lean 4 formalization companion, comparator configuration, and repository documentation (`lean/`, `comparator/`, and root documentation): Copyright (C) Dave Goel 2026–now. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE) and [`LICENSE-APACHE`](LICENSE-APACHE).
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now, Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v3`** — [`timestamps/v3/TIMESTAMP_PROOF.md`](timestamps/v3/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v3/SHA256SUMS.txt`](timestamps/v3/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-22 20:49:54 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981229** (`2026-12-22 21:34:03 UTC`)
+- **`v3`** — [`timestamps/v3/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_kac-spin-glass-frsb/blob/main/timestamps/v3/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v3/SHA256SUMS.txt`](https://github.com/david44hello/paper_kac-spin-glass-frsb/blob/main/timestamps/v3/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-22 20:49:54 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981229** (`2026-12-22 21:34:03 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 

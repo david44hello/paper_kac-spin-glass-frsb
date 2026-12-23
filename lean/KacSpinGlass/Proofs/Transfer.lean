@@ -48,7 +48,7 @@ theorem uniform {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ
     have h := (le_div_iff₀ (by positivity : 0 < D+1)).mp
       (show u ≤ c₀ / 2 * ε / (D+1) from min_le_right _ _)
     linarith
-  obtain ⟨R₁, h₁, hpressure⟩ := thm_1_1_a_convergence_proof hd hK β u hu
+  obtain ⟨R₁, h₁, hpressure⟩ := theorem_1_1_a_convergence_proof hd hK β u hu
   have hcores := cover_errors hd hwide hratio hu
   have hstrip := (strip_limit hR hWR hr d).eventually (gt_mem_nhds hu)
   have hsync := macro_cavity hd hK hβ hAL hca hR hWR hw hb (u ^ 2) (by positivity)

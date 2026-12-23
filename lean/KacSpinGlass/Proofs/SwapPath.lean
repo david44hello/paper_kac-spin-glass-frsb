@@ -93,7 +93,8 @@ private theorem growth {p q : ℝ → ℝ} {C : ℝ} (hc : Continuous p) (hn : 0
   have hd' (x) (hx : x ∈ Set.Ioo (0 : ℝ) 1) := (hd x hx).div
     (((hasDerivAt_id' x).const_mul C).exp) (Real.exp_pos _).ne'
   have h := (convex_Icc (0 : ℝ) 1).image_sub_le_mul_sub_of_deriv_le
-    hf.continuousOn (fun x hx => ((hd' x (by rwa [interior_Icc] at hx)).differentiableAt).differentiableWithinAt)
+    hf.continuousOn (fun x hx =>
+        ((hd' x (by rwa [interior_Icc] at hx)).differentiableAt).differentiableWithinAt)
     (C := 0) (fun x hx => by
       rw [interior_Icc] at hx
       rw [show deriv f x = _ from (hd' x hx).deriv]

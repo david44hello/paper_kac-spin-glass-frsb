@@ -104,7 +104,7 @@ theorem prop_3_2_proof {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {r
             (jOverlap (kacProfile K R L) (σ 0) (σ 1) (x + reduceMod d L z) -
               jOverlap (kacProfile K R L) (σ 0) (σ 1) x) ^ 2) ≤
           C * ((∑ i, |(z i : ℝ)|) / R) ^ 2 * R ^ (-(rateExponent d / 6)) := by
-  obtain ⟨R₁, h₁, hrate⟩ := thm_1_1_b_proof hd hK
+  obtain ⟨R₁, h₁, hrate⟩ := theorem_1_1_b_proof hd hK
   refine ⟨R₁, h₁, fun β Cβ hβ hAL => ?_⟩
   obtain ⟨C, hC⟩ := hrate β Cβ hβ hAL
   refine ⟨(d : ℝ) ^ 2 * |C|, fun R hR L _ hL x z => ?_⟩

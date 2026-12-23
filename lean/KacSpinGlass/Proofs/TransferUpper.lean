@@ -85,7 +85,8 @@ private theorem close_site (hj : IsCouplingProfile J) (hW : 0 < W) (hl : W ≤ L
       2*u * (mass a s * (q s z * (field J (q s) z - average e (q s) b))) ≤
         mass a s * (g (s i) (s j) ^ 2 + u ^ 2) := by
     have hh' : q s z * g (s i) (s j) ≤ |g (s i) (s j)| := by
-      exact (le_abs_self _).trans (by rw [abs_mul]; exact mul_le_of_le_one_left (abs_nonneg _) (hd s))
+      exact (le_abs_self _).trans
+          (by rw [abs_mul]; exact mul_le_of_le_one_left (abs_nonneg _) (hd s))
     rw [mul_left_comm]
     apply mul_le_mul_of_nonneg_left _ (mass_nn _ _)
     refine (mul_le_mul_of_nonneg_left hh' (by positivity : 0 ≤ 2*u)).trans ?_

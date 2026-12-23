@@ -29,7 +29,8 @@ theorem disorder_map (j : κ → ι) (hj : Function.Injective j) :
   have hi : iIndepFun (fun i (g : ι → ℝ) => g i)
       (Measure.pi fun _ : ι => gaussianReal 0 1) :=
     iIndepFun_pi (X := fun _ => id) (fun _ => aemeasurable_id)
-  have hm := (iIndepFun_iff_map_fun_eq_pi_map (fun k => (measurable_pi_apply (j k)).aemeasurable)).mp
+  have hm := (iIndepFun_iff_map_fun_eq_pi_map (fun k => (measurable_pi_apply
+      (j k)).aemeasurable)).mp
     (hi.precomp hj)
   refine hm.trans ?_
   congr 1

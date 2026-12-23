@@ -1,6 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
+public import KacSpinGlass.Defs
 public import KacSpinGlass.Defs.Model
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
@@ -31,43 +32,6 @@ namespace KacSpinGlass
 open MeasureTheory
 open scoped ContDiff
 
-/-- The periodic torus `Λ_L = (ℤ/Lℤ)^d`. -/
-abbrev Torus (d L : ℕ) : Type := Fin d → ZMod L
-
-/-- Reduction `ℤ^d → (ℤ/Lℤ)^d`. -/
-def reduceMod (d L : ℕ) (y : Fin d → ℤ) : Torus d L := fun i => (y i : ZMod L)
-
-/-- The cosine transform `K̂(ξ) = ∫ K(x) cos(ξ·x) dx`; for an even real `K` it is the Fourier
-transform `∫ K(x) e^{-iξ·x} dx` of the paper's (1). -/
-noncomputable def cosTransform {d : ℕ} (K : (Fin d → ℝ) → ℝ) (ξ : Fin d → ℝ) : ℝ :=
-  ∫ x, K x * Real.cos (∑ i, ξ i * x i)
-
-/-- An admissible interaction profile (Section 1.1), supported in `{|x|_∞ ≤ rK}`. -/
-structure Admissible (d : ℕ) (K : (Fin d → ℝ) → ℝ) (rK : ℝ) : Prop where
-  smooth : ContDiff ℝ ∞ K
-  nonneg : ∀ x, 0 ≤ K x
-  even : ∀ x, K (-x) = K x
-  support : ∀ x, K x ≠ 0 → ‖x‖ ≤ rK
-  integral_eq_one : ∫ x, K x = 1
-  cosTransform_nonneg : ∀ ξ, 0 ≤ cosTransform K ξ
-
-/-- `Z_R = ∑_{y ∈ ℤ^d} K(y/R)`. -/
-noncomputable def latticeMass {d : ℕ} (K : (Fin d → ℝ) → ℝ) (R : ℝ) : ℝ :=
-  ∑' y : Fin d → ℤ, K (fun i => (y i : ℝ) / R)
-
-/-- The lattice profile `J_R(y) = K(y/R) / Z_R` on `ℤ^d`. -/
-noncomputable def latticeProfile {d : ℕ} (K : (Fin d → ℝ) → ℝ) (R : ℝ) (y : Fin d → ℤ) : ℝ :=
-  K (fun i => (y i : ℝ) / R) / latticeMass K R
-
-/-- The periodization `Π_L f(x) = ∑_{z ∈ ℤ^d} f(x + Lz)` of a function on `ℤ^d`: the sum of
-`f` over the integer points that reduce to `x` modulo `L`. -/
-noncomputable def periodize {d : ℕ} (L : ℕ) (f : (Fin d → ℤ) → ℝ) (x : Torus d L) : ℝ :=
-  ∑' y : {y : Fin d → ℤ // reduceMod d L y = x}, f y
-
-/-- The periodized Kac coupling profile `J_{R,L}` of (2). -/
-noncomputable def kacProfile {d : ℕ} (K : (Fin d → ℝ) → ℝ) (R : ℝ) (L : ℕ) : Torus d L → ℝ :=
-  periodize L (latticeProfile K R)
-
 /-- The integer box `{z ∈ ℤ^d : |z|_∞ ≤ ρ}`. -/
 def latticeBox (d ρ : ℕ) : Finset (Fin d → ℤ) :=
   Fintype.piFinset fun _ => Finset.Icc (-(ρ : ℤ)) ρ
@@ -91,9 +55,6 @@ noncomputable def oscTorus {d L : ℕ} (J : Torus d L → ℝ) (ρ : ℕ) (x : T
 /-- `ω_ρ(J) = ∑_{x ∈ Λ_L} Osc_ρ J(x)` (Definition 2.3). -/
 noncomputable def omegaTorus {d L : ℕ} [NeZero L] (J : Torus d L → ℝ) (ρ : ℕ) : ℝ :=
   ∑ x, oscTorus J ρ x
-
-/-- The rate exponent `a(d) = 7d / (7d + 10)`. -/
-noncomputable def rateExponent (d : ℕ) : ℝ := 7 * d / (7 * d + 10)
 
 /-- **Poisson summation formula** (Stein–Weiss 1971, *Introduction to Fourier Analysis on
 Euclidean Spaces*, Ch. VII, Corollary 2.6) for an even smooth compactly supported `f` on

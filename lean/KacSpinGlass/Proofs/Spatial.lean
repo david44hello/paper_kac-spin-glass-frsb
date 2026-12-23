@@ -61,7 +61,7 @@ theorem form_bound (hK : Admissible d K rK) {a C : ℝ} (ha : 0 < a) (ha' : a �
   refine Finset.sum_le_sum fun j _ => ?_
   let J := kacProfile K R L
   let e := reduceMod d L (step j k)
-  have hcomp := thm_1_1_b_comparison_proof J (mix J e) (dir J R (torusStep j))
+  have hcomp := theorem_1_1_b_comparison_proof J (mix J e) (dir J R (torusStep j))
     hJ (mix_coupling hJ e) (mix_psd hp e) β (skLimit β) ((k / R) ^ 2 / 4)
     (sec_1_1_sk_limit_proof β).2
   exact balance hβ hs.step hs.pos hrate (by positivity) hh
@@ -71,7 +71,7 @@ end Spatial
 
 /-- Theorem 1.1(b): the spatial gradient energy, including its representation
 by increments at the origin and the pressure response form. -/
-theorem thm_1_1_b_proof {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ}
+theorem theorem_1_1_b_proof {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {rK : ℝ}
     (hK : Admissible d K rK) :
     ∃ R₁ : ℝ, 1 ≤ R₁ ∧ ∀ β Cβ : ℝ, 1 < β → ALFiniteSizeBound β (skLimit β) Cβ →
       ∃ C : ℝ, ∀ R : ℝ, R₁ ≤ R → ∀ (L : ℕ) [NeZero L], R ≤ L →
@@ -80,7 +80,7 @@ theorem thm_1_1_b_proof {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {
           spatialEnergy J B R β = originEnergy J B R β ∧
           spatialEnergy J B R β = gradForm J (scaledLap R J) β ∧
           spatialEnergy J B R β ≤ C * R ^ (-(rateExponent d / 6)) := by
-  obtain ⟨R₁, h₁, hrate⟩ := thm_1_1_a_proof hd hK
+  obtain ⟨R₁, h₁, hrate⟩ := theorem_1_1_a_proof hd hK
   choose M hm using fun j : Fin d => Spatial.lines hK (Spatial.axis j) (Spatial.axis_norm j)
   refine ⟨R₁, h₁, fun β Cβ hβ hAL => ?_⟩
   obtain ⟨C, hC⟩ := hrate β Cβ hβ hAL
@@ -92,7 +92,7 @@ theorem thm_1_1_b_proof {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) → ℝ} {
   obtain ⟨B, hb⟩ := Spatial.root_exists _ hJ.2.1 hp
   refine ⟨B, hb, Spatial.energy_origin _ _ _ _, Spatial.energy_form hb R β, ?_⟩
   have ha : 0 < rateExponent d :=
-    lt_of_lt_of_le (by norm_num) (thm_1_1_rate_exponent_ge_proof hd)
+    lt_of_lt_of_le (by norm_num) (theorem_1_1_rate_exponent_ge_proof hd)
   have ha' : rateExponent d ≤ 1 := by
     unfold rateExponent
     rw [div_le_one (by positivity)]

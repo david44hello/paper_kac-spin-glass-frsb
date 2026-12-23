@@ -30,14 +30,15 @@ theorem sec_1_1_sk_limit_proof (β : ℝ) :
   SK.limit β
 
 /-- The two-sided rate with only the SK bias estimate as input. -/
-theorem thm_1_1_a_proof {d : ℕ} (hd : 1 ≤ d)
+theorem theorem_1_1_a_proof {d : ℕ} (hd : 1 ≤ d)
     {K : (Fin d → ℝ) → ℝ} {rK : ℝ} (hK : Admissible d K rK) :
     ∃ R₁ : ℝ, 1 ≤ R₁ ∧ ∀ β Cβ : ℝ, 1 < β → ALFiniteSizeBound β (skLimit β) Cβ →
       ∃ C : ℝ, ∀ R : ℝ, R₁ ≤ R → ∀ (L : ℕ) [NeZero L], R ≤ L →
         0 ≤ skLimit β - kacPressure (kacProfile K R L) β ∧
         skLimit β - kacPressure (kacProfile K R L) β ≤ C * R ^ (-rateExponent d) := by
   obtain ⟨R₁, h₁, h⟩ :=
-    thm_1_1_a_of_interp eq_11_gaussian_interpolation_proof lemma_2_1_poisson_summation_proof hd hK
+    theorem_1_1_a_of_interp eq_11_gaussian_interpolation_proof lemma_2_1_poisson_summation_proof hd
+        hK
   exact ⟨R₁, h₁, fun β Cβ hβ hAL => h β (skLimit β) Cβ hβ (SK.limit β).2 hAL⟩
 
 private theorem uniform_block_lower {d L : ℕ} [NeZero L] (hd : 1 ≤ d)
@@ -60,7 +61,7 @@ private theorem uniform_block_lower {d L : ℕ} [NeZero L] (hd : 1 ≤ d)
 
 /-- Convergence with no assumed rate, uniform over all `L ≥ R` and valid
 at every fixed real inverse temperature. -/
-theorem thm_1_1_a_convergence_proof {d : ℕ} (hd : 1 ≤ d)
+theorem theorem_1_1_a_convergence_proof {d : ℕ} (hd : 1 ≤ d)
     {K : (Fin d → ℝ) → ℝ} {rK : ℝ} (hK : Admissible d K rK) (β : ℝ) (ε : ℝ)
     (hε : 0 < ε) :
     ∃ R₁ : ℝ, 1 ≤ R₁ ∧ ∀ R : ℝ, R₁ ≤ R → ∀ (L : ℕ) [NeZero L], R ≤ L →

@@ -92,7 +92,8 @@ theorem change_integral (a b : (S → Bool) → ι → ℝ) (s : Tuple S k) :
     (∫ g, changeWeight (gaussHam a g) (gaussHam b g) s ∂stdGaussian ι) =
       response a (dot a b) s := by
   have h (i : Fin k) (τ : S → Bool) :
-      Integrable (fun g => weight (gaussHam a g) (Fin.cons τ s : Tuple S (k+1)) * gaussHam b g (s i) -
+      Integrable (fun g => weight (gaussHam a g) (Fin.cons τ s : Tuple S (k+1)) * gaussHam b g
+          (s i) -
         weight (gaussHam a g) (Fin.cons τ s : Tuple S (k+1)) * gaussHam b g τ) (stdGaussian ι) :=
     (weighted_int a b (Fin.cons τ s : Tuple S (k+1)) (s i)).sub
       (weighted_int a b (Fin.cons τ s : Tuple S (k+1)) τ)

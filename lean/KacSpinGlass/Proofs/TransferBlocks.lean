@@ -88,7 +88,8 @@ theorem energy_split (β : ℝ) (F : Tuple (Fin V) k → ℝ) :
   have hi : Integrable f (stdGaussian (SKPairs V)) := log_int _ _
   have hi' (b) : Integrable (fun g => f (π b g)) (stdGaussian (B × SKPairs V)) :=
     ((hp b).integrable_comp hi.aestronglyMeasurable).mpr hi
-  have he (b) : (∫ g, f (π b g) ∂stdGaussian (B × SKPairs V)) = ∫ g, f g ∂stdGaussian (SKPairs V) := by
+  have he (b) : (∫ g, f (π b g) ∂stdGaussian (B × SKPairs V)) = ∫ g, f g ∂stdGaussian
+      (SKPairs V) := by
     have hm := hi.aestronglyMeasurable
     rw [← (hp b).map_eq] at hm ⊢
     exact (integral_map (hp b).measurable.aemeasurable hm).symm

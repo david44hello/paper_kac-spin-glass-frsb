@@ -159,7 +159,8 @@ section KacMoment
 variable {Λ : Type} [AddCommGroup Λ] [Fintype Λ] [DecidableEq Λ] (J : Λ → ℝ) (β : ℝ)
   (ι : Type) [Fintype ι] [DecidableEq ι]
 
-instance chaos_stdGaussian_isProb (κ : Type) [Fintype κ] : IsProbabilityMeasure (stdGaussian κ) := by
+instance chaos_stdGaussian_isProb (κ : Type) [Fintype κ] : IsProbabilityMeasure (stdGaussian κ) :=
+    by
   unfold stdGaussian; infer_instance
 
 theorem chaos_kacMoment_eq (f : (ι → Λ → Bool) → ℝ) :
@@ -258,7 +259,8 @@ theorem chaos_kc_add (f f' : (Λ → Bool) → (Λ → Bool) → ℝ) :
     kacCrossMoment J β₁ β₂ (fun σ τ => f σ τ + f' σ τ) =
       kacCrossMoment J β₁ β₂ f + kacCrossMoment J β₁ β₂ f' := by
   simp only [chaos_kacCrossMoment_eq]
-  exact chaos_wE_add _ (chaos_crossWeight_isWeights _ _) (fun p : (Λ → Bool) × (Λ → Bool) => f p.1 p.2)
+  exact chaos_wE_add _ (chaos_crossWeight_isWeights _ _)
+      (fun p : (Λ → Bool) × (Λ → Bool) => f p.1 p.2)
     (fun p => f' p.1 p.2)
 
 theorem chaos_kc_const_mul (c : ℝ) (f : (Λ → Bool) → (Λ → Bool) → ℝ) :

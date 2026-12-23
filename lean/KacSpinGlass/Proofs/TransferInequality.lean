@@ -75,7 +75,8 @@ theorem compare (F : X → ℝ) {D : ℝ} (hD : ∀ x y, -(cov a x y - cov b x y
       | inr j =>
         exact (continuousAt_const.div (continuousAt_const.mul
           (continuousAt_const.sub continuousAt_id).sqrt)
-          (mul_ne_zero two_ne_zero (Real.sqrt_pos.mpr (sub_pos.mpr ht.2)).ne')).mul continuousAt_const
+          (mul_ne_zero two_ne_zero (Real.sqrt_pos.mpr (sub_pos.mpr ht.2)).ne')).mul
+              continuousAt_const
     · intro; exact continuousAt_const
     · filter_upwards [isOpen_Ioo.mem_nhds ht] with s hs
       intro x i

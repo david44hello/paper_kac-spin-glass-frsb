@@ -197,7 +197,8 @@ theorem chaos_tile_sq_le {s t : ℕ} (ht : 1 ≤ t) (hts : t ≤ s) (hsL : s ≤
   have hN' : (0 : ℝ) < ((p * t : ℕ) : ℝ) ^ d := pow_pos (by exact_mod_cast Nat.mul_pos hp1 ht) d
   have hNN : ((p * t : ℕ) : ℝ) ^ d ≤ (s : ℝ) ^ d :=
     pow_le_pow_left₀ (Nat.cast_nonneg _) (by exact_mod_cast hpt) d
-  have hclose := chaos_ratio_close hN' hNN (chaos_box_sum_close hpt Q hQ1) (chaos_box_sum_abs_le Q hQ1)
+  have hclose := chaos_ratio_close hN' hNN (chaos_box_sum_close hpt Q hQ1)
+      (chaos_box_sum_abs_le Q hQ1)
   have hbern := chaos_one_sub_pow_le hs0 (Nat.cast_nonneg (p * t)) d
   have hstrip : (s : ℝ) - ((p * t : ℕ) : ℝ) ≤ t := by
     have : (s : ℝ) ≤ ((p * t : ℕ) : ℝ) + t := by exact_mod_cast hrem

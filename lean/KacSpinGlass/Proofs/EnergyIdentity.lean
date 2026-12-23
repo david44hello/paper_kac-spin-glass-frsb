@@ -425,7 +425,7 @@ theorem energy_pressure_tendsto {d : ℕ} (hd : 1 ≤ d) {K : (Fin d → ℝ) �
     Tendsto (fun n => kacPressure (kacProfile K (R n) (L n)) t) atTop (𝓝 (skLimit t)) := by
   rw [Metric.tendsto_nhds]
   intro ε hε
-  obtain ⟨R₁, -, hR₁⟩ := thm_1_1_a_convergence_proof hd hK t (ε / 2) (half_pos hε)
+  obtain ⟨R₁, -, hR₁⟩ := theorem_1_1_a_convergence_proof hd hK t (ε / 2) (half_pos hε)
   filter_upwards [hR.eventually_ge_atTop R₁, hRL] with n hn hn'
   obtain ⟨h1, h2⟩ := hR₁ (R n) hn (L n) hn'.2
   rw [Real.dist_eq, abs_sub_comm, abs_of_nonneg h1]

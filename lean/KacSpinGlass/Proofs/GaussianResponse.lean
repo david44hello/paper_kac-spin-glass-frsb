@@ -105,7 +105,8 @@ theorem dprob_deriv [DecidableEq ι] (σ : S → Bool) (i : ι) (g : ι → ℝ)
       unfold gaussHam
       rw [← Finset.sum_erase_add _ _ (Finset.mem_univ i), Function.update_self]
       congr 1
-      exact Finset.sum_congr rfl fun j hj => by rw [Function.update_of_ne (Finset.mem_erase.mp hj).1]
+      exact Finset.sum_congr rfl fun j hj =>
+          by rw [Function.update_of_ne (Finset.mem_erase.mp hj).1]
     simp_rw [he]
     simpa using ((hasDerivAt_id' x).const_mul (a τ i)).const_add
       (∑ j ∈ Finset.univ.erase i, a τ j * g j)

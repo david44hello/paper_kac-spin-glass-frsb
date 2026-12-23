@@ -47,7 +47,7 @@ private theorem grad_point (j h d s β r : ℝ) (hr : 0 ≤ r ∧ r ≤ 2) :
   linarith only [mul_le_mul_of_nonneg_left he (sq_nonneg β)]
 
 /-- The finite pressure-to-gradient comparison using only the SK pressure upper bound. -/
-theorem thm_1_1_b_comparison_proof (J H D : Λ → ℝ)
+theorem theorem_1_1_b_comparison_proof (J H D : Λ → ℝ)
     (hJ : IsCouplingProfile J) (hH : IsCouplingProfile H) (hpsd : IsPosSemidefKernel H)
     (β P s : ℝ) (hG : GuerraBound β P) :
     β ^ 2 / 4 * s * gradForm J D β ≤ P - kacPressure J β +

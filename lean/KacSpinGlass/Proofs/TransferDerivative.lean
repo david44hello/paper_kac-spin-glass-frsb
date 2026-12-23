@@ -42,7 +42,8 @@ private theorem coord_deriv [DecidableEq ι] (x : X) (j : ι) (g : ι → ℝ) (
       unfold ham
       rw [← Finset.sum_erase_add _ _ (Finset.mem_univ j), Function.update_self]
       congr 2
-      exact Finset.sum_congr rfl fun i hi => by rw [Function.update_of_ne (Finset.mem_erase.mp hi).1]
+      exact Finset.sum_congr rfl fun i hi =>
+          by rw [Function.update_of_ne (Finset.mem_erase.mp hi).1]
     simp_rw [he]
     simpa using (((hasDerivAt_id' z).const_mul (a y j)).const_add
       (∑ i ∈ Finset.univ.erase j, a y i * g i)).const_add (u y)

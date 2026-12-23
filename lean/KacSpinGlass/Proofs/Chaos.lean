@@ -167,7 +167,8 @@ theorem chaos_localInputs (hd : 1 ≤ d) (J : ∀ n, Torus d (L n) → ℝ) {β 
   · -- cavity
     intro ε hε
     filter_upwards [hW (ε / 4) (by positivity),
-      (hpair (k := 2) 0 1).eventually (gt_mem_nhds (show (0 : ℝ) < ε / 4 by positivity))] with n hn hn2
+      (hpair (k := 2) 0 1).eventually (gt_mem_nhds (show (0 : ℝ) < ε / 4
+          by positivity))] with n hn hn2
     intro x hx
     have hxW : x ∈ cube 0 (W n) := chaos_cube_subset (htW n) hx
     have h1 := hn x hxW
@@ -582,6 +583,8 @@ theorem thm_1_4_proof
   refine squeeze_zero' (Eventually.of_forall fun n => chaos_kc_nonneg _ _ _ fun σ τ => sq_nonneg _)
     ?_ hlim
   filter_upwards [ht.eventually_ge_atTop 1] with n hn
-  exact chaos_cross_window_le _ β₁ β₂ (fun f v => hTc _ β₁ β₂ f v) hn (htsN n) (hsL n) (x n)
+  have hT := fun f v => hTc (kacProfile K (R n) (L n)) β₁ β₂ f v
+  have h := chaos_cross_window_le (kacProfile K (R n) (L n)) β₁ β₂ hT hn (htsN n) (hsL n) (x n)
+  exact h
 
 end KacSpinGlass

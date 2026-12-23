@@ -1,6 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
+public import KacSpinGlass.Defs
 public import KacSpinGlass.Defs.Model
 
 /-!
@@ -15,8 +16,5 @@ exists for every `β` (`KacSpinGlass.sec_1_1_sk_limit`).
 namespace KacSpinGlass
 
 open Filter
-
-/-- The limit `lim_{N → ∞} p_{N,β}` of the zero-field SK pressures. -/
-noncomputable def skLimit (β : ℝ) : ℝ := limUnder atTop (fun N : ℕ => skPressure N β)
 
 end KacSpinGlass

@@ -67,7 +67,7 @@ theorem gap_limit (hd : 1 ≤ d) (hK : Admissible d K rK) (hβ : 1 < β)
     ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ o : Torus d (L n),
       ∀ x ∈ cube o ⌊A₀ * R n ^ (1 + c)⌋₊, ∀ y ∈ cube o ⌊A₀ * R n ^ (1 + c)⌋₊,
       gap (kacProfile K (R n) (L n)) β x y ≤ ε := by
-  obtain ⟨R₁, h₁, hrate⟩ := thm_1_1_b_proof hd hK
+  obtain ⟨R₁, h₁, hrate⟩ := theorem_1_1_b_proof hd hK
   obtain ⟨C, hC⟩ := hrate β Cβ hβ hAL
   have ht := ((prop_3_2_exponent_proof hca).comp hR).const_mul
     (4 * (d : ℝ) ^ 2 * |A₀| ^ 2 * |C|)
@@ -111,7 +111,8 @@ theorem swap_limit (hd : 1 ≤ d) (hK : Admissible d K rK) (hβ : 1 < β)
   have hu : 0 < u := by unfold u; positivity
   filter_upwards [hR.eventually (eventually_gt_atTop 0),
     range_decay hd hK hR (range_side hR hc hLR) u hu,
-    gap_limit hd hK hβ hAL hc hca hR hLR A₀ (u ^ 2) (by positivity)] with n h0 hm hg o x hx y hy f hf
+    gap_limit hd hK hβ hAL hc hca hR hLR A₀ (u ^ 2)
+        (by positivity)] with n h0 hm hg o x hx y hy f hf
   have hz := (pow_pos h0 d).trans_le
     (TorusPositivity_mass_ge lemma_2_1_poisson_summation_proof hK h0)
   have hj := sec_1_1_kacProfile_coupling_proof hK h0 hz (L n)

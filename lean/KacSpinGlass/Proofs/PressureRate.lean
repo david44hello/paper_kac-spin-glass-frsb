@@ -37,13 +37,14 @@ theorem Admissible.exists_lipschitz {d : ℕ} {K : (Fin d → ℝ) → ℝ} {rK 
 
 /-- The quantitative Kac pressure estimate with a common range threshold
 for all inverse temperatures satisfying the stated SK bounds. -/
-theorem thm_1_1_a_of_interp (hGI : GaussianInterpolation) (hP : PoissonSummation) {d : ℕ} (hd : 1 ≤ d)
+theorem theorem_1_1_a_of_interp (hGI : GaussianInterpolation) (hP : PoissonSummation) {d : ℕ}
+    (hd : 1 ≤ d)
     {K : (Fin d → ℝ) → ℝ} {rK : ℝ} (hK : Admissible d K rK) :
     ∃ R₁ : ℝ, 1 ≤ R₁ ∧ ∀ β P Cβ : ℝ, 1 < β → GuerraBound β P → ALFiniteSizeBound β P Cβ →
       ∃ C : ℝ, ∀ R : ℝ, R₁ ≤ R → ∀ (L : ℕ) [NeZero L], R ≤ L →
         0 ≤ P - kacPressure (kacProfile K R L) β ∧
         P - kacPressure (kacProfile K R L) β ≤ C * R ^ (-rateExponent d) := by
-  obtain ⟨R₁, h₁, hscale⟩ := thm_1_1_a_scale_proof hd
+  obtain ⟨R₁, h₁, hscale⟩ := theorem_1_1_a_scale_proof hd
   obtain ⟨Lip, hLip⟩ := hK.exists_lipschitz
   refine ⟨R₁, h₁, ?_⟩
   intro β P Cβ hβ hG hAL
