@@ -1,3 +1,18 @@
+<!-- LIVE-LINKS-START -->
+**Checked by three separate proof checkers: Lean 4, nanoda and con-ron. Statements compared with Comparator. Registered on Palomar: [PALOMAR-2026-12-23-000101](https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000101&version=2).**
+
+The formalized main theorems are proved, given cited theorems from the literature (cited inputs and scope exceptions listed below; zero custom Lean axioms).
+
+| Check | What it tells the reader | Result |
+|---|---|---|
+| Lean 4 | every step of the proofs is correct | passed |
+| nanoda and con-ron | two other proof checkers, written independently, agree with Lean | passed |
+| Comparator | the theorems that are proved are exactly the ones we state | passed |
+| Palomar | a public registry of Lean proofs, which ran these checks again | registered December 23, 2026 |
+
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_kac-spin-glass-frsb/
+<!-- LIVE-LINKS-END -->
+
 # Lean 4 formalization: Parisi's Replica Symmetry Breaking Proved for Kac Spin Glasses in Every Dimension
 
 This folder proves the main theorems of the paper as they are stated there, with one exception: for the clusters in Theorem 1.2 (a) Lean proves the law of the partition, and not that the ranked frequencies have a Poisson–Dirichlet law.
